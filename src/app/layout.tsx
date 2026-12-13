@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     description: BRAND.tagline,
     images: [{ url: BRAND.ogImage, width: 1200, height: 630, alt: BRAND.name }],
   },
+  verification: { google: "-C-Gqu2pe6Hgv-V28-gjYJFIqLdOcrPoGKamqQeM6i0" },
   twitter: {
     card: "summary_large_image",
     title: `${BRAND.name} | Itinerary, Cab & Hotel`,
