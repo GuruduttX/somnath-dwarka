@@ -85,6 +85,9 @@ export default async function RootLayout({
         {/* Footer + sticky call/WhatsApp bar + lazy lead popup, hidden on the admin surface. */}
         <PublicChrome chrome={{ footer: chrome.footer, stickyBar: chrome.stickyBar }} />
         <Analytics />
+        <Script id="ms-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsktdd1say");`}
+        </Script>
         {/* CRM lead capture — the enquiry forms send through it (src/lib/crm/atlasLead.ts). */}
         <Script
           src={ATLAS_LEAD.scriptSrc}
