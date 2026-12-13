@@ -3,6 +3,16 @@ import { buildMcpServer } from "@/src/lib/mcp/server";
 import { somnathSite } from "@/src/lib/mcp/content";
 import { mcpEnabled, publicOrigin, verifyAccessToken } from "@/src/lib/mcp/oauth";
 import { CORS, json, preflight } from "@/src/lib/mcp/http";
+import { timingSafeEqual } from "node:crypto";
+
+/* Content Studio (server to server): one shared secret in STUDIO_SERVICE_TOKEN (32+ characters). Unset = off. */
+function isStudioToken(candidate: string): boolean {
+  const expected = process.env.STUDIO_SERVICE_TOKEN ?? "";
+  if (expected.length < 32) return false;
+  const a = Buffer.from(candidate);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 /*
   The MCP endpoint claude.ai connects to as a custom connector:
@@ -33,7 +43,9 @@ export async function POST(req: Request) {
   if (!token) return unauthorized(origin, "Missing access token");
   let stored: Awaited<ReturnType<typeof verifyAccessToken>>;
   try {
-    stored = await verifyAccessToken(token, origin);
+    stored = isStudioToken(token)
+      ? ({ clientId: "content-studio", scopes: ["studio"], resource: `${origin}/mcp/`, expiresAt: new Date(Date.now() + 3600_000) } as unknown as Awaited<ReturnType<typeof verifyAccessToken>>)
+      : await verifyAccessToken(token, origin);
   } catch (err) {
     console.error("MCP token check failed:", err);
     return json({ jsonrpc: "2.0", error: { code: -32603, message: "Internal server error" }, id: null }, 500);
