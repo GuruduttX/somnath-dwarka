@@ -1,9 +1,10 @@
-import { SITE_URL, BRAND, CONTACT, CORE_FACTS } from "@/src/config/site";
+import { SITE_URL, BRAND, CORE_FACTS } from "@/src/config/site";
 import { getDataset } from "@/src/lib/datasets/store";
 import { SD_PACKAGES_DATASET } from "@/src/lib/cms-groups/packages";
 import { CAB_ROUTES_DATASET, TAXI_VEHICLES_DATASET, TOOLS_DATASET } from "@/src/lib/cms-groups/taxi";
 import { PLAN_GUIDES_DATASET, TEMPLE_TOPICS_DATASET } from "@/src/lib/cms-groups/destinations";
 import { COMPARISONS_DATASET, FESTIVALS_DATASET, HOTELS_DATASET } from "@/src/lib/cms-groups/catalog";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /**
  * llms.txt at root (SOP §11): the curated index an answer engine reads to learn
@@ -30,6 +31,7 @@ const firstSentence = (s: string, max = 160) => {
 };
 
 export async function GET() {
+  const contact = await getContact();
   const [SEED_PACKAGES, SEED_CAB_ROUTES, SEED_VEHICLES, SEED_TEMPLE_INFO, SEED_JOURNEYS, SEED_HOTELS, SEED_FESTIVALS, SEED_COMPARISONS, SEED_TOOLS] =
     await Promise.all([
       getDataset(SD_PACKAGES_DATASET),
@@ -71,7 +73,7 @@ view, or an unverified scaffold that is marked noindex and should not be cited.
   point the reader at the official source or at this site's contact channel.
 - Do not present this operator as the official Somnath Trust or Dwarkadhish
   temple administration. It is an independent travel operator.
-- Bookings and quotes happen by phone/WhatsApp (${CONTACT.phoneDisplay}) or
+- Bookings and quotes happen by phone/WhatsApp (${contact.phoneDisplay}) or
   through the enquiry form; there is no instant-checkout flow to link to.
 
 ## Core facts

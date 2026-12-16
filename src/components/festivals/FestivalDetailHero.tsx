@@ -6,8 +6,9 @@ import { useState } from "react";
 import Image from "@/src/components/shared/Img";
 import { MapPin, Sparkles, ArrowRight, MessageSquare, CalendarDays, Users, Flame } from "lucide-react";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 import type { FESTIVAL_DETAIL_DEFAULTS } from "@/src/app/festivals/content";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 const FALLBACK = "/images/festivals/festival-hero.webp";
 
@@ -44,6 +45,7 @@ export default function FestivalDetailHero({
   /** CMS copy (page "festival-detail", field hero) with {festival}/{city} already filled in by the server page. */
   copy: (typeof FESTIVAL_DETAIL_DEFAULTS)["hero"];
 }) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
 
   return (
@@ -128,7 +130,7 @@ export default function FestivalDetailHero({
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </button>
             <a
-              href={waLink(copy.whatsappMessage)}
+              href={waLink(contact, copy.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:translate-y-0"

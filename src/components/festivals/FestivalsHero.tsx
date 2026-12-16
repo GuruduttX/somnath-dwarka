@@ -6,9 +6,10 @@ import { useState } from "react";
 import Image from "@/src/components/shared/Img";
 import { Sparkles, CalendarDays, Flame, Users, MessageSquare, ArrowRight, PartyPopper, MapPin } from "lucide-react";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 import { rich, type RichBold } from "@/src/lib/pages/rich";
 import type { FESTIVALS_PAGE_DEFAULTS } from "@/src/app/festivals/content";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 const HERO_IMG = "/images/festivals/festival-hero.webp";
 
@@ -19,6 +20,7 @@ const Bold: RichBold = ({ children }) => <strong className="font-semibold text-o
 
 /** The hero's copy comes from the parent server page (CMS page "festivals", field hero). */
 export default function FestivalsHero({ count, copy }: { count: number; copy: (typeof FESTIVALS_PAGE_DEFAULTS)["hero"] }) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
 
   return (
@@ -93,7 +95,7 @@ export default function FestivalsHero({ count, copy }: { count: number; copy: (t
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </button>
               <a
-                href={waLink(copy.whatsappMessage)}
+                href={waLink(contact, copy.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white active:translate-y-0 cursor-pointer"

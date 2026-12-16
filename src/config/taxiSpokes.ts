@@ -107,7 +107,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Somnath hotel, home or Veraval station" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Somnath to Dwarka",
@@ -167,7 +167,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Somnath to Dwarka taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -188,7 +188,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Dwarka hotel, Okha or the Bet Dwarka jetty" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Dwarka to Somnath",
@@ -248,7 +248,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Dwarka to Somnath cab",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -269,7 +269,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Ahmedabad hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Ahmedabad to Somnath",
@@ -324,7 +324,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Ahmedabad to Somnath taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -345,7 +345,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Ahmedabad hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Ahmedabad to Dwarka",
@@ -403,7 +403,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Ahmedabad to Dwarka taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
   "rajkot-to-dwarka-taxi": {
@@ -423,7 +423,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Rajkot hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Rajkot to Dwarka",
@@ -481,7 +481,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Rajkot to Dwarka taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -502,7 +502,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Jamnagar hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Jamnagar to Dwarka",
@@ -565,7 +565,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Jamnagar to Dwarka taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -586,7 +586,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Veraval hotel, home or the railway station" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Veraval to Dwarka",
@@ -646,7 +646,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Veraval to Dwarka taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -667,7 +667,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from Veraval railway station, your hotel or home" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Veraval to Somnath",
@@ -725,7 +725,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Veraval to Somnath taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -746,7 +746,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Ahmedabad hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Ahmedabad to Kevadia",
@@ -810,7 +810,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Ahmedabad to Statue of Unity taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -831,7 +831,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Bhuj hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Bhuj to the White Rann",
@@ -893,7 +893,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Bhuj to White Rann taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -914,7 +914,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
       { label: "Vehicles", value: "Sedan, Ertiga (6 seats), Innova Crysta (7 seats), Tempo Traveller for 9 to 17" },
       { label: "Trip types", value: "One-way drop or round trip" },
       { label: "Pickup", value: "Door to door from your Rajkot hotel, home or the airport" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     driveSection: {
       heading: "The drive from Rajkot to Virpur and Chotila",
@@ -972,7 +972,7 @@ export const SPOKE_COPY: Record<string, SpokeCopy> = {
     },
     cta: {
       heading: "Book your Rajkot to Virpur and Chotila taxi",
-      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your date, pickup point and number of pilgrims, and we confirm the car and the all-in fare before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 };
@@ -1058,7 +1058,7 @@ export const VEHICLE_COPY: Record<string, VehicleCopy> = {
       { label: "Best suited for", value: "Families and small groups wanting extra comfort and luggage space" },
       { label: "Popular routes", value: "Somnath to Dwarka, Ahmedabad to Somnath and Rajkot to Dwarka" },
       { label: "Rates", value: "Per kilometre with a driver, confirmed at booking" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     features: {
       heading: "The Innova Crysta",
@@ -1118,7 +1118,7 @@ export const VEHICLE_COPY: Record<string, VehicleCopy> = {
     },
     cta: {
       heading: "Book your Innova Crysta taxi",
-      body: `Send your route, dates and number of travellers, and we confirm the Innova Crysta and the all-in rate before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your route, dates and number of travellers, and we confirm the Innova Crysta and the all-in rate before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -1138,7 +1138,7 @@ export const VEHICLE_COPY: Record<string, VehicleCopy> = {
       { label: "Best suited for", value: "Small families balancing comfort and cost" },
       { label: "Popular routes", value: "Somnath to Dwarka, Rajkot to Dwarka and Jamnagar to Dwarka" },
       { label: "Rates", value: "Per kilometre with a driver, confirmed at booking" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     features: {
       heading: "The Ertiga",
@@ -1198,7 +1198,7 @@ export const VEHICLE_COPY: Record<string, VehicleCopy> = {
     },
     cta: {
       heading: "Book your Ertiga taxi",
-      body: `Send your route, dates and number of travellers, and we confirm the Ertiga and the all-in rate before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your route, dates and number of travellers, and we confirm the Ertiga and the all-in rate before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 
@@ -1218,7 +1218,7 @@ export const VEHICLE_COPY: Record<string, VehicleCopy> = {
       { label: "Best suited for", value: "Extended families, satsang mandals and group yatras" },
       { label: "Popular routes", value: "Ahmedabad to Somnath, Somnath to Dwarka and Bhuj to White Rann" },
       { label: "Rates", value: "Per kilometre with a driver, confirmed at booking" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     features: {
       heading: "The Tempo Traveller",
@@ -1278,7 +1278,7 @@ export const VEHICLE_COPY: Record<string, VehicleCopy> = {
     },
     cta: {
       heading: "Book your Tempo Traveller",
-      body: `Send your route, dates and number of travellers, and we confirm the Tempo Traveller and the all-in rate before you commit. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+      body: `Send your route, dates and number of travellers, and we confirm the Tempo Traveller and the all-in rate before you commit. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
     },
   },
 };
@@ -1371,7 +1371,7 @@ const airportBeforeYouFly = (last: string) => [
 
 const airportCta = (city: string) => ({
   heading: `Book your ${city} airport taxi`,
-  body: `Send your flight details, arrival date and number of travellers, and we confirm the car and the all-in fare before you land. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+  body: `Send your flight details, arrival date and number of travellers, and we confirm the car and the all-in fare before you land. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
 });
 
 const FLEET_LINKS = [
@@ -1397,7 +1397,7 @@ export const AIRPORT_COPY: Record<string, AirportCopy> = {
       { label: "Distance and time", value: "About 85 km to Somnath, 2 hours" },
       { label: "Vehicles", value: "Sedan, Ertiga, Innova Crysta and Tempo Traveller" },
       { label: "Meet and greet", value: "Yes, your driver waits at arrivals and tracks the flight" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     transfers: {
       heading: "Transfers to Somnath",
@@ -1446,7 +1446,7 @@ export const AIRPORT_COPY: Record<string, AirportCopy> = {
       { label: "Distance and time", value: "About 190 km to Somnath, 4 hours" },
       { label: "Vehicles", value: "Sedan, Ertiga, Innova Crysta and Tempo Traveller" },
       { label: "Meet and greet", value: "Yes, your driver waits at arrivals and tracks the flight" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     transfers: {
       heading: "Transfers to Somnath and Dwarka",
@@ -1495,7 +1495,7 @@ export const AIRPORT_COPY: Record<string, AirportCopy> = {
       { label: "Distance and time", value: "About 130 km to Dwarka, 2.5 hours" },
       { label: "Vehicles", value: "Sedan, Ertiga, Innova Crysta and Tempo Traveller" },
       { label: "Meet and greet", value: "Yes, your driver waits at arrivals and tracks the flight" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     transfers: {
       heading: "Transfers to Dwarka",
@@ -1545,7 +1545,7 @@ export const AIRPORT_COPY: Record<string, AirportCopy> = {
       { label: "Distance and time", value: "About 400 km to Somnath, 7 to 8 hours" },
       { label: "Vehicles", value: "Sedan, Ertiga, Innova Crysta and Tempo Traveller" },
       { label: "Meet and greet", value: "Yes, your driver waits at arrivals and tracks the flight" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     transfers: {
       heading: "Transfers to Somnath and Dwarka",
@@ -1601,7 +1601,7 @@ export const AIRPORT_COPY: Record<string, AirportCopy> = {
       { label: "Distance and time", value: "About 100 km to Dwarka, 2 hours" },
       { label: "Vehicles", value: "Sedan, Ertiga, Innova Crysta and Tempo Traveller" },
       { label: "Meet and greet", value: "Yes, your driver waits at arrivals and tracks the flight" },
-      { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+      { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
     ],
     transfers: {
       heading: "Transfers to Dwarka and Somnath",

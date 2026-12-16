@@ -3,7 +3,6 @@
  * FAQPage JSON-LD, so the two can never drift apart. Prices are read from the
  * tier table so an edit there updates the answer too.
  */
-import { CONTACT } from "@/src/config/site";
 import { HOME_OPERATOR, HOME_TIERS, inr } from "@/src/config/homePage";
 
 const [standard, deluxe, premium] = HOME_TIERS;
@@ -65,7 +64,7 @@ export const HOME_FAQS = [
   },
   {
     question: "How do we book and how much deposit is required?",
-    answer: `Booking is simple: message us your dates and group on WhatsApp at ${CONTACT.phoneDisplay}, we send a day-wise plan with the price, and once you approve it a deposit of 25 percent confirms your booking, with the balance due before you travel. Your hotel names are confirmed in writing before the balance is paid.`,
+    answer: `Booking is simple: message us your dates and group on WhatsApp at {{phoneDisplay}}, we send a day-wise plan with the price, and once you approve it a deposit of 25 percent confirms your booking, with the balance due before you travel. Your hotel names are confirmed in writing before the balance is paid.`,
   },
   {
     question: "What is your cancellation and refund policy?",

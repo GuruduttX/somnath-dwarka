@@ -11,7 +11,9 @@ import Analytics from "@/src/components/seo/Analytics";
 import SuppressPrefetchFetchErrors from "@/src/components/shared/SuppressPrefetchFetchErrors";
 import PublicChrome from "@/src/components/shared/PublicChrome";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
-import { SITE_CHROME } from "@/src/lib/cms-groups/site";
+import { SITE_CHROME, ENQUIRY_POPUP, CTA_BAND } from "@/src/lib/cms-groups/site";
+import { getContact } from "@/src/lib/pages/siteSettings";
+import SiteContentProvider from "@/src/components/shared/SiteContentProvider";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -65,7 +67,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   // Footer and sticky-bar copy are CMS-editable (page "site-chrome").
-  const chrome = await getPageContent(SITE_CHROME);
+  const [chrome, contact, enquiryPopup, ctaBand] = await Promise.all([
+    getPageContent(SITE_CHROME),
+    getContact(),
+    getPageContent(ENQUIRY_POPUP),
+    getPageContent(CTA_BAND),
+  ]);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -78,12 +85,14 @@ export default async function RootLayout({
       </head>
       <body className={`${poppins.className} antialiased`} suppressHydrationWarning>
         <JsonLd
-          data={[organizationSchema(), websiteSchema(), localBusinessSchema()]}
+          data={[organizationSchema(contact), websiteSchema(), localBusinessSchema(contact)]}
         />
         <SuppressPrefetchFetchErrors />
-        {children}
-        {/* Footer + sticky call/WhatsApp bar + lazy lead popup, hidden on the admin surface. */}
-        <PublicChrome chrome={{ footer: chrome.footer, stickyBar: chrome.stickyBar }} />
+        <SiteContentProvider value={{ contact, enquiryPopup, ctaBand }}>
+          {children}
+          {/* Footer + sticky call/WhatsApp bar + lazy lead popup, hidden on the admin surface. */}
+          <PublicChrome chrome={{ footer: chrome.footer, stickyBar: chrome.stickyBar }} />
+        </SiteContentProvider>
         <Analytics />
         <Script id="ms-clarity" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsktdd1say");`}

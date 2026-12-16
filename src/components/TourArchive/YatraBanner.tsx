@@ -15,8 +15,10 @@ import {
   Flame,
 } from "lucide-react";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { BRAND, CONTACT, telLink } from "@/src/config/site";
+import { BRAND } from "@/src/config/site";
 import { YATRA_BANNER_COPY, type YatraBannerCopy } from "./copy";
+import { telLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 /** Icons for the trust chips, in order (repeating if more chips are added). */
 const TRUST_ICONS = [ShieldCheck, RefreshCw, Headphones, BadgeCheck] as const;
@@ -31,6 +33,7 @@ const TRUST_ICONS = [ShieldCheck, RefreshCw, Headphones, BadgeCheck] as const;
  * the phone, email and brand name stay with site config.
  */
 export default function YatraBanner({ copy = YATRA_BANNER_COPY }: { copy?: YatraBannerCopy }) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
 
   return (
@@ -84,7 +87,7 @@ export default function YatraBanner({ copy = YATRA_BANNER_COPY }: { copy?: Yatra
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </button>
               <a
-                href={telLink()}
+                href={telLink(contact)}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-8 py-4 text-[15px] font-bold text-[#111827] transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50"
               >
                 <Phone size={16} className="text-orange-500" />
@@ -138,7 +141,7 @@ export default function YatraBanner({ copy = YATRA_BANNER_COPY }: { copy?: Yatra
           {/* ── NAP FOOTER ── */}
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <a href={telLink()} className="flex items-center gap-3 group">
+              <a href={telLink(contact)} className="flex items-center gap-3 group">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-orange-50 text-orange-500">
                   <Phone size={17} />
                 </span>
@@ -147,11 +150,11 @@ export default function YatraBanner({ copy = YATRA_BANNER_COPY }: { copy?: Yatra
                     {copy.callUsLabel}
                   </span>
                   <span className="block text-[15px] font-bold text-[#111827] group-hover:text-orange-600">
-                    {CONTACT.phoneDisplay}
+                    {contact.phoneDisplay}
                   </span>
                 </span>
               </a>
-              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 group">
+              <a href={`mailto:${contact.email}`} className="flex items-center gap-3 group">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-orange-50 text-orange-500">
                   <Mail size={17} />
                 </span>
@@ -160,7 +163,7 @@ export default function YatraBanner({ copy = YATRA_BANNER_COPY }: { copy?: Yatra
                     {copy.emailLabel}
                   </span>
                   <span className="block text-[15px] font-bold text-[#111827] group-hover:text-orange-600">
-                    {CONTACT.email}
+                    {contact.email}
                   </span>
                 </span>
               </a>

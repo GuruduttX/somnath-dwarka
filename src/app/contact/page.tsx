@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { buildMetadata, webPageSchema } from "@/src/lib/seo";
-import { CONTACT, waLink, telLink } from "@/src/config/site";
 import PageShell from "@/src/components/shared/PageShell";
 import JsonLd from "@/src/components/seo/JsonLd";
 import AnswerFirst from "@/src/components/shared/AnswerFirst";
@@ -10,6 +9,8 @@ import Faq from "@/src/components/shared/Faq";
 import { Clock, PhoneCall, MessageSquare, Mail, MapPin } from "lucide-react";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { CONTACT_PAGE } from "./content";
+import { waLink, telLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 const PATH = CONTACT_PAGE.path;
 
@@ -22,6 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
+  const contact = await getContact();
   const c = await getPageContent(CONTACT_PAGE);
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Contact Us", path: PATH }]}>
@@ -32,19 +34,19 @@ export default async function ContactPage() {
         {/* Quick Contact Cards */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <a
-            href={telLink()}
+            href={telLink(contact)}
             className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border border-orange-100 bg-white hover:border-[#E87722] hover:shadow-md transition group"
           >
             <span className="grid h-12 w-12 place-items-center rounded-full bg-orange-100 text-orange-600 mb-3 group-hover:scale-110 transition">
               <PhoneCall size={22} />
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">{c.callCard.label}</span>
-            <span className="text-lg font-bold text-gray-900 mt-1">{CONTACT.phoneDisplay}</span>
+            <span className="text-lg font-bold text-gray-900 mt-1">{contact.phoneDisplay}</span>
             <span className="text-xs text-gray-500 mt-1">{c.callCard.note}</span>
           </a>
 
           <a
-            href={waLink(c.whatsappCard.message)}
+            href={waLink(contact, c.whatsappCard.message)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border border-green-200 bg-green-50/50 hover:border-green-500 hover:shadow-md transition group"
@@ -53,19 +55,19 @@ export default async function ContactPage() {
               <MessageSquare size={22} />
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-green-700">{c.whatsappCard.label}</span>
-            <span className="text-lg font-bold text-gray-900 mt-1">{CONTACT.phoneDisplay}</span>
+            <span className="text-lg font-bold text-gray-900 mt-1">{contact.phoneDisplay}</span>
             <span className="text-xs text-green-700 mt-1">{c.whatsappCard.note}</span>
           </a>
 
           <a
-            href={`mailto:${CONTACT.email}`}
+            href={`mailto:${contact.email}`}
             className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border border-orange-100 bg-white hover:border-[#E87722] hover:shadow-md transition group"
           >
             <span className="grid h-12 w-12 place-items-center rounded-full bg-orange-100 text-orange-600 mb-3 group-hover:scale-110 transition">
               <Mail size={22} />
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">{c.emailCard.label}</span>
-            <span className="text-base font-bold text-gray-900 mt-1 break-all">{CONTACT.email}</span>
+            <span className="text-base font-bold text-gray-900 mt-1 break-all">{contact.email}</span>
             <span className="text-xs text-gray-500 mt-1">{c.emailCard.note}</span>
           </a>
         </div>

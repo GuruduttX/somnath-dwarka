@@ -32,10 +32,12 @@ import {
 import { FaWhatsapp } from "react-icons/fa6";
 import TrackedLink from "@/src/components/Home/sop/TrackedLink";
 import TwoStepEnquiry from "@/src/components/Home/sop/TwoStepEnquiry";
-import { CONTACT, OPERATOR, telLink, waLink } from "@/src/config/site";
+import { OPERATOR } from "@/src/config/site";
 import { getTestimonials } from "@/src/lib/testimonials";
 import { HOME_OPERATOR, inr } from "@/src/config/homePage";
 import { getHomeCopy } from "@/src/app/content";
+import { waLink, telLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /* --------------------------------- chrome --------------------------------- */
 
@@ -44,7 +46,8 @@ const FULL_WIDTH = "w-full px-4 sm:px-8 lg:px-16 xl:px-24";
 
 /* ------------------------------- §2 trust strip ------------------------------ */
 
-export function TrustStrip() {
+export async function TrustStrip() {
+  const contact = await getContact();
   const items = [
     {
       Icon: MapPin,
@@ -59,8 +62,8 @@ export function TrustStrip() {
       Icon: Phone,
       title: "Call or WhatsApp",
       detail: (
-        <a href={telLink()} className="font-semibold text-orange-700 underline-offset-2 hover:underline">
-          {CONTACT.phoneDisplay}
+        <a href={telLink(contact)} className="font-semibold text-orange-700 underline-offset-2 hover:underline">
+          {contact.phoneDisplay}
         </a>
       ),
     },
@@ -321,6 +324,7 @@ function splitTierName(name: string): [string, string | undefined] {
 const TIER_SHARED = ["Private AC car with driver", "Daily breakfast", "Fuel, tolls and parking", "Darshan and aarti help"];
 
 export async function PricingTiers() {
+  const contact = await getContact();
   const H = await getHomeCopy();
   return (
     <section
@@ -402,7 +406,7 @@ export async function PricingTiers() {
 
               <div className="relative mt-auto pt-6">
                 <TrackedLink
-                  href={waLink(`Hi, please send the day-wise plan and price for the ${t.name} Somnath Dwarka package.`)}
+                  href={waLink(contact, `Hi, please send the day-wise plan and price for the ${t.name} Somnath Dwarka package.`)}
                   external
                   event="whatsapp_click"
                   label={`home_tier_${t.key}`}
@@ -820,6 +824,7 @@ export async function BestTime() {
 const CONCERN_ICONS = [Users, IndianRupee, RefreshCw, UserRound];
 
 export async function CommonConcerns() {
+  const contact = await getContact();
   const H = await getHomeCopy();
   return (
     <section
@@ -831,7 +836,7 @@ export async function CommonConcerns() {
         <span className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:justify-end lg:gap-4">
           <span>Something else on your mind?</span>
           <TrackedLink
-            href={waLink(H.waText)}
+            href={waLink(contact, H.waText)}
             external
             event="whatsapp_click"
             label="home_concerns"
@@ -870,6 +875,7 @@ const ENQUIRE_POINTS = [
 
 /** Anchored in the page, never a popup (home SOP §14). */
 export async function EnquireSection({ months }: { months: string[] }) {
+  const contact = await getContact();
   const H = await getHomeCopy();
   return (
     <section id="enquire" aria-labelledby="enquire-h" className={`scroll-mt-24 ${FULL_WIDTH}`}>
@@ -896,14 +902,14 @@ export async function EnquireSection({ months }: { months: string[] }) {
               ))}
             </ul>
             <TrackedLink
-              href={waLink(H.waText)}
+              href={waLink(contact, H.waText)}
               external
               event="whatsapp_click"
               label="home_enquire_panel"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-[13.5px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15"
             >
               <FaWhatsapp size={16} className="text-green-400" aria-hidden="true" />
-              Prefer WhatsApp? {CONTACT.phoneDisplay}
+              Prefer WhatsApp? {contact.phoneDisplay}
             </TrackedLink>
           </div>
         </div>
@@ -985,6 +991,7 @@ export async function HomeReviews() {
 
 /** A slim repeat of the primary CTA, used after the price and itinerary blocks. */
 export async function InlineWhatsAppCta({ label }: { label: string }) {
+  const contact = await getContact();
   const H = await getHomeCopy();
   return (
     <div className="bg-white px-4 pb-4">
@@ -993,13 +1000,13 @@ export async function InlineWhatsAppCta({ label }: { label: string }) {
           Want this plan with your dates and hotel names? We reply the same day.
         </p>
         <TrackedLink
-          href={waLink(H.waText)}
+          href={waLink(contact, H.waText)}
           external
           event="whatsapp_click"
           label={label}
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#1FA855] px-5 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#1a9249]"
         >
-          <FaWhatsapp size={17} aria-hidden="true" /> WhatsApp {CONTACT.phoneDisplay}
+          <FaWhatsapp size={17} aria-hidden="true" /> WhatsApp {contact.phoneDisplay}
         </TrackedLink>
       </div>
     </div>

@@ -18,6 +18,7 @@ import { RATE_CARD_DATASET } from "@/src/lib/cms-groups/taxi";
 import { taxiRich } from "@/src/components/taxi/TaxiRich";
 import { FARE_RATE_CARD_PAGE } from "./content";
 import { Check, X, Star, ArrowRight, Phone } from "lucide-react";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /**
  * /somnath-dwarka-taxi-service/fare-rate-card/ — the "taxi rates per km" head.
@@ -42,6 +43,7 @@ const h2 = "text-2xl font-bold text-slate-950 mb-4 flex items-center gap-2";
 const bar = <span className="h-6 w-1 rounded-full bg-orange-500 inline-block" />;
 
 export default async function FareRateCardPage() {
+  const contact = await getContact();
   const [C, rateRoutes] = await Promise.all([getPageContent(FARE_RATE_CARD_PAGE), getDataset(RATE_CARD_DATASET)]);
   const crumbs = [
     { name: "Home", path: "/" },
@@ -243,11 +245,11 @@ export default async function FareRateCardPage() {
           <h2 className={h2}>{bar}{C.cta.heading}</h2>
           <p className="text-slate-600 leading-relaxed">{taxiRich(C.cta.body)}</p>
           <a
-            href={`tel:${OPERATOR.phone}`}
+            href={`tel:${contact.phone}`}
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600"
           >
             <Phone size={15} />
-            {C.callLabel} {OPERATOR.phone}
+            {C.callLabel} {contact.phone}
           </a>
         </div>
       </Section>
@@ -268,7 +270,7 @@ export default async function FareRateCardPage() {
             name: OPERATOR.localUnit,
             parent: OPERATOR.parent,
             parentSlogan: OPERATOR.parentSlogan,
-            telephone: OPERATOR.phone,
+            telephone: contact.phone,
             foundingDate: OPERATOR.foundingDate,
             founder: OPERATOR.founder,
             languages: OPERATOR.languages,

@@ -5,9 +5,10 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Sparkles, MapPin, Clock, CalendarDays, Route, MessageSquare, ArrowRight, Compass } from "lucide-react";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 import { rich } from "@/src/lib/pages/rich";
 import type { PlanHeroCopy } from "@/src/app/plan/content";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 /** Icon keys the CMS copy may use for the fact chips. */
 const FACT_ICONS = { route: Route, clock: Clock, calendar: CalendarDays, pin: MapPin, compass: Compass } as const;
@@ -19,6 +20,7 @@ const Bold = ({ children }: { children: React.ReactNode }) => (
 
 /** The /plan/ hero. Its copy is the "plan" page's `hero` (src/app/plan/content.ts), passed in by the server page. */
 export default function PlanHero({ copy }: { copy: PlanHeroCopy }) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
   const FACTS = copy.facts.map((f) => ({ icon: factIcon(f.icon), label: f.label, sub: f.sub }));
   const STOPS = copy.card.stops;
@@ -91,7 +93,7 @@ export default function PlanHero({ copy }: { copy: PlanHeroCopy }) {
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </button>
               <a
-                href={waLink(copy.whatsappMessage)}
+                href={waLink(contact, copy.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white active:translate-y-0 cursor-pointer"

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, X, Star, ArrowRight, Phone } from "lucide-react";
 import type { HotelPageCopy } from "@/src/config/hotels";
 import { SPOKE_AUTHOR, OPERATOR } from "@/src/config/taxiSpokes";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /**
  * The SOP body sections shared by the hotels hub and both city pages: where to
@@ -21,7 +22,8 @@ const wrap = "mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10";
 // which is what left a tall empty panel beside "Choose by budget".
 const row = "grid gap-6 lg:grid-cols-2 items-start";
 
-export default function HotelSopSections({ copy }: { copy: HotelPageCopy }) {
+export default async function HotelSopSections({ copy }: { copy: HotelPageCopy }) {
+  const contact = await getContact();
   return (
     <>
       {/* ── Where to stay + choose by budget ── */}
@@ -201,11 +203,11 @@ export default function HotelSopSections({ copy }: { copy: HotelPageCopy }) {
           <h2 className={h2}>{bar}{copy.cta.heading}</h2>
           <p className="text-slate-600 leading-relaxed">{copy.cta.body}</p>
           <a
-            href={`tel:${OPERATOR.phone}`}
+            href={`tel:${contact.phone}`}
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600"
           >
             <Phone size={15} />
-            Call {OPERATOR.phone}
+            Call {contact.phone}
           </a>
         </div>
         </div>

@@ -13,6 +13,7 @@ import {
 } from "@/src/lib/email/enquiryTemplate";
 
 import { EnquiryService, IEnquiry } from "@/src/types/enquiryTypes";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 const SERVICES: readonly EnquiryService[] = [
     "Tour Package",
@@ -160,12 +161,13 @@ async function sendEnquiryMails(
 
     if (enquiry.email) {
         try {
+            const contact = await getContact();
             const { error } = await resend.emails.send({
                 from: MAIL_FROM,
                 to: enquiry.email,
                 subject: enquiryConfirmationSubject(enquiry),
-                html: enquiryConfirmationHtml(enquiry),
-                text: enquiryConfirmationText(enquiry),
+                html: enquiryConfirmationHtml(enquiry, contact),
+                text: enquiryConfirmationText(enquiry, contact),
             });
             if (error) console.error("[enquiry] customer mail failed:", error);
             else sent = true;

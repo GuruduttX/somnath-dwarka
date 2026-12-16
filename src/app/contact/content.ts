@@ -3,7 +3,7 @@ import type { PageDef } from "@/src/lib/pages/types";
 /*
   Copy of /contact/, editable through the CMS (the Claude connector's "page"
   type, id "contact"). The phone number, WhatsApp link and email on the
-  cards come from CONTACT in src/config/site.ts, so they always match the
+  cards come from the CMS page "site-settings", so they always match the
   Navbar and footer; only the words around them live here.
 */
 
@@ -79,7 +79,7 @@ export const CONTACT_PAGE: PageDef<typeof CONTACT_PAGE_DEFAULTS> = {
   path: "/contact/",
   notes:
     "h1 and answerFirst open the page; callCard, whatsappCard (message = the text WhatsApp opens with) and emailCard are the three " +
-    "contact cards (the number and email themselves come from the site config); enquiry is the form block; timings and network " +
+    "contact cards (the number and email themselves come from 'site-settings'); enquiry is the form block; timings and network " +
     "are the two side boxes; faqs[{question, answer}] also feed the FAQPage schema; schema {name, description} is the ContactPage JSON-LD. Plain text.",
   defaults: CONTACT_PAGE_DEFAULTS,
 };

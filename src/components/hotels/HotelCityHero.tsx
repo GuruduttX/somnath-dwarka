@@ -6,8 +6,9 @@ import { useState } from "react";
 import Image from "@/src/components/shared/Img";
 import { Sparkles, Star, MapPin, BedDouble, MessageSquare, ArrowRight } from "lucide-react";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 import type { HotelCityCopy } from "@/src/app/hotels/content";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 interface Tier {
   tier: string;
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export default function HotelCityHero({ h1, nearTemple, image, tiers, count, rating, copy }: Props) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
 
   return (
@@ -104,7 +106,7 @@ export default function HotelCityHero({ h1, nearTemple, image, tiers, count, rat
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </button>
             <a
-              href={waLink(copy.whatsappMessage)}
+              href={waLink(contact, copy.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:translate-y-0"

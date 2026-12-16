@@ -5,16 +5,18 @@ import dynamic from "next/dynamic";
 import Image from "@/src/components/shared/Img";
 import { motion } from "framer-motion";
 import { ArrowRight, Phone, MapPin, Star, Sparkles, MessageSquare } from "lucide-react";
-import { waLink } from "@/src/config/site";
+import { waLink } from "@/src/lib/contact";
+import { useContact, useSiteContent } from "@/src/components/shared/SiteContentProvider";
+import { rich } from "@/src/lib/pages/rich";
+
+const Strong = ({ children }: { children: React.ReactNode }) => (
+  <strong className="font-semibold text-white">{children}</strong>
+);
 
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
 
-const HIGHLIGHTS = [
-  { icon: Star,     text: "VIP Jyotirlinga Darshan"  },
-  { icon: MapPin,   text: "Somnath & Dwarka Covered" },
-  { icon: Sparkles, text: "Custom Pilgrimage Plans"   },
-  { icon: Phone,    text: "24/7 Expert Support"       },
-] as const;
+/** Icons of the highlight pills, by position; the words are CMS copy (page "cta-band"). */
+const HIGHLIGHT_ICONS = [Star, MapPin, Sparkles, Phone] as const;
 
 export default function CtaBand({
   context,
@@ -32,6 +34,8 @@ export default function CtaBand({
    */
   priceFrom?: string;
 }) {
+  const contact = useContact();
+  const { ctaBand: copy } = useSiteContent();
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   return (
@@ -99,7 +103,7 @@ export default function CtaBand({
               >
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                   <Sparkles size={9} />
-                  Plan Your Sacred Journey
+                  {copy.badge}
                 </span>
               </motion.div>
 
@@ -113,8 +117,8 @@ export default function CtaBand({
               >
                 {title ? title : (
                   <>
-                    Your Perfect Pilgrimage to{" "}
-                    <span className="italic text-orange-200">Somnath &amp; Dwarka</span>
+                    {copy.titleLead}{" "}
+                    <span className="italic text-orange-200">{copy.titleHighlight}</span>
                   </>
                 )}
               </motion.h2>
@@ -127,14 +131,7 @@ export default function CtaBand({
                 viewport={{ once: true }}
                 className="text-[13px] leading-relaxed text-white/72 sm:text-sm lg:max-w-none"
               >
-                {subtitle ? subtitle : (
-                  <>
-                    Our Gujarat specialists craft custom itineraries covering the sacred{" "}
-                    <strong className="font-semibold text-white">Jyotirlinga of Somnath</strong> and the divine{" "}
-                    <strong className="font-semibold text-white">Dwarkadhish Temple</strong> — with comfortable
-                    stays, private transfers &amp; guided experiences.
-                  </>
-                )}
+                {subtitle ? subtitle : rich(copy.subtitle, undefined, Strong)}
               </motion.p>
 
               {/* Highlight pills */}
@@ -145,7 +142,9 @@ export default function CtaBand({
                 viewport={{ once: true }}
                 className="flex flex-wrap justify-center gap-1.5 lg:justify-start"
               >
-                {HIGHLIGHTS.map(({ icon: Icon, text }) => (
+                {copy.highlights.map((text, i) => {
+                  const Icon = HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length];
+                  return (
                   <span
                     key={text}
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white"
@@ -153,7 +152,8 @@ export default function CtaBand({
                     <Icon size={10} className="text-orange-200" />
                     {text}
                   </span>
-                ))}
+                  );
+                })}
               </motion.div>
 
               {/* CTAs */}
@@ -168,17 +168,17 @@ export default function CtaBand({
                   onClick={() => setIsFormOpen(true)}
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-orange-600 shadow-md shadow-black/12 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 sm:w-auto cursor-pointer"
                 >
-                  Speak With Our Expert
+                  {copy.expertLabel}
                   <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
                 <a
-                  href={waLink(`Hi, I would like to enquire about: ${context}`)}
+                  href={waLink(contact, copy.whatsappMessage.replace("{context}", () => context))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/18 active:translate-y-0 sm:w-auto cursor-pointer"
                 >
                   <MessageSquare size={14} className="text-orange-200 shrink-0" />
-                  WhatsApp Us
+                  {copy.whatsappLabel}
                 </a>
               </motion.div>
             </div>
@@ -215,9 +215,9 @@ export default function CtaBand({
                 {/* Bottom chip */}
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-white/92 px-3.5 py-2 backdrop-blur-md">
                   <div>
-                    <p className="text-xs font-semibold text-gray-900">Somnath + Dwarka</p>
+                    <p className="text-xs font-semibold text-gray-900">{copy.imageTitle}</p>
                     <p className="flex items-center gap-1 text-[10px] text-gray-400">
-                      <MapPin size={8} className="text-orange-500" /> Gujarat, India
+                      <MapPin size={8} className="text-orange-500" /> {copy.imageLocation}
                     </p>
                   </div>
                   {priceFrom ? (
@@ -231,7 +231,7 @@ export default function CtaBand({
               {/* Trust badge — factual, no unverified rating */}
               <div className="absolute -top-3 right-3 flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 shadow-lg backdrop-blur-md lg:right-5">
                 <Sparkles size={11} className="text-orange-200" />
-                <span className="text-[10.5px] font-semibold text-white">Verified timings · honest pricing</span>
+                <span className="text-[10.5px] font-semibold text-white">{copy.trustBadge}</span>
               </div>
             </motion.div>
           </div>

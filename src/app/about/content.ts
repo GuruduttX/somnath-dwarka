@@ -2,9 +2,9 @@ import type { PageDef } from "@/src/lib/pages/types";
 
 /*
   Copy of /about/, editable through the CMS (the Claude connector's "page"
-  type, id "about"). The hero (AboutHero) is an animated client component
-  and stays in code; the "Who we are" and "What sets us apart" sections and
-  the page's meta read from here.
+  type, id "about"). The hero's words (AboutHero),
+  the "Who we are" and "What sets us apart" sections and the page's meta read
+  from here. The hero's figures (pilgrims, years, rating, price) stay in code.
 */
 
 export const ABOUT_PAGE_DEFAULTS = {
@@ -12,6 +12,35 @@ export const ABOUT_PAGE_DEFAULTS = {
     title: "About Us: Local Dwarka Team Behind Your Yatra",
     description:
       "Who we are and how we help pilgrims plan the Somnath–Dwarka circuit with tailored itineraries, private cabs and hotel assistance.",
+  },
+  hero: {
+    breadcrumbHome: "Home",
+    breadcrumbCurrent: "About Us",
+    badge: "Sacred Gujarat Pilgrimage",
+    titleLead: "About Somnath &",
+    titleHighlight: "Dwarka Tours",
+    description:
+      "A trusted pilgrimage platform by [Experience My India](https://experiencemyindia.com/), built with local expertise, spiritual understanding, and years of guiding devotees across the sacred temples of Somnath, Dwarka, and Gujarat.",
+    features: [
+      { label: "VIP Darshan", desc: "Priority queue & guided darshan" },
+      { label: "Private Cab", desc: "AC vehicle, door-to-door pickup" },
+      { label: "Premium Hotels", desc: "Handpicked, clean & comfortable" },
+      { label: "Expert Guide", desc: "Local guides for every temple" },
+    ],
+    exploreLabel: "Explore Packages",
+    talkLabel: "Talk to Expert",
+    pilgrimsLabel: "Happy Pilgrims",
+    experienceLabel: "Experience",
+    ratingLabel: "Average Rating",
+    mainImageTitle: "Somnath Temple",
+    mainImageLocation: "Veraval, Gujarat",
+    mainImageTag: "Sacred Tour",
+    dwarkaTitle: "Dwarkadhish",
+    dwarkaLocation: "Dwarka, Gujarat",
+    somnathTitle: "Somnath",
+    somnathLocation: "Veraval",
+    priceLabel: "Starting From",
+    chatLabel: "Chat on WhatsApp",
   },
   schema: {
     name: "About Somnath Dwarka Tour Package",
@@ -69,8 +98,10 @@ export const ABOUT_PAGE: PageDef<AboutPageContent> = {
   group: "Company pages",
   path: "/about/",
   notes:
+    "hero is the top block: titleLead + titleHighlight make the H1, description takes [anchor](https://...) links, " +
+    "features[{label, desc}] are the four small cards; its figures (pilgrims, years, rating, price) are code. " +
     "whoWeAre and different are the two sections under the hero. headingLead + headingHighlight make the H2 (the highlight shows in orange). " +
     "paragraphs, quote and different.paragraphs take **bold** and [anchor](/path/ or https://...) links; other fields are plain text. " +
-    "pillars[{emoji, title, desc}] are the four cards; facts[] the tick list. The hero above them is code.",
+    "pillars[{emoji, title, desc}] are the four cards; facts[] the tick list. ",
   defaults: ABOUT_PAGE_DEFAULTS,
 };

@@ -12,7 +12,6 @@ import {
   sanitizeSchemaOverride,
   webPageSchema,
 } from "@/src/lib/seo";
-import { waLink } from "@/src/config/site";
 import PageShell from "@/src/components/shared/PageShell";
 import Faq from "@/src/components/shared/Faq";
 import RelatedLinks from "@/src/components/shared/RelatedLinks";
@@ -33,6 +32,8 @@ import { rich, type RichBold, type RichLink } from "@/src/lib/pages/rich";
 import { getDataset } from "@/src/lib/datasets/store";
 import { SD_PACKAGES_DATASET } from "@/src/lib/cms-groups/packages";
 import { SD_PACKAGES_HUB_PAGE, type SdPackagesHubContent } from "./content";
+import { waLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 const PATH = "/somnath-dwarka-tour-package/";
 
@@ -195,6 +196,7 @@ function seedToTourPackage(
 }
 
 export default async function PackagePillarPage() {
+  const contact = await getContact();
   const [hub, cms, seeds, c] = await Promise.all([
     getHubBySlug("somnath-dwarka-tour-package"),
     getPublishedPackages(),
@@ -526,7 +528,7 @@ export default async function PackagePillarPage() {
                 <ArrowRight size={14} className="relative z-[1] transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href={waLink(c.hero.whatsappMessage)}
+                href={waLink(contact, c.hero.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-6 py-2.5 text-xs sm:px-7 sm:py-3.5 sm:text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white"

@@ -9,8 +9,9 @@ import {
   Star, MapPin, Wifi, Wind, Utensils, Waves, Car, ShieldCheck, Coffee,
   Sparkles, MessageSquare, BedDouble, Wallet, Building2, Crown, Check,
 } from "lucide-react";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 
 interface Property {
   id: string;
@@ -66,6 +67,7 @@ const photoFor = (image: string | undefined, idx: number) =>
 
 /** `note` is CMS copy (page "hotel-city", listing.honestyNote), passed down by the server page. */
 export function HotelPropertyCards({ properties, city, note }: { properties: Property[]; city: string; note: string }) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<string>("All");
 
@@ -198,7 +200,7 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
                     Enquire &amp; Book
                   </button>
                   <a
-                    href={waLink(`Hi, I'm interested in ${p.name} (${p.tier}) in ${city}`)}
+                    href={waLink(contact, `Hi, I'm interested in ${p.name} (${p.tier}) in ${city}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp about ${p.name}`}

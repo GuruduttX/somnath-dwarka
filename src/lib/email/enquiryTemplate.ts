@@ -1,4 +1,5 @@
-import { BRAND, CONTACT, SITE_URL, waLink } from "@/src/config/site";
+import { BRAND, SITE_URL } from "@/src/config/site";
+import { waLink, type Contact } from "@/src/lib/contact";
 import { IEnquiry } from "@/src/types/enquiryTypes";
 
 type EnquiryLike = Pick<
@@ -80,10 +81,11 @@ export function enquiryConfirmationSubject(enquiry: EnquiryLike) {
     return `Thank you ${firstName(enquiry.name)} — we've received your enquiry | ${BRAND.shortName}`;
 }
 
-export function enquiryConfirmationHtml(enquiry: EnquiryLike) {
+export function enquiryConfirmationHtml(enquiry: EnquiryLike, contact: Contact) {
     const name = esc(firstName(enquiry.name));
     const summary = renderSummary(enquiry);
     const wa = waLink(
+        contact,
         `Hello, I just submitted an enquiry on ${SITE_URL} for ${enquiry.service}.`
     );
 
@@ -181,11 +183,11 @@ export function enquiryConfirmationHtml(enquiry: EnquiryLike) {
                 <tr>
                   <td style="padding:18px 20px;font:400 14px/1.8 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:${C.body};">
                     <strong style="color:${C.ink};">Need immediate help?</strong><br>
-                    Call / WhatsApp: <a href="tel:${CONTACT.phone}" style="color:${C.saffronDark};text-decoration:none;font-weight:600;">${esc(
-                        CONTACT.phoneDisplay
+                    Call / WhatsApp: <a href="tel:${contact.phone}" style="color:${C.saffronDark};text-decoration:none;font-weight:600;">${esc(
+                        contact.phoneDisplay
                     )}</a><br>
-                    Email: <a href="mailto:${CONTACT.email}" style="color:${C.saffronDark};text-decoration:none;font-weight:600;">${esc(
-                        CONTACT.email
+                    Email: <a href="mailto:${contact.email}" style="color:${C.saffronDark};text-decoration:none;font-weight:600;">${esc(
+                        contact.email
                     )}</a>
                   </td>
                 </tr>
@@ -218,7 +220,7 @@ export function enquiryConfirmationHtml(enquiry: EnquiryLike) {
 </html>`;
 }
 
-export function enquiryConfirmationText(enquiry: EnquiryLike) {
+export function enquiryConfirmationText(enquiry: EnquiryLike, contact: Contact) {
     const lines = summaryRows(enquiry).map(([l, v]) => `  ${l}: ${v}`);
     return [
         `Thank you, ${firstName(enquiry.name)}!`,
@@ -226,7 +228,7 @@ export function enquiryConfirmationText(enquiry: EnquiryLike) {
         `We've received your enquiry. A pilgrimage expert will get back to you within 2 hours with a personalised plan and pricing.`,
         "",
         ...(lines.length ? ["Your enquiry:", ...lines, ""] : []),
-        `Need immediate help? Call/WhatsApp ${CONTACT.phoneDisplay} or email ${CONTACT.email}`,
+        `Need immediate help? Call/WhatsApp ${contact.phoneDisplay} or email ${contact.email}`,
         "",
         BRAND.name,
         SITE_URL,

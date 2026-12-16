@@ -10,9 +10,10 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 import { FLEET_IMAGE } from "@/src/config/fleetImages";
 import Image from "@/src/components/shared/Img";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 // Helper type for crumbs
 interface Crumb {
@@ -115,6 +116,7 @@ export default function TaxiHero({
   serves,
   verified = false,
 }: TaxiHeroProps) {
+  const contact = useContact();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"calc" | "map" | "fleet">("calc");
   
@@ -366,7 +368,7 @@ Please confirm availability and final pricing.`;
                 Book Pilgrim Cab
               </button>
               <a
-                href={waLink(`Hi, I am looking to book a taxi service: ${ctaContext}`)}
+                href={waLink(contact, `Hi, I am looking to book a taxi service: ${ctaContext}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-6 py-3 text-sm font-semibold text-orange-700 shadow-xs hover:border-orange-300 hover:bg-orange-50/10 transition-transform hover:-translate-y-0.5 font-dm"
@@ -551,7 +553,7 @@ Please confirm availability and final pricing.`;
                       {/* Actions */}
                       <div className="grid grid-cols-2 gap-2 mt-4">
                         <a
-                          href={waLink(getWhatsAppMessage())}
+                          href={waLink(contact, getWhatsAppMessage())}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 py-3 px-3 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-green-500 hover:shadow-md rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-transform hover:-translate-y-0.5 font-dm"

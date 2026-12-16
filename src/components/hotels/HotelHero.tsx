@@ -6,9 +6,10 @@ import { useState } from "react";
 import Image from "@/src/components/shared/Img";
 import { Sparkles, Star, MapPin, Waves, BedDouble, ShieldCheck, MessageSquare, ArrowRight, BadgeCheck, Wifi } from "lucide-react";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 import { rich, type RichBold } from "@/src/lib/pages/rich";
 import type { HotelsPageCopy } from "@/src/app/hotels/content";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 const HERO_IMG = "/images/hotels/hero.webp";
 
@@ -20,6 +21,7 @@ const Bold: RichBold = ({ children }) => <strong className="font-semibold text-o
 
 /** The hero's copy comes from the parent server page (CMS page "hotels", field hero). */
 export default function HotelHero({ copy }: { copy: HotelsPageCopy["hero"] }) {
+  const contact = useContact();
   const chips = copy.chips.map((label, i) => ({ icon: CHIP_ICONS[i % CHIP_ICONS.length], label }));
   const amenities = copy.amenities.map((label, i) => ({ icon: AMENITY_ICONS[i % AMENITY_ICONS.length], label }));
   const [open, setOpen] = useState(false);
@@ -99,7 +101,7 @@ export default function HotelHero({ copy }: { copy: HotelsPageCopy["hero"] }) {
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </button>
               <a
-                href={waLink(copy.whatsappMessage)}
+                href={waLink(contact, copy.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white active:translate-y-0 cursor-pointer"

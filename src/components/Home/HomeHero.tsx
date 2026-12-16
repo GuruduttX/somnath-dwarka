@@ -2,8 +2,9 @@ import Image from "@/src/components/shared/Img";
 import { MapPin, Sparkles, Navigation, CalendarDays, Star, ClipboardList } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import TrackedLink from "@/src/components/Home/sop/TrackedLink";
-import { waLink } from "@/src/config/site";
 import { getHomeCopy } from "@/src/app/content";
+import { waLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 const CARD_SOMNATH = "/images/home/SomnathLongImage.webp";
 const CARD_DWARKA = "/images/home/DwarikaLongImage.webp";
@@ -49,6 +50,7 @@ function highlight(text: string, phrases: readonly string[]) {
  * CMS-editable (src/app/content.ts, page id "home").
  */
 export default async function HomeHero() {
+  const contact = await getContact();
   const { hero, waText } = await getHomeCopy();
   // The headline sets "Dwarka" in the gradient italic, wherever an edit puts it.
   const at = hero.h1.indexOf("Dwarka");
@@ -206,7 +208,7 @@ export default async function HomeHero() {
             {/* CTAs */}
             <div className="h-anim hd4 mt-7 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-3">
               <TrackedLink
-                href={waLink(waText)}
+                href={waLink(contact, waText)}
                 external
                 event="whatsapp_click"
                 label="home_hero"

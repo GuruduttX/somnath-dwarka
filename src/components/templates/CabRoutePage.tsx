@@ -15,6 +15,7 @@ import type { RouteCopyItem } from "@/src/lib/cms-groups/taxi";
 import type { CAB_ROUTE_TEMPLATE_DEFAULTS } from "@/src/app/somnath-dwarka-taxi-service/[slug]/content";
 import { fillSlots, taxiRich } from "@/src/components/taxi/TaxiRich";
 import { Check, X, Star, ArrowRight, Phone } from "lucide-react";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /**
  * Cab route page body.
@@ -33,7 +34,7 @@ const card =
 const h2 = "text-2xl font-bold text-slate-950 mb-4 flex items-center gap-2";
 const bar = <span className="h-6 w-1 rounded-full bg-orange-500 inline-block" />;
 
-export default function CabRoutePage({
+export default async function CabRoutePage({
   slug,
   route: r,
   copy,
@@ -47,6 +48,7 @@ export default function CabRoutePage({
   /** The live cab route list, for the related links. */
   siblings: SeedCabRoute[];
 }) {
+  const contact = await getContact();
   const related = buildRelatedLinks({
     self: cabPath(slug),
     pillar: { target: CAB_HUB, anchor: "all taxi routes & fares" },
@@ -313,11 +315,11 @@ export default function CabRoutePage({
             <h2 className={h2}>{bar}{copy.cta.heading}</h2>
             <p className="text-slate-600 leading-relaxed">{taxiRich(copy.cta.body)}</p>
             <a
-              href={`tel:${OPERATOR.phone}`}
+              href={`tel:${contact.phone}`}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600"
             >
               <Phone size={15} />
-              {t.callLabel} {OPERATOR.phone}
+              {t.callLabel} {contact.phone}
             </a>
           </div>
         </Section>
@@ -344,7 +346,7 @@ export default function CabRoutePage({
             name: OPERATOR.localUnit,
             parent: OPERATOR.parent,
             parentSlogan: OPERATOR.parentSlogan,
-            telephone: OPERATOR.phone,
+            telephone: contact.phone,
             foundingDate: OPERATOR.foundingDate,
             founder: OPERATOR.founder,
             languages: OPERATOR.languages,

@@ -20,6 +20,7 @@ import { AIRPORT_COPY_DATASET, AIRPORT_TAXIS_DATASET } from "@/src/lib/cms-group
 import { fillSlots, taxiRich } from "@/src/components/taxi/TaxiRich";
 import { AIRPORT_TEMPLATE_PAGE } from "../content";
 import { Check, X, Star, ArrowRight, Phone } from "lucide-react";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 const HUB = "/somnath-dwarka-taxi-service/";
 const BASE = `${HUB}airport-taxi/`;
@@ -60,6 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * page copy. An airport with no copy item still renders the data-driven sections.
  */
 export default async function AirportTaxiPage({ params }: Params) {
+  const contact = await getContact();
   const { airport } = await params;
   const [a, copy, t, airports] = await Promise.all([
     getDatasetItem(AIRPORT_TAXIS_DATASET, airport),
@@ -311,11 +313,11 @@ export default async function AirportTaxiPage({ params }: Params) {
             <h2 className={h2}>{bar}{copy.cta.heading}</h2>
             <p className="text-slate-600 leading-relaxed">{taxiRich(copy.cta.body)}</p>
             <a
-              href={`tel:${OPERATOR.phone}`}
+              href={`tel:${contact.phone}`}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600"
             >
               <Phone size={15} />
-              {t.callLabel} {OPERATOR.phone}
+              {t.callLabel} {contact.phone}
             </a>
           </div>
         </Section>
@@ -341,7 +343,7 @@ export default async function AirportTaxiPage({ params }: Params) {
             name: OPERATOR.localUnit,
             parent: OPERATOR.parent,
             parentSlogan: OPERATOR.parentSlogan,
-            telephone: OPERATOR.phone,
+            telephone: contact.phone,
             foundingDate: OPERATOR.foundingDate,
             founder: OPERATOR.founder,
             languages: OPERATOR.languages,

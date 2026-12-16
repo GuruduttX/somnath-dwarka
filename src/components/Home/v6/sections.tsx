@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Section from "@/src/components/shared/Section";
-import { CONTACT, RESPONSE_SLA, telLink, waLink, type Offer } from "@/src/config/site";
+import { CONTACT, RESPONSE_SLA, type Offer } from "@/src/config/site";
 import { DynamicIcon } from "./AnimatedIcons";
+import { waLink, telLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /**
  * Static home sections from the v6 home-page map: §4 explore by interest,
@@ -279,7 +281,8 @@ export function HowItWorks() {
  * CONTACT.napConfirmed is true, matching the gate on localBusinessSchema:
  * an unconfirmed NAP is a citation liability, not a trust signal.
  */
-export function CoverageAndPresence() {
+export async function CoverageAndPresence() {
+  const contact = await getContact();
   const { address, napConfirmed, phoneDisplay, email } = CONTACT;
 
   return (
@@ -295,10 +298,10 @@ export function CoverageAndPresence() {
           <h3 className="mb-2 text-sm font-semibold text-gray-900">Talk to a local planner</h3>
           <ul className="space-y-1 text-sm text-gray-700">
             <li>
-              <a href={telLink()} className="hover:text-orange-600">{phoneDisplay}</a>
+              <a href={telLink(contact)} className="hover:text-orange-600">{phoneDisplay}</a>
             </li>
             <li>
-              <a href={waLink("Trip enquiry from the website")} className="hover:text-orange-600">
+              <a href={waLink(contact, "Trip enquiry from the website")} className="hover:text-orange-600">
                 WhatsApp us
               </a>
             </li>

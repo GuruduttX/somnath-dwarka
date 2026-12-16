@@ -45,7 +45,7 @@ export const RATE_CARD_VEHICLES = [
 ] as const;
 
 /** Shown under the route table, verbatim from the SOP. */
-export const RATE_CARD_DISCLAIMER = `Prices shown are indicative. The Somnath to Dwarka figure is a sedan base fare; other vehicles and round trips are priced on request. Send your route and dates to ${OPERATOR.phone} for a firm quote.`;
+export const RATE_CARD_DISCLAIMER = `Prices shown are indicative. The Somnath to Dwarka figure is a sedan base fare; other vehicles and round trips are priced on request. Send your route and dates to {{phoneE164}} for a firm quote.`;
 
 export const FARE_RATE_CARD = {
   titleTag: "Somnath Dwarka Taxi Fare | Rate Card",
@@ -66,7 +66,7 @@ export const FARE_RATE_CARD = {
     { label: "Driver charges", value: "Included in every fare" },
     { label: "Example", value: "Somnath to Dwarka, sedan, from ₹4,500 (indicative)" },
     { label: "Confirmed", value: "In writing before you book, with no hidden fees" },
-    { label: "Get a quote", value: `Call or WhatsApp ${OPERATOR.phone}` },
+    { label: "Get a quote", value: `Call or WhatsApp {{phoneE164}}` },
   ],
 
   howFaresWork: {
@@ -165,6 +165,6 @@ export const FARE_RATE_CARD = {
 
   cta: {
     heading: "Get your fare",
-    body: `Send your route, dates and number of travellers, and we send a firm all-in fare with the vehicle confirmed. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+    body: `Send your route, dates and number of travellers, and we send a firm all-in fare with the vehicle confirmed. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
   },
 } as const;

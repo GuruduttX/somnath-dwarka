@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CountryCodeSelector } from "./CountryCodeSelector";
 import { Map, Car, Hotel, Flame, MessageCircleMore } from "lucide-react";
 import { submitEnquiry } from "@/src/lib/crm/atlasLead";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -395,6 +396,7 @@ function Step3({ form, setForm, handleSubmit, loading, onBack }: any) {
 // ─── Step 4 — Success ─────────────────────────────────────────────────────────
 
 function Success({ form, setOpen }: any) {
+  const contact = useContact();
   return (
     <div
       style={{
@@ -460,7 +462,7 @@ function Success({ form, setOpen }: any) {
 
         {/* WhatsApp CTA */}
         <a
-          href={`https://wa.me/917300620809?text=Hello%20Radhe%2C%20I%20want%20to%20inquire%20about%20tour%20packages`}
+          href={`https://wa.me/${contact.whatsapp}?text=Hello%20Radhe%2C%20I%20want%20to%20inquire%20about%20tour%20packages`}
           target="_blank"
           rel="noopener noreferrer"
           style={{

@@ -7,13 +7,14 @@ import RelatedLinks, { type RelatedLink } from "@/src/components/shared/RelatedL
 import JsonLd from "@/src/components/seo/JsonLd";
 import CustomPackageCTA from "@/src/components/shared/CustomPackageCTA";
 import { webPageSchema, type Crumb } from "@/src/lib/seo";
-import { waLink } from "@/src/config/site";
 import { INTEREST_FALLBACK_IMAGES } from "@/src/config/interestHubs";
 import { getDatasetItem, getDatasetRecord } from "@/src/lib/datasets/store";
 import { INTEREST_HUBS_DATASET, INTEREST_SPOKE_IMAGES_DATASET } from "@/src/lib/cms-groups/destinations";
 import InterestCardImage from "./InterestCardImage";
 import { DEFAULT_INTEREST_HUB, type InterestLabels } from "./content";
 import { fillVars, withDefaults } from "../copy";
+import { waLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /** A spoke of an interest hub, as read from the CMS. */
 export type InterestEntry = {
@@ -273,6 +274,7 @@ export default async function InterestHubTemplate({
   related: RelatedLink[];
   extraSchema?: Record<string, unknown> | null;
 }) {
+  const contact = await getContact();
   // The hub's theme and labels: its site_interest_hubs item (editable through the CMS).
   const [item, images] = await Promise.all([
     getDatasetItem(INTEREST_HUBS_DATASET, slug),
@@ -368,7 +370,7 @@ export default async function InterestHubTemplate({
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href={waLink(fillVars(labels.whatsappMessage, v))}
+              href={waLink(contact, fillVars(labels.whatsappMessage, v))}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white"

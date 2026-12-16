@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { X, User, Mail, Phone, MessageSquare, CheckCircle2, Loader2 } from "lucide-react";
 import { isAdminSurface } from "@/src/config/routes";
 import { submitEnquiry } from "@/src/lib/crm/atlasLead";
+import { useSiteContent } from "@/src/components/shared/SiteContentProvider";
 
 /**
  * Site-wide lead-capture popup. Opens 10s after each full page load / refresh —
@@ -32,6 +33,7 @@ const isBlockedPath = (path: string) =>
 
 export default function EnquiryPopup() {
   const pathname = usePathname();
+  const { enquiryPopup: copy } = useSiteContent();
 
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -111,7 +113,7 @@ export default function EnquiryPopup() {
       onMouseDown={(e) => e.target === e.currentTarget && close()}
       role="dialog"
       aria-modal="true"
-      aria-label="Plan your Somnath Dwarka trip"
+      aria-label={copy.dialogLabel}
     >
       <div
         className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl
@@ -134,10 +136,10 @@ export default function EnquiryPopup() {
           <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/15 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
           <h2 className="relative text-xl font-bold text-white">
-            Plan Your Somnath Dwarka Yatra
+            {copy.title}
           </h2>
           <p className="relative mt-1 text-sm text-orange-50/90">
-            Share your details — we&apos;ll call you back with the best plan &amp; price.
+            {copy.subtitle}
           </p>
         </div>
 
@@ -145,9 +147,9 @@ export default function EnquiryPopup() {
         {done ? (
           <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
             <CheckCircle2 className="text-green-500" size={54} />
-            <h3 className="text-lg font-semibold text-gray-800">Thank you!</h3>
+            <h3 className="text-lg font-semibold text-gray-800">{copy.successTitle}</h3>
             <p className="text-sm text-gray-500">
-              Your enquiry is received. Our team will reach out to you shortly.
+              {copy.successText}
             </p>
           </div>
         ) : (
@@ -159,7 +161,7 @@ export default function EnquiryPopup() {
                 required
                 value={form.name}
                 onChange={(e) => update("name", e.target.value)}
-                placeholder="Full name"
+                placeholder={copy.namePlaceholder}
                 className={fieldCls}
                 style={noOutline}
               />
@@ -172,7 +174,7 @@ export default function EnquiryPopup() {
                 type="email"
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
-                placeholder="Email address"
+                placeholder={copy.emailPlaceholder}
                 className={fieldCls}
                 style={noOutline}
               />
@@ -191,7 +193,7 @@ export default function EnquiryPopup() {
                 inputMode="numeric"
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value.replace(/[^\d]/g, ""))}
-                placeholder="Phone / WhatsApp number"
+                placeholder={copy.phonePlaceholder}
                 className={`${fieldCls} pl-[4.6rem]`}
                 style={noOutline}
                 maxLength={15}
@@ -205,7 +207,7 @@ export default function EnquiryPopup() {
                 rows={3}
                 value={form.message}
                 onChange={(e) => update("message", e.target.value)}
-                placeholder="Your message (travel dates, group size…)"
+                placeholder={copy.messagePlaceholder}
                 className={`${fieldCls} resize-none`}
                 style={noOutline}
               />
@@ -213,7 +215,7 @@ export default function EnquiryPopup() {
 
             {status === "error" && (
               <p className="text-sm text-red-500" role="alert">
-                Please enter a valid name and phone number.
+                {copy.errorMessage}
               </p>
             )}
 
@@ -227,10 +229,10 @@ export default function EnquiryPopup() {
             >
               {status === "sending" ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" /> Sending…
+                  <Loader2 size={16} className="animate-spin" /> {copy.sendingLabel}
                 </>
               ) : (
-                "Get a Callback"
+                copy.submitLabel
               )}
             </button>
 

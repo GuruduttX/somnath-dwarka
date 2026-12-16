@@ -104,7 +104,7 @@ export const HOTELS_HUB: HotelPageCopy = {
     { label: "Vetted", value: "Every hotel personally vetted, not just listed" },
     { label: "Meals", value: "Pure vegetarian options, some prasad-style" },
     { label: "Bundled", value: "Book with your cab and tour package on one booking" },
-    { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+    { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
   ],
   chooseByBudget: {
     heading: "Choose by budget",
@@ -181,7 +181,7 @@ export const HOTELS_HUB: HotelPageCopy = {
   },
   cta: {
     heading: "Book your stay",
-    body: `Tell us your dates, budget and group size, and we confirm a vetted hotel near the temple before you pay. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+    body: `Tell us your dates, budget and group size, and we confirm a vetted hotel near the temple before you pay. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
   },
   propertiesNote:
     "These are examples of the vetted stays we book. Share your budget and we match one. No room rates are fixed here, since they change with the season and the hotel.",
@@ -202,7 +202,7 @@ export const HOTELS_SOMNATH: HotelPageCopy = {
     { label: "Range", value: "Dharamshalas and guesthouses to mid-range and premium hotels" },
     { label: "Meals", value: "Pure vegetarian options, some prasad-style" },
     { label: "Bundled", value: "Book with your cab and tour package on one booking" },
-    { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+    { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
   ],
   whereToStay: {
     heading: "Where to stay in Somnath",
@@ -288,7 +288,7 @@ export const HOTELS_SOMNATH: HotelPageCopy = {
   },
   cta: {
     heading: "Book your Somnath stay",
-    body: `Tell us your dates, budget and group size, and we confirm a vetted hotel near the temple before you pay. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+    body: `Tell us your dates, budget and group size, and we confirm a vetted hotel near the temple before you pay. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
   },
   propertiesNote:
     "Somnath is a pilgrimage town, so its top tier is 4-star, with no international 5-star here. We also book mid-range hotels, trust stays and dharamshalas near the Jyotirlinga. Share your budget and dates and we confirm a room before you pay.",
@@ -309,7 +309,7 @@ export const HOTELS_DWARKA: HotelPageCopy = {
     { label: "Range", value: "Dharamshalas and guesthouses to mid-range and premium hotels" },
     { label: "Meals", value: "Pure vegetarian options, some prasad-style" },
     { label: "Bundled", value: "Book with your cab and tour package on one booking" },
-    { label: "Book", value: `Call or WhatsApp ${OPERATOR.phone}` },
+    { label: "Book", value: `Call or WhatsApp {{phoneE164}}` },
   ],
   whereToStay: {
     heading: "Where to stay in Dwarka",
@@ -393,7 +393,7 @@ export const HOTELS_DWARKA: HotelPageCopy = {
   },
   cta: {
     heading: "Book your Dwarka stay",
-    body: `Tell us your dates, budget and group size, and we confirm a vetted hotel near the temple before you pay. Call or message ${OPERATOR.phone} on WhatsApp for the fastest reply.`,
+    body: `Tell us your dates, budget and group size, and we confirm a vetted hotel near the temple before you pay. Call or message {{phoneE164}} on WhatsApp for the fastest reply.`,
   },
   propertiesNote:
     "Dwarka's premier option is the Wyndham-branded Hawthorn Suites, with several 4-star hotels near the Dwarkadhish temple. We also book mid-range hotels, guesthouses and dharamshalas near Gomti ghat. Share your budget and dates and we confirm a room before you pay.",

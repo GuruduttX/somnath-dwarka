@@ -4,6 +4,7 @@ import { FloatingInput } from "@/src/utils/FloatingInput";
 import { FloatingTextarea } from "@/src/utils/FloatingTextarea";
 import { useState } from "react";
 import { submitEnquiry } from "@/src/lib/crm/atlasLead";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 
 export default function SideForm() {
   const [loading, setLoading] = useState(false);
@@ -23,7 +24,7 @@ export default function SideForm() {
     travelWith: "",
   });
 
-  const WHATSAPP = "917300620809";
+  const { whatsapp: WHATSAPP } = useContact();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

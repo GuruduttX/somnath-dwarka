@@ -28,7 +28,7 @@ export default async function page(){
     return (
         <>
          <Navbar/>
-         <AboutHero/>
+         <AboutHero content={c.hero}/>
          <AboutWhoWeAre content={c.whoWeAre}/>
          <AboutDifferent content={c.different}/>
          <JsonLd

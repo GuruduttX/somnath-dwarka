@@ -9,6 +9,7 @@ import { useState } from "react";
 import { ArrowRight, Phone, MapPin, Star, Sparkles } from "lucide-react";
 import { rich, type RichBold } from "@/src/lib/pages/rich";
 import { TOUR_ARCHIVE_CTA_COPY, type TourArchiveCtaCopy } from "./copy";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
 
 /** Icons for the highlight pills, in order (repeating if more pills are added). */
@@ -18,6 +19,7 @@ const WhiteBold: RichBold = ({ children }) => <strong className="font-semibold t
 
 /** The words come from `copy` (each hub's CMS-editable PageDef passes it down). */
 export default function TourArchiveCTA({ copy = TOUR_ARCHIVE_CTA_COPY }: { copy?: TourArchiveCtaCopy }) {
+  const contact = useContact();
   const [isFormOpen, setIsFromOpen] = useState(false);
 
   return (
@@ -150,7 +152,7 @@ export default function TourArchiveCTA({ copy = TOUR_ARCHIVE_CTA_COPY }: { copy?
                   <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
                 <a
-                  href="https://wa.me/917300620809"
+                  href={`https://wa.me/${contact.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/18 active:translate-y-0 sm:w-auto cursor-pointer"

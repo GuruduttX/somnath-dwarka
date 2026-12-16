@@ -4,8 +4,9 @@ import dynamic from "next/dynamic";
 
 import { useState } from "react";
 import { Clock, Sparkles, ArrowRight, MessageSquare, BadgeCheck, AlertCircle } from "lucide-react";
+import { waLink } from "@/src/lib/contact";
+import { useContact } from "@/src/components/shared/SiteContentProvider";
 const CommonEnquiryForm = dynamic(() => import("@/src/utils/CommanEnquiryForm"), { ssr: false });
-import { waLink } from "@/src/config/site";
 
 /** CMS copy of the hero (the "temple-topic-template" page), placeholders already filled by the server parent. */
 export type TempleHeroLabels = {
@@ -31,6 +32,7 @@ export default function TempleInfoHero({
   verified: boolean;
   labels: TempleHeroLabels;
 }) {
+  const contact = useContact();
   const [open, setOpen] = useState(false);
 
   return (
@@ -106,7 +108,7 @@ export default function TempleInfoHero({
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </button>
               <a
-                href={waLink(labels.whatsappMessage)}
+                href={waLink(contact, labels.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white active:translate-y-0"

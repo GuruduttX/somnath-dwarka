@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Sparkles, ArrowRight, MapPin, Navigation } from "lucide-react";
-import { waLink } from "@/src/config/site";
+import { waLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 /**
  * The shared hero for a package hub: warm wash, animated temple silhouette,
@@ -17,7 +18,7 @@ import { waLink } from "@/src/config/site";
  */
 export type HubHeroStat = { value: string; label: string };
 
-export default function PackageHubHero({
+export default async function PackageHubHero({
   headline,
   description,
   mobileImage,
@@ -36,6 +37,7 @@ export default function PackageHubHero({
   browseLabel?: string;
   whatsappLabel?: string;
 }) {
+  const contact = await getContact();
   return (
     <section id="hero" className="font-dm relative -mt-28 flex flex-col overflow-hidden">
       <style>{`
@@ -159,7 +161,7 @@ export default function PackageHubHero({
               <ArrowRight size={14} className="relative z-[1] transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href={waLink(waMessage)}
+              href={waLink(contact, waMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-6 py-2.5 text-xs sm:px-7 sm:py-3.5 sm:text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white"

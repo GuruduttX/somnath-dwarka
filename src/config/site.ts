@@ -42,7 +42,11 @@ export const BRAND = {
   socialProfiles: [] as string[],
 } as const;
 
-/** Contact / NAP — client to confirm (SOP §16). */
+/**
+ * Contact / NAP — client to confirm (SOP §16). phone, phoneDisplay, whatsapp
+ * and email are only the fallbacks: pages read them through getContact() /
+ * useContact() (src/lib/contact.ts), which apply the CMS "site-settings" edits.
+ */
 export const CONTACT = {
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+917300620809",
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "+91 73006 20809",
@@ -70,7 +74,6 @@ export const OPERATOR = {
   localUnit: "Somnath Dwarka Tour Package",
   parent: "Experience My India",
   parentSlogan: "India's Most Trusted Tour Operator",
-  phone: "+917300620809",
   foundingDate: "2018",
   founder: "Harsh Rawat",
   gstin: "09BZFPM8067A1Z9",
@@ -85,12 +88,6 @@ export const OPERATOR = {
  * guessed street address.
  */
 export const REGISTERED_ADDRESS = "";
-
-export const waLink = (text?: string) =>
-  `https://wa.me/${CONTACT.whatsapp}${
-    text ? `?text=${encodeURIComponent(text)}` : ""
-  }`;
-export const telLink = () => `tel:${CONTACT.phone}`;
 
 /**
  * Core verified facts (SOP §11). These must also appear as plain crawlable

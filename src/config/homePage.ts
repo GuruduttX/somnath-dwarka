@@ -9,7 +9,7 @@
  * asks that they be set to the real selling price before ad spend — edit
  * HOME_TIERS, and HOME_PRICE_FROM follows automatically.
  */
-import { CONTACT, OPERATOR } from "@/src/config/site";
+import { OPERATOR } from "@/src/config/site";
 
 export const HOME_OPERATOR = OPERATOR.parent; // "Experience My India"
 
@@ -62,7 +62,7 @@ export const HOME_HERO = {
   priceLine: `From Rs ${inr(HOME_PRICE_FROM)} per person on twin-sharing`,
   priceTail:
     "for the 2 nights and 3 days Dwarka and Somnath route. Budget-friendly and premium options both available.",
-  cta: `WhatsApp ${CONTACT.phoneDisplay}`,
+  cta: `WhatsApp {{phoneDisplay}}`,
   /** Phrases in `lead` the hero sets in bold orange, like the price. */
   highlights: ["Dwarka and Somnath", "Named 4 and 5 star hotels", "private air-conditioned car"],
 };
@@ -257,7 +257,7 @@ export const HOME_CONCERNS: { q: string; a: string }[] = [
   },
   {
     q: "Who are you?",
-    a: `${HOME_OPERATOR} is a local operator, reachable on one number, ${CONTACT.phoneDisplay}, with your coordinator named from the first message.`,
+    a: `${HOME_OPERATOR} is a local operator, reachable on one number, {{phoneDisplay}}, with your coordinator named from the first message.`,
   },
 ];
 

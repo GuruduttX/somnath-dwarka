@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/src/components/shared/PageShell";
-import { waLink } from "@/src/config/site";
 import {
   Home,
   Compass,
@@ -15,6 +14,8 @@ import {
 } from "lucide-react";
 import { getPageCopy } from "@/src/lib/sectionCopy";
 import { NOT_FOUND_PAGE } from "./not-found-content";
+import { waLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -30,6 +31,7 @@ const POPULAR_ICONS = [Compass, Car, MapPin, Sparkles, Calendar, ArrowRight];
 
 /* Copy: ./not-found-content.ts (CMS page "not-found"), read without the hidden-page check: this page must always render. */
 export default async function NotFound() {
+  const contact = await getContact();
   const c = await getPageCopy(NOT_FOUND_PAGE);
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Page Not Found", path: "/404/" }]}>
@@ -67,7 +69,7 @@ export default async function NotFound() {
           </Link>
 
           <a
-            href={waLink(c.whatsappMessage)}
+            href={waLink(contact, c.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-green-300 bg-green-50 px-6 py-3.5 text-sm font-bold text-green-800 hover:bg-green-100 hover:border-green-400 transition"

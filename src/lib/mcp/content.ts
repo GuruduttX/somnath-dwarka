@@ -161,7 +161,7 @@ export function somnathSite(origin: string): Site {
           "{type:'packages', heading, intro, packageSlugs[]} (live cards of published tour packages, by slug) | " +
           "{type:'image', image, imageAlt, caption} | {type:'table', heading, columns[], rows[[cell, ...]]} | " +
           "{type:'cta', heading, text, button {label, href}}; faqs[{q, a}] (plain text), showEnquiryForm (default true). " +
-          "Text is plain: no HTML; use **bold**, [anchor](/path/) and the tokens {{whatsapp}}, {{whatsappUrl}}, {{phone}}, {{phoneUrl}}, {{email}}. " +
+          "Text is plain: no HTML; use **bold**, [anchor](/path/) and the tokens {{whatsapp}}, {{whatsappUrl}}, {{phone}}, {{phoneUrl}}, {{phoneDisplay}}, {{phoneE164}}, {{email}}. " +
           "Links: a site path, #enquiry-section, https://, tel: or mailto:. Images: https URLs (upload_image gives one). " +
           "update_item: top-level fields replace the stored ones (send all sections when changing one); inside meta and hero, sub-fields left out keep " +
           "their value. Changing the slug moves the page and its old URL redirects to the new one. A draft can be previewed after signing in to the " +
@@ -186,7 +186,7 @@ export function somnathSite(origin: string): Site {
           "update_item: send whole top-level fields; each replaces the stored value after the site checks it against the page's shape " +
           "(unknown fields and wrong types are refused with a message). Inside an object field, leaving a sub-field out keeps its current value; " +
           "new list items get empty values for fields they leave out. Send a field as null to restore its code default. Text can use " +
-          "[anchor](/path/) links and **bold** where the page notes say so, and the tokens {{whatsapp}}, {{whatsappUrl}}, {{phone}}, {{phoneUrl}}, " +
+          "[anchor](/path/) links and **bold** where the page notes say so, and the tokens {{whatsapp}}, {{whatsappUrl}}, {{phone}}, {{phoneUrl}}, {{phoneDisplay}}, {{phoneE164}}, " +
           "{{email}} (values live in 'site-settings'). " +
           "Hiding: pages other than the home page and site-wide settings have pageStatus ('live' | 'hidden') and redirectTo. A hidden page answers 404, " +
           "or permanently redirects to redirectTo (a path like '/about/' or a full https URL), and leaves the sitemap. Setting pageStatus back to " +

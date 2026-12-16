@@ -7,6 +7,7 @@
  */
 import type { Metadata } from "next";
 import { SITE_URL, BRAND, CONTACT, IS_STAGING, OPERATOR } from "@/src/config/site";
+import type { Contact } from "@/src/lib/contact";
 
 export type Crumb = { name: string; path: string };
 
@@ -190,7 +191,7 @@ export function sanitizeSchemaOverride(raw: string): LdNode[] | null {
   return kept.map((n) => ({ "@context": "https://schema.org", ...(stripNotes(n) as LdNode) }));
 }
 
-export function organizationSchema() {
+export function organizationSchema(contact: Contact) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -232,8 +233,8 @@ export function organizationSchema() {
     // localBusinessSchema until the client confirms it.
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: CONTACT.phone,
-      email: CONTACT.email,
+      telephone: contact.phone,
+      email: contact.email,
       contactType: "customer service",
       areaServed: "IN",
       availableLanguage: ["en", "hi", "gu"],
@@ -267,7 +268,7 @@ export function websiteSchema() {
  * the footer publishes on every page; add the street and postal code to
  * CONTACT.address as they are confirmed and the schema picks them up.
  */
-export function localBusinessSchema() {
+export function localBusinessSchema(contact: Contact) {
   if (!CONTACT.napConfirmed) return null;
   const a = CONTACT.address;
   return {
@@ -279,8 +280,8 @@ export function localBusinessSchema() {
     image: BRAND.ogImage,
     logo: BRAND.logo,
     description: BRAND.tagline,
-    telephone: CONTACT.phone,
-    email: CONTACT.email,
+    telephone: contact.phone,
+    email: contact.email,
     priceRange: "₹₹",
     foundingDate: OPERATOR.foundingDate,
     knowsLanguage: [...OPERATOR.languages],

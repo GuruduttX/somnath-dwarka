@@ -17,21 +17,39 @@ import {
   Home
 } from "lucide-react";
 import Link from "next/link";
+import { rich, type RichLink } from "@/src/lib/pages/rich";
+import type { AboutPageContent } from "@/src/app/about/content";
 
-const FEATURES = [
-  { Icon: Shield,    label: "VIP Darshan",     desc: "Priority queue & guided darshan" },
-  { Icon: Car,       label: "Private Cab",      desc: "AC vehicle, door-to-door pickup" },
-  { Icon: Hotel,     label: "Premium Hotels",   desc: "Handpicked, clean & comfortable" },
-  { Icon: UserCheck, label: "Expert Guide",     desc: "Local guides for every temple" },
-] as const;
+/** Icons of the feature cards, by position; the words are CMS copy (page "about"). */
+const FEATURE_ICONS = [Shield, Car, Hotel, UserCheck] as const;
 
+/* Figures stay in code; their labels are CMS copy. */
 const STATS = [
-  { value: "4,800+", label: "Happy Pilgrims" },
-  { value: "12 Yrs", label: "Experience"     },
-  { value: "4.9★",   label: "Average Rating" },
+  { value: "4,800+", label: "pilgrimsLabel" },
+  { value: "12 Yrs", label: "experienceLabel" },
+  { value: "4.9★",   label: "ratingLabel" },
 ] as const;
 
-export default function AboutHero() {
+const DescriptionLink: RichLink = ({ href, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="
+            font-semibold
+            text-[#FFD2A4]
+            underline
+            decoration-[#FF9A45]/40
+            underline-offset-4
+            transition
+            hover:text-[#FFB067]
+          "
+  >
+    {children}
+  </a>
+);
+
+export default function AboutHero({ content: c }: { content: AboutPageContent["hero"] }) {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 60);
@@ -115,7 +133,7 @@ export default function AboutHero() {
       "
     >
       <Home size={15} />
-      Home
+      {c.breadcrumbHome}
     </Link>
 
     <ChevronRight size={15} className="text-white/30" />
@@ -129,7 +147,7 @@ export default function AboutHero() {
         text-[#FFD2A4]
       "
     >
-      About Us
+      {c.breadcrumbCurrent}
     </div>
   </nav>
 
@@ -154,16 +172,16 @@ export default function AboutHero() {
           "
         >
           <Sparkles size={12} className="text-[#FFB067]" />
-          Sacred Gujarat Pilgrimage
+          {c.badge}
         </span>
       </div>
 
       {/* Headline */}
       <div className={`mt-6 ${fadeUp("delay-[120ms]")}`}>
         <h1 className="pb-2 text-3xl font-black leading-[1.02] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl xl:text-6xl">
-          About Somnath &
+          {c.titleLead}
           <span className="block italic text-[#FF9A45]">
-            Dwarka Tours
+            {c.titleHighlight}
           </span>
         </h1>
       </div>
@@ -177,26 +195,7 @@ export default function AboutHero() {
           sm:text-base
         "
       >
-        A trusted pilgrimage platform by{" "}
-        <a
-          href="https://experiencemyindia.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-            font-semibold
-            text-[#FFD2A4]
-            underline
-            decoration-[#FF9A45]/40
-            underline-offset-4
-            transition
-            hover:text-[#FFB067]
-          "
-        >
-          Experience My India
-        </a>
-        , built with local expertise, spiritual understanding,
-        and years of guiding devotees across the sacred temples
-        of Somnath, Dwarka, and Gujarat.
+        {rich(c.description, DescriptionLink)}
       </p>
 
       {/* Feature cards */}
@@ -205,7 +204,9 @@ export default function AboutHero() {
           "delay-[280ms]"
         )}`}
       >
-        {FEATURES.map(({ Icon, label, desc }) => (
+        {c.features.map(({ label, desc }, i) => {
+          const Icon = FEATURE_ICONS[i % FEATURE_ICONS.length];
+          return (
           <div
             key={label}
             className="
@@ -234,7 +235,8 @@ export default function AboutHero() {
               {desc}
             </p>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Buttons */}
@@ -257,7 +259,7 @@ export default function AboutHero() {
             sm:w-auto
           "
         >
-          Explore Packages
+          {c.exploreLabel}
 
           <ArrowRight
             size={16}
@@ -281,7 +283,7 @@ export default function AboutHero() {
           "
         >
           <Phone size={15} className="text-[#FFB067]" />
-          Talk to Expert
+          {c.talkLabel}
         </button>
       </div>
 
@@ -311,7 +313,7 @@ export default function AboutHero() {
             </p>
 
             <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-white/45">
-              {label}
+              {c[label]}
             </p>
           </div>
         ))}
@@ -345,14 +347,14 @@ export default function AboutHero() {
             <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 p-4 shadow-xl backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900 sm:text-lg">Somnath Temple</h3>
+                  <h3 className="text-base font-semibold text-gray-900 sm:text-lg">{c.mainImageTitle}</h3>
                   <div className="mt-1.5 flex items-center gap-1.5 text-gray-400">
                     <MapPin size={13} className="text-orange-500" />
-                    <span className="text-xs sm:text-sm">Veraval, Gujarat</span>
+                    <span className="text-xs sm:text-sm">{c.mainImageLocation}</span>
                   </div>
                 </div>
                 <span className="shrink-0 rounded-xl bg-orange-100 px-3 py-1.5 text-xs font-semibold text-orange-700">
-                  Sacred Tour
+                  {c.mainImageTag}
                 </span>
               </div>
 
@@ -381,9 +383,9 @@ export default function AboutHero() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-3">
-                <p className="text-xs font-semibold text-white">Dwarkadhish</p>
+                <p className="text-xs font-semibold text-white">{c.dwarkaTitle}</p>
                 <p className="mt-0.5 flex items-center gap-1 text-[10px] text-white/60">
-                  <MapPin size={8} /> Dwarka, Gujarat
+                  <MapPin size={8} /> {c.dwarkaLocation}
                 </p>
               </div>
             </div>
@@ -398,7 +400,7 @@ export default function AboutHero() {
                 <Sparkles size={18} className="text-orange-500" />
               </div>
               <div>
-                <p className="text-[11px] text-gray-400">Starting From</p>
+                <p className="text-[11px] text-gray-400">{c.priceLabel}</p>
                 <p className="text-xl font-bold text-gray-900">₹4,999</p>
               </div>
             </div>
@@ -418,9 +420,9 @@ export default function AboutHero() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-2.5">
-                <p className="text-[11px] font-semibold text-white">Somnath</p>
+                <p className="text-[11px] font-semibold text-white">{c.somnathTitle}</p>
                 <p className="mt-0.5 flex items-center gap-0.5 text-[9px] text-white/60">
-                  <MapPin size={7} /> Veraval
+                  <MapPin size={7} /> {c.somnathLocation}
                 </p>
               </div>
             </div>
@@ -434,7 +436,7 @@ export default function AboutHero() {
             <div className="flex h-7 w-7 items-center justify-center rounded-full bg-green-500">
               <MessageCircle size={13} className="text-white" />
             </div>
-            <span className="text-xs font-medium text-gray-700">Chat on WhatsApp</span>
+            <span className="text-xs font-medium text-gray-700">{c.chatLabel}</span>
           </div>
         </div>
       </div>

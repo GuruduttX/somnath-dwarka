@@ -9,12 +9,13 @@ import PackageExplorer from "@/src/components/TourArchive/PackageExplorer";
 import HangingDiyas from "@/src/components/TourArchive/HangingDiyas";
 import CustomPackageCTA from "@/src/components/shared/CustomPackageCTA";
 import { webPageSchema, type Crumb } from "@/src/lib/seo";
-import { waLink } from "@/src/config/site";
 import type { TourPackage } from "@/src/utils/TourData";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { DESTINATION_HUB_TEMPLATE_PAGE } from "./content";
 import { getDestinationTheme } from "./themes";
 import { fillVars } from "../copy";
+import { waLink } from "@/src/lib/contact";
+import { getContact } from "@/src/lib/pages/siteSettings";
 
 export type DestinationVariant = { label: string; slug: string; blurb?: string };
 
@@ -178,6 +179,7 @@ export default async function DestinationHubTemplate({
   pillarPath?: string;
   extraSchema?: Record<string, unknown> | null;
 }) {
+  const contact = await getContact();
   const [theme, c] = await Promise.all([getDestinationTheme(slug), getPageContent(DESTINATION_HUB_TEMPLATE_PAGE)]);
   const v = { name: theme.name, count: variants.length, s: variants.length === 1 ? "" : "s" };
   const { title, chips } = splitHeadline(h1);
@@ -283,7 +285,7 @@ export default async function DestinationHubTemplate({
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href={waLink(fillVars(c.whatsappMessage, v))}
+                href={waLink(contact, fillVars(c.whatsappMessage, v))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white"
