@@ -45,7 +45,7 @@ export default function HeroCarousel({ slides, h1 }: { slides: HeroSlide[]; h1: 
       onBlur={() => setPaused(false)}
       aria-roledescription="carousel"
     >
-      <div className="relative h-[460px] sm:h-[480px] lg:h-[560px]">
+      <div className="relative h-[340px] sm:h-[380px] md:h-[400px] lg:h-[440px] xl:h-[480px]">
         {slides.map((s, i) => {
           const on = i === active;
           const Title = i === 0 ? "h1" : "p";
@@ -69,17 +69,17 @@ export default function HeroCarousel({ slides, h1 }: { slides: HeroSlide[]; h1: 
               />
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/5" />
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              <div className="absolute inset-0 flex items-end pb-16 sm:items-center sm:pb-0">
-                <div className="max-w-[640px] px-6 sm:px-12 lg:px-16">
+              <div className="absolute inset-0 flex items-end pb-12 sm:items-center sm:pb-0">
+                <div className="max-w-[640px] px-5 sm:px-12 lg:px-16">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 sm:text-[12px]">{s.eyebrow}</p>
-                  <Title className="mt-3 text-[clamp(30px,6vw,56px)] font-[860] uppercase leading-[1.02] tracking-[-0.01em] text-white">
+                  <Title className="mt-2 text-[clamp(26px,5.5vw,52px)] font-[860] sm:mt-3 uppercase leading-[1.02] tracking-[-0.01em] text-white">
                     {i === 0 ? h1 : s.title}
                   </Title>
-                  <p className="mt-3 max-w-[520px] text-[15px] font-semibold leading-[22px] text-white/90 sm:text-[16px]">{s.sub}</p>
+                  <p className="mt-2 max-w-[520px] text-[14px] font-semibold leading-[20px] text-white/90 sm:mt-3 sm:text-[16px] sm:leading-[22px]">{s.sub}</p>
                   <Link
                     href={s.href}
                     tabIndex={on ? 0 : -1}
-                    className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-[14px] font-extrabold uppercase tracking-[0.04em] text-[#1a1a1a] transition-colors hover:bg-[#f5f3ef]"
+                    className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-[13px] sm:mt-6 sm:h-11 sm:px-5 sm:text-[14px] font-extrabold uppercase tracking-[0.04em] text-[#1a1a1a] transition-colors hover:bg-[#f5f3ef]"
                   >
                     {s.cta ?? "Explore"} <ArrowRight size={16} aria-hidden="true" />
                   </Link>
@@ -96,7 +96,7 @@ export default function HeroCarousel({ slides, h1 }: { slides: HeroSlide[]; h1: 
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous slide"
-            className="absolute left-4 top-1/2 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-[#1a1a1a] shadow-md hover:bg-[#f5f3ef] md:flex"
+            className="absolute left-4 top-1/2 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-[#1a1a1a] shadow-md hover:bg-[#f5f3ef] lg:flex"
           >
             <ChevronLeft size={20} />
           </button>
@@ -104,11 +104,11 @@ export default function HeroCarousel({ slides, h1 }: { slides: HeroSlide[]; h1: 
             type="button"
             onClick={() => go(1)}
             aria-label="Next slide"
-            className="absolute right-4 top-1/2 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-[#1a1a1a] shadow-md hover:bg-[#f5f3ef] md:flex"
+            className="absolute right-4 top-1/2 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-[#1a1a1a] shadow-md hover:bg-[#f5f3ef] lg:flex"
           >
             <ChevronRight size={20} />
           </button>
-          <div className="absolute bottom-[10px] left-6 flex gap-1.5 sm:left-12 lg:left-16">
+          <div className="absolute bottom-[6px] left-5 flex gap-1.5 sm:bottom-[10px] sm:left-12 lg:left-16">
             {slides.map((s, i) => (
               <button
                 key={s.title}
