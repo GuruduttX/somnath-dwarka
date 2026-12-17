@@ -23,10 +23,10 @@ export default function BlogSearch() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search blogs about Mathura & Vrindavan..."
           className="
-            w-full
+ w-full
             rounded-full
             border
-            border-amber-200
+            border-[#e6e3dc]
             bg-white
             py-4
             pl-12
@@ -38,7 +38,7 @@ export default function BlogSearch() {
             duration-300
             focus:border-amber-600
             focus:ring-4
-            focus:ring-amber-200
+            focus:ring-[#e6e3dc]
           "
         />
 

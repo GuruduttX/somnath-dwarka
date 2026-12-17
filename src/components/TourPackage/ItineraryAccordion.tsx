@@ -31,10 +31,10 @@ export default function ItineraryAccordion({ PackageData }: any) {
           return (
             <div
               key={index}
-              className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
-                isOpen
-                  ? "border-orange-200 bg-white shadow-md shadow-orange-100/60"
-                  : "border-orange-100 bg-white hover:border-orange-200 hover:shadow-sm"
+              className={`overflow-hidden rounded-xl border transition-all duration-200 ${
+ isOpen
+                  ? "border-[#e6e3dc] bg-white shadow-md "
+                  : "border-[#e6e3dc] bg-white hover:border-[#e6e3dc] hover:shadow-sm"
               }`}
             >
               {/* ── ROW HEADER ─────────────────────────────────── */}
@@ -46,8 +46,8 @@ export default function ItineraryAccordion({ PackageData }: any) {
                 {/* Day badge */}
                 <div
                   className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl transition-colors duration-200 sm:h-11 sm:w-11 ${
-                    isOpen
-                      ? "bg-orange-500 text-white shadow-md shadow-orange-300/40"
+ isOpen
+                      ? "bg-orange-500 text-white shadow-md "
                       : "bg-orange-100 text-orange-600"
                   }`}
                 >
@@ -81,7 +81,7 @@ export default function ItineraryAccordion({ PackageData }: any) {
                 <ChevronDown
                   size={17}
                   className={`shrink-0 text-orange-400 transition-transform duration-300 ${
-                    isOpen ? "rotate-180" : ""
+ isOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
@@ -89,7 +89,7 @@ export default function ItineraryAccordion({ PackageData }: any) {
               {/* ── CONTENT ────────────────────────────────────── */}
               <div
                 className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  isOpen ? "max-h-[800px]" : "max-h-0"
+ isOpen ? "max-h-[800px]" : "max-h-0"
                 }`}
               >
                 <div className="mx-4 h-px bg-orange-100 sm:mx-5" />
@@ -97,7 +97,7 @@ export default function ItineraryAccordion({ PackageData }: any) {
                 <div className="px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
                   <div
                     className="
-                      ItineraryContent
+ ItineraryContent
                       prose prose-sm max-w-none
                       text-gray-600
                       prose-p:leading-7 prose-p:text-gray-600

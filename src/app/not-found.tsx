@@ -37,7 +37,7 @@ export default async function NotFound() {
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Page Not Found", path: "/404/" }]}>
       <div className="max-w-4xl mx-auto px-4 pt-8 pb-16 text-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-orange-600 mb-6">
+        <div className="items-center gap-1.5 inline-flex mb-6 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
           <span>{c.badge}</span>
           <span className="h-1 w-1 rounded-full bg-orange-400" />
           <span>{c.badgeText}</span>
@@ -45,7 +45,7 @@ export default async function NotFound() {
 
         {/* Big visual number */}
         <h1 className="text-6xl sm:text-8xl font-extrabold tracking-tight text-gray-900">
-          <span className="bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500 bg-clip-text text-transparent">
+          <span className="text-[#63687a]">
             404
           </span>
         </h1>
@@ -62,7 +62,7 @@ export default async function NotFound() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/20 hover:from-orange-600 hover:to-amber-600 transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#ff5b00] px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:from-orange-600 hover:to-amber-600 transition"
           >
             <Home size={18} />
             <span>{c.homeButton}</span>
@@ -80,7 +80,7 @@ export default async function NotFound() {
 
           <Link
             href="/contact/"
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3.5 text-sm font-bold text-gray-700 hover:border-orange-300 hover:bg-orange-50/50 transition"
+            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3.5 text-sm font-bold text-gray-700 hover:border-orange-300 hover:bg-[#f8f7f4] transition"
           >
             <PhoneCall size={18} className="text-orange-500" />
             <span>{c.contactButton}</span>
@@ -99,7 +99,7 @@ export default async function NotFound() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group rounded-2xl border border-orange-100 bg-white p-5 shadow-sm hover:border-[#E87722] hover:shadow-md transition flex flex-col justify-between"
+                  className="group rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-sm hover:border-[#ff5b00] hover:shadow-md transition flex flex-col justify-between"
                 >
                   <div>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-50 text-orange-600 mb-3 group-hover:bg-orange-500 group-hover:text-white transition">

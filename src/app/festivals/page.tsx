@@ -13,6 +13,7 @@ import { FESTIVALS_DATASET } from "@/src/lib/cms-groups/catalog";
 import { getPublishedFestivals } from "@/src/lib/content";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { FESTIVALS_PAGE } from "./content";
+import { PATH_REDIRECTS } from "@/src/config/structure";
 
 const PATH = FESTIVALS_PAGE.path;
 /* Copy lives in ./content.ts and is editable through the CMS (page "festivals"). */
@@ -46,7 +47,7 @@ export default async function FestivalHubPage() {
   const c = await getPageContent(FESTIVALS_PAGE);
   const dbFestivals = (await getPublishedFestivals()) as Array<Record<string, unknown>>;
   // Admin-published festivals win; otherwise fall back to the seeded guides.
-  const festivals: FestivalItem[] = dbFestivals.length
+  const allFestivals: FestivalItem[] = dbFestivals.length
     ? dbFestivals.map(fromDb)
     : (await getDataset(FESTIVALS_DATASET)).map((f) => ({
         slug: f.slug,
@@ -61,6 +62,8 @@ export default async function FestivalHubPage() {
         crowd: f.crowd,
         highlights: f.highlights,
       }));
+  // Festivals folded into another page (PATH_REDIRECTS) are not listed.
+  const festivals = allFestivals.filter((f) => !PATH_REDIRECTS[`/festivals/${f.slug}/`]);
 
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Festivals", path: PATH }]} flushHero>
@@ -69,39 +72,39 @@ export default async function FestivalHubPage() {
       {/* ── Festival guides ── */}
       <div className="bg-white">
         <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-orange-700">
+          <div className="max-w-2xl">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Sparkles size={14} />
               {c.guides.badge}
             </span>
-            <h2 className="mt-5 text-3xl font-black leading-[1.1] tracking-[-0.02em] text-[#111827] sm:text-4xl">
-              {c.guides.headingStart} <span className="text-orange-500">{c.guides.headingHighlight}</span>
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-5">
+              {c.guides.headingStart} <span className="text-[#63687a]">{c.guides.headingHighlight}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
               {c.guides.intro}
             </p>
           </div>
 
           {/* ── Festival Calendar Banner ── */}
-          <div className="mt-8 mx-auto max-w-3xl">
+          <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mt-8 mx-auto">
             <Link
               href="/festivals/festival-calendar/"
-              className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-orange-100 bg-gradient-to-r from-orange-50/60 via-amber-50/20 to-orange-50/60 p-6 shadow-sm hover:shadow-md hover:border-orange-350 transition duration-300 group"
+              className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-6 shadow-sm hover:shadow-md hover:border-orange-350 transition duration-300 group"
             >
               <div className="flex items-center gap-4 text-left">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-md">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md">
                   <CalendarClock size={20} className="animate-pulse" />
                 </span>
                 <div>
-                  <h3 className="text-[15px] font-extrabold text-[#3a2416] leading-tight">
+                  <h3 className="text-[15px] font-extrabold text-[#1a2b49] leading-tight">
                     {c.calendarBanner.title}
                   </h3>
-                  <p className="text-xs text-[#6b4c38] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#63687a] mt-1 leading-relaxed">
                     {c.calendarBanner.text}
                   </p>
                 </div>
               </div>
-              <span className="flex items-center gap-1.5 px-4.5 py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition shadow-md shadow-orange-600/10 group-hover:shadow-orange-600/20 whitespace-nowrap">
+              <span className="flex items-center gap-1.5 px-4.5 py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition shadow-md group- whitespace-nowrap">
                 {c.calendarBanner.button}
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -115,16 +118,16 @@ export default async function FestivalHubPage() {
       </div>
 
       {/* ── Plan-ahead strip ── */}
-      <div className="mx-auto max-w-5xl px-4 py-12">
+      <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-12">
         <div className="grid gap-4 sm:grid-cols-3">
           {c.planAhead.map(({ title: t, text: s }, i) => ({ Icon: PLAN_AHEAD_ICONS[i % PLAN_AHEAD_ICONS.length], t, s })).map(({ Icon, t, s }) => (
-            <div key={t} className="group relative h-full overflow-hidden rounded-3xl border border-orange-100 bg-white p-6 shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_22px_50px_rgba(234,88,12,0.14)]">
+            <div key={t} className="group relative h-full overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 ">
               <span className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-orange-50 transition-transform duration-300 group-hover:scale-125" />
-              <span className="relative grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md">
+              <span className="relative grid h-10 w-10 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md">
                 <Icon size={18} />
               </span>
-              <p className="relative mt-4 text-[15px] font-bold text-[#3a2416]">{t}</p>
-              <p className="relative mt-1 text-[13px] leading-relaxed text-[#6b4c38]">{s}</p>
+              <p className="relative mt-4 text-[15px] font-bold text-[#1a2b49]">{t}</p>
+              <p className="relative mt-1 text-[13px] leading-relaxed text-[#63687a]">{s}</p>
             </div>
           ))}
         </div>
@@ -135,8 +138,8 @@ export default async function FestivalHubPage() {
       <CtaBand context={c.ctaContext} />
 
       {/* ── Related guides & services (Below CTA) ── */}
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <div className="border-t border-orange-100/60 pt-8">
+      <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-12">
+        <div className="border-t border-[#e6e3dc] pt-8">
           <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-4 flex items-center gap-1.5">
             <Sparkles size={11} className="text-orange-500" />
             <span>{c.relatedLabel}</span>
@@ -160,7 +163,7 @@ export default async function FestivalHubPage() {
                 <li key={l.target + l.anchor}>
                   <Link
                     href={l.target}
-                    className="group flex h-full items-center gap-3 rounded-2xl border border-orange-100 bg-white p-4 shadow-[0_4px_20px_rgba(234,88,12,0.03)] transition-all duration-250 hover:-translate-y-0.5 hover:border-orange-250 hover:shadow-[0_12px_36px_rgba(234,88,12,0.08)]"
+                    className="group flex h-full items-center gap-3 rounded-xl border border-[#e6e3dc] bg-white p-4 transition-all duration-250 hover:-translate-y-0.5 hover:border-orange-250 "
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">
                       <Icon size={18} />
@@ -169,7 +172,7 @@ export default async function FestivalHubPage() {
                       <span className="block text-[9.5px] font-bold uppercase tracking-wider text-orange-400">
                         {label}
                       </span>
-                      <span className="mt-1 block text-xs sm:text-sm font-extrabold text-[#2a1a10] capitalize line-clamp-2">
+                      <span className="mt-1 block text-xs sm:text-sm font-extrabold text-[#1a2b49] capitalize line-clamp-2">
                         {l.anchor}
                       </span>
                     </span>

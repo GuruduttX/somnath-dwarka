@@ -22,17 +22,17 @@ export default async function CompareSection() {
   if (!comparisons.length) return null;
 
   return (
-    <div className="bg-gradient-to-b from-white via-orange-50/20 to-white">
+    <div className="bg-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-orange-700">
+        <div className="max-w-2xl">
+          <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             <Scale size={14} />
             {copy.badge}
           </span>
-          <h2 className="mt-5 text-3xl font-black leading-[1.1] tracking-[-0.02em] text-[#111827] sm:text-4xl">
-            {copy.headingStart} <span className="text-orange-500">{copy.headingHighlight}</span>
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-5">
+            {copy.headingStart} <span className="text-[#63687a]">{copy.headingHighlight}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
             {copy.intro}
           </p>
         </div>
@@ -44,7 +44,7 @@ export default async function CompareSection() {
               <li key={c.slug}>
                 <Link
                   href={`/compare/${c.slug}/`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white p-6 shadow-[0_10px_30px_rgba(234,88,12,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_22px_50px_rgba(234,88,12,0.14)]"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 "
                 >
                   {/* corner glow */}
                   <div
@@ -53,7 +53,7 @@ export default async function CompareSection() {
                   />
 
                   <div className="relative flex items-center justify-between">
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-orange-50 text-orange-600 ring-1 ring-orange-100 transition-colors group-hover:bg-orange-500 group-hover:text-white">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-[#e6e3dc] transition-colors group-hover:bg-orange-500 group-hover:text-white">
                       <Scale size={18} />
                     </span>
                     <ArrowUpRight
@@ -69,7 +69,7 @@ export default async function CompareSection() {
                         {i > 0 ? (
                           <span className="text-[11px] font-black uppercase text-orange-400">vs</span>
                         ) : null}
-                        <span className="rounded-lg border border-orange-100 bg-orange-50/60 px-2.5 py-1 text-[12px] font-bold text-[#2a1a10]">
+                        <span className="rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] px-2.5 py-1 text-[12px] font-bold text-[#1a2b49]">
                           {opt}
                         </span>
                       </span>
@@ -80,7 +80,7 @@ export default async function CompareSection() {
                     {c.verdict}
                   </p>
 
-                  <span className="relative mt-5 inline-flex items-center gap-1.5 border-t border-orange-50 pt-3 text-[11.5px] font-extrabold uppercase tracking-wider text-orange-600">
+                  <span className="relative mt-5 inline-flex items-center gap-1.5 border-t border-[#e6e3dc] pt-3 text-[11.5px] font-extrabold uppercase tracking-wider text-orange-600">
                     {copy.cardCta}
                     <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
@@ -93,7 +93,7 @@ export default async function CompareSection() {
         <div className="mt-8 text-center">
           <Link
             href="/compare/"
-            className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-bold text-orange-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-5 py-3 text-sm font-bold text-orange-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:shadow-md"
           >
             <Sparkles size={15} className="text-orange-500" />
             {copy.allLink}

@@ -6,7 +6,7 @@ import { BRAND } from "@/src/config/site";
 export default function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-12 bg-[#2C1A0E] text-orange-50">
+    <footer className="mt-12 bg-[#1a2b49] text-orange-50">
       <div className="max-w-6xl mx-auto px-4 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {FOOTER_NAV.map((col) => (
           <div key={col.heading}>

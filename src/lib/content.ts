@@ -23,6 +23,10 @@ import DestinationModel from "@/src/models/destinationModel";
 import TempleInfoModel from "@/src/models/templeInfoModel";
 import PlaceModel from "@/src/models/placeModel";
 
+import { cache } from "react";
+import { guideMergeTarget, placesHubPath } from "@/src/config/placeHubs";
+import { guideDestination, isDistanceGuide } from "@/src/config/structure";
+
 export type SitemapEntry = { path: string; lastModified?: Date };
 
 /**
@@ -101,12 +105,49 @@ export async function getPublishedGuides() {
   try {
     await connectDB();
     const guides = await Blog.find({ status: "published" }).sort({ createdAt: -1 }).lean();
-    // Skip legacy/invalid slugs (e.g. containing spaces) so we never emit broken links.
-    return (guides as Array<Record<string, unknown>>).filter((g) => isValidSlug(g.slug));
+    // Skip legacy/invalid slugs (e.g. containing spaces) so we never emit broken links,
+    // and guides merged into a place page or places hub: their URL is a 301 now,
+    // so listings and sitemaps link the page that carries them instead.
+    return (guides as Array<Record<string, unknown>>).filter(
+      (g) => isValidSlug(g.slug) && !guideMergeTarget(g.slug)
+    );
   } catch (error) {
     return readFailed("getPublishedGuides", error, []);
   }
 }
+
+export type GuideCard = { slug: string; title: string; distance: boolean };
+
+/**
+ * Published guides grouped by their destination pillar (src/config/structure.ts
+ * guideDestination), titles only. Read once per request.
+ */
+const guidesByDestination = cache(async (): Promise<Map<string, GuideCard[]>> => {
+  const map = new Map<string, GuideCard[]>();
+  try {
+    await connectDB();
+    const rows = (await Blog.find({ status: "published" }, { slug: 1, title: 1 }).sort({ title: 1 }).lean()) as Array<
+      Record<string, unknown>
+    >;
+    for (const g of rows) {
+      const slug = g.slug;
+      if (!isValidSlug(slug) || guideMergeTarget(slug)) continue;
+      // Guides about the whole Somnath–Dwarka trip have no single pillar; they
+      // are grouped as "somnath-dwarka" for the circuit's package hub.
+      const d = guideDestination(slug) ?? (/somnath/.test(slug) && /dwarka/.test(slug) ? "somnath-dwarka" : null);
+      if (!d) continue;
+      if (!map.has(d)) map.set(d, []);
+      map.get(d)!.push({ slug, title: String(g.title || slug), distance: isDistanceGuide(slug) });
+    }
+  } catch (error) {
+    return readFailed("guidesByDestination", error, map);
+  }
+  return map;
+});
+
+/** The published guides that sit under one destination pillar. */
+export const getGuidesFor = async (destination: string): Promise<GuideCard[]> =>
+  (await guidesByDestination()).get(destination) ?? [];
 
 export async function getGuideBySlug(slug: string) {
   try {
@@ -311,10 +352,15 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   add(temples, (d) => templePath(String(d.slug)));
   add(trust, (d) => trustPath(String(d.slug)));
   add(dataPages, (d) => dataPath(String(d.slug)));
-  add(itineraries, (d) => itineraryPath(String(d.slug)));
+  // 2–5 day plans 301 to their package page (lib/links.ts itineraryRedirect).
+  add(itineraries, (d) => (/^[2-5]-day$/.test(String(d.slug)) ? null : itineraryPath(String(d.slug))));
   add(pillars, (d) => pillarPath(String(d.slug)));
   add(pillarSpokes, (d) => (d.destination ? `/${d.destination}/${d.slug}/` : null));
   add(places, (d) => (d.parent_destination ? `/${d.parent_destination}/places/${d.slug}/` : null));
+  // Each pillar with a published place has its places hub (/{pillar}/places/).
+  const placeHubs = new Map<string, Doc>();
+  for (const d of places) if (d.parent_destination && !d.noindex) placeHubs.set(String(d.parent_destination), d);
+  add([...placeHubs.values()], (d) => placesHubPath(String(d.parent_destination)));
 
   return entries;
 }

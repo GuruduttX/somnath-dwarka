@@ -81,8 +81,8 @@ export default function HotelEnquiryPopup({ open, onClose }: Props) {
       />
 
       <div
-        className={`relative bg-white w-full max-w-4xl mx-4 rounded-3xl shadow-xl
-        transform transition duration-500
+        className={`relative bg-white w-full max-w-4xl mx-4 rounded-xl shadow-xl
+ transform transition duration-500
         ${animate ? "translate-y-10 opacity-100" : "-translate-y-40 opacity-0"}`}
       >
 

@@ -11,16 +11,9 @@ import { breadcrumbSchema, type Crumb } from "@/src/lib/seo";
  * so heading order, landmarks and structured breadcrumbs are consistent
  * (SOP §4, §5 DoD, §10).
  *
- * Navbar is `position: fixed` and floats above the page, so it doesn't push
- * content down on its own — the pt-24/pt-28 wrapper below reserves that space.
- * The pill ends 88px down (top-6 + h-16), so 24 leaves just enough breathing
- * room on a phone without the dead band a full pt-28 left there.
- *
- * The visible breadcrumb shows on every page (skipped only for a lone "Home"
- * crumb). On full-bleed hero pages (`flushHero`) the hero bleeds up under the
- * navbar, so the breadcrumb is rendered as a light overlay pinned just below
- * the navbar instead of an inline strip — that keeps the hero flush (no white
- * gap) while the crumb stays visible. The matching JSON-LD always renders.
+ * The header is sticky in the page flow (Experience My India pattern), so the
+ * visible breadcrumb is always an inline strip right under it (skipped only for
+ * a lone "Home" crumb). The matching JSON-LD always renders.
  */
 export default function PageShell({
   crumbs,
@@ -44,25 +37,20 @@ export default function PageShell({
   fullWidthCrumb?: boolean;
 }) {
   const renderCrumb = (crumbs?.length ?? 0) > 1;
+  // The header is sticky and sits in the page flow (EMI pattern), so no page
+  // reserves room for a floating bar any more and the crumb is always an inline
+  // strip right under the header. The old overlay props are kept so existing
+  // callers compile; they no longer change the layout.
+  void noPaddingTop;
+  void flushHero;
+  void lightCrumb;
   return (
     <>
       <Navbar />
-      <div className={`relative ${noPaddingTop ? "" : "pt-24 sm:pt-28"}`}>
-        {crumbs?.length ? (
-          <JsonLd data={breadcrumbSchema(crumbs)} />
-        ) : null}
-        {renderCrumb ? (
-          flushHero ? (
-            <div className="pointer-events-none absolute inset-x-0 top-24 z-30">
-              <div className="pointer-events-auto">
-                <Breadcrumb crumbs={crumbs} light={lightCrumb} center={centerCrumb} />
-              </div>
-            </div>
-          ) : (
-            <Breadcrumb crumbs={crumbs} full={fullWidthCrumb} />
-          )
-        ) : null}
-        <main id="main-content" className="pb-24">
+      <div className="relative">
+        {crumbs?.length ? <JsonLd data={breadcrumbSchema(crumbs)} /> : null}
+        {renderCrumb ? <Breadcrumb crumbs={crumbs} center={centerCrumb} full={fullWidthCrumb} /> : null}
+        <main id="main-content" className="pb-16">
           {children}
         </main>
       </div>

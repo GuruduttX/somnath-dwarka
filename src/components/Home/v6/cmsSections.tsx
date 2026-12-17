@@ -54,15 +54,15 @@ function Card({ href, title, blurb, type }: { href: string; title: string; blurb
   }
 
   // Color box background selector
-  let iconBgClass = "bg-orange-50 border-orange-100 group-hover:bg-orange-100/50";
-  if (isFestival) iconBgClass = "bg-amber-50 border-amber-100 group-hover:bg-amber-100/50";
+  let iconBgClass = "bg-orange-50 border-[#e6e3dc] group-hover:bg-orange-100/50";
+  if (isFestival) iconBgClass = "bg-amber-50 border-[#e6e3dc] group-hover:bg-amber-100/50";
   if (isData) iconBgClass = "bg-sky-50 border-sky-100 group-hover:bg-sky-100/50";
 
   return (
     <li>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl border border-stone-200 bg-white p-4.5 transition-all duration-300 hover:border-orange-300 hover:-translate-y-1 hover:shadow-md"
+        className="group relative block h-full rounded-xl border border-stone-200 bg-white p-4.5 transition-all duration-300 hover:border-orange-300 hover:-translate-y-1 hover:shadow-md"
       >
         <div className="flex items-start gap-3.5">
           {/* Icon box */}
@@ -95,11 +95,11 @@ function PersonaCard({ href, title, blurb, slug, className = "" }: { href: strin
     <li className={className}>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl p-[2px] bg-transparent"
+        className="group relative block h-full rounded-xl p-[2px] bg-transparent"
       >
         {/* Glow border wrapper */}
         <div
-          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
+          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
         />
 
         {/* Card Body */}
@@ -107,7 +107,7 @@ function PersonaCard({ href, title, blurb, slug, className = "" }: { href: strin
           className="relative h-full rounded-[14px] bg-white p-4 sm:p-5 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-md"
         >
           {/* Subtle background spotlight */}
-          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 hidden transition-opacity duration-500 group-hover:opacity-100" />
 
           {/* Left Text */}
           <div className="flex-1 min-w-0">
@@ -123,7 +123,7 @@ function PersonaCard({ href, title, blurb, slug, className = "" }: { href: strin
 
           {/* Right Icon — tinted orange so every tile reads as one palette (the source SVGs
               carry their own multi-colour gradients). */}
-          <div className="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center bg-orange-50 rounded-xl border border-orange-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-orange-200 [&_svg]:[filter:grayscale(1)_sepia(1)_saturate(6)_hue-rotate(-12deg)]">
+          <div className="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center bg-orange-50 rounded-xl border border-[#e6e3dc] transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-[#e6e3dc] [&_svg]:[filter:grayscale(1)_sepia(1)_saturate(6)_hue-rotate(-12deg)]">
             <DynamicIcon slug={slug} defaultType="persona" className="group-hover:scale-110" />
           </div>
         </div>
@@ -198,14 +198,14 @@ export async function GuidesTeaser() {
 }
 
 /** Same full-width gutters as the other home sections. */
-const FULL_WIDTH = "w-full px-4 sm:px-8 lg:px-16 xl:px-24";
+const FULL_WIDTH = "mx-auto w-full max-w-[1280px] px-4 md:px-6";
 
 function SectionHeader({ id, eyebrow, title, intro }: { id: string; eyebrow: string; title: string; intro: React.ReactNode }) {
   return (
     <div className="grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-12">
       <div>
         <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-600">{eyebrow}</p>
-        <h2 id={`${id}-h`} className="text-2xl font-bold leading-tight text-[#2D1B10] md:text-3xl">
+        <h2 id={`${id}-h`} className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
           {title}
         </h2>
       </div>
@@ -253,12 +253,12 @@ export async function FestivalsTeaser() {
                 <li key={String(f.slug)}>
                   <Link
                     href={`/festivals/${f.slug}/`}
-                    className="group flex h-full flex-col rounded-2xl border border-orange-100 bg-white p-5 transition hover:-translate-y-0.5 hover:border-orange-300"
+                    className="group flex h-full flex-col rounded-xl border border-[#e6e3dc] bg-white p-5 transition hover:-translate-y-0.5 hover:border-orange-300"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-[#e6e3dc]">
                       <CalendarIcon />
                     </span>
-                    <span className="mt-4 text-[16px] font-bold text-[#2D1B10] group-hover:text-orange-700">
+                    <span className="mt-4 text-[16px] font-bold text-[#1a2b49] group-hover:text-orange-700">
                       {s(f, "title") || String(f.slug)}
                     </span>
                     {where ? <span className="mt-0.5 text-[13px] text-slate-500">{where}</span> : null}
@@ -270,12 +270,12 @@ export async function FestivalsTeaser() {
               );
             })
           : copy.fallback.map((f, i) => (
-              <li key={`${f.name}-${i}`} className="flex items-center gap-3.5 rounded-2xl border border-orange-100 bg-white p-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100">
+              <li key={`${f.name}-${i}`} className="flex items-center gap-3.5 rounded-xl border border-[#e6e3dc] bg-white p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-[#e6e3dc]">
                   <CalendarIcon />
                 </span>
                 <span>
-                  <span className="block text-[16px] font-bold text-[#2D1B10]">{f.name}</span>
+                  <span className="block text-[16px] font-bold text-[#1a2b49]">{f.name}</span>
                   <span className="block text-[13px] text-slate-500">{f.place} · {copy.fallbackNote}</span>
                 </span>
               </li>
@@ -284,7 +284,7 @@ export async function FestivalsTeaser() {
         <li>
           <Link
             href="/festivals/"
-            className="group flex h-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-[#2D1B10] to-[#4a2a17] p-5 text-white transition hover:-translate-y-0.5"
+            className="group flex h-full items-center justify-between gap-3 rounded-xl bg-gradient-to-br from-[#1a2b49] to-[#1a2b49] p-5 text-white transition hover:-translate-y-0.5"
           >
             <span>
               <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">{copy.calendarEyebrow}</span>
@@ -324,7 +324,7 @@ export async function DataAndResearch() {
             <li key={String(d.slug)}>
               <Link
                 href={`/data/${d.slug}/`}
-                className="group flex h-full items-center gap-4 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/70 to-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 sm:p-5"
+                className="group flex h-full items-center gap-4 rounded-xl border border-sky-100 bg-gradient-to-br from-sky-50/70 to-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 sm:p-5"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sky-600 ring-1 ring-sky-100">
                   <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -334,7 +334,7 @@ export async function DataAndResearch() {
                   </svg>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15.5px] font-bold leading-snug text-[#2D1B10] group-hover:text-sky-800">{title}</span>
+                  <span className="block text-[15.5px] font-bold leading-snug text-[#1a2b49] group-hover:text-sky-800">{title}</span>
                   {dataset && dataset !== title ? <span className="mt-0.5 block text-[13px] text-slate-500">{dataset}</span> : null}
                   {updated || rows ? (
                     <span className="mt-1 flex flex-wrap gap-x-3 text-[12px] font-medium text-sky-800">

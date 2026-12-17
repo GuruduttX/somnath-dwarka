@@ -62,14 +62,14 @@ const ShaktiIcon = () => (
   <svg className="w-12 h-12 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     {/* Sacred Flame (Jyot) / Lotus */}
     <path d="M12 2C9 7 7 9 7 13a5 5 0 0 0 10 0c0-4-2-6-5-11z" fill="url(#flame-grad)" stroke="none" />
-    <path d="M12 4c-2 3-3 4.5-3 7a3 3 0 0 0 6 0c0-2.5-1-4-3-7z" fill="#FBBF24" stroke="none" />
+    <path d="M12 4c-2 3-3 4.5-3 7a3 3 0 0 0 6 0c0-2.5-1-4-3-7z" fill="#ff8f4d" stroke="none" />
     {/* Base Lotus petals */}
     <path d="M4 18c3-1 5 1 8 0s5-1 8 0M3 20c4-1.5 6 1.5 9 0s5-1.5 9 0" strokeLinecap="round" />
     <defs>
       <linearGradient id="flame-grad" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0%" stopColor="#DC2626" />
-        <stop offset="50%" stopColor="#EA580C" />
-        <stop offset="100%" stopColor="#FBBF24" />
+        <stop offset="50%" stopColor="#ff5b00" />
+        <stop offset="100%" stopColor="#ff8f4d" />
       </linearGradient>
     </defs>
   </svg>
@@ -282,203 +282,73 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
       {/* ==========================================
           SUN/CHAKRA GLOWING HERO SECTION (LIGHT WEBSITE THEME)
           ========================================== */}
-      <section className="relative bg-gradient-to-b from-[#FFF9F2] via-[#FFEFE0] to-[#FFFBF7] py-20 px-4 md:px-8 overflow-hidden border-b border-orange-100/60">
-        {/* Soft Background Spotlight Gradients */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-400/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-amber-300/10 rounded-full blur-[100px] pointer-events-none" />
+      <section className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6">
+        <div className="max-w-[880px]">
+          <p className="mb-1 text-[13px] font-bold uppercase tracking-[0.08em] text-[#c24400]">{copy.eyebrow}</p>
+          <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">
+            {mainTitle}
+            {subTitle ? <span className="text-[#63687a]"> — {subTitle}</span> : null}
+          </h1>
+          <p className="mt-4 text-[16px] leading-[26px] text-[#3f4451]">{hub?.answer_first || copy.answerFirst}</p>
 
-        {/* Ambient Moving Star Particles or Dot Grid */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#F97316_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-        {/* Chakra Spinning Background Layer (Subtle Light Outline) */}
-        <div className="absolute -top-10 -right-10 md:top-6 md:right-10 opacity-[0.14] pointer-events-none">
-          <svg className="w-64 h-64 md:w-96 md:h-96 text-orange-700 animate-[spin_100s_linear_infinite]" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-            {/* Concentric spiritual geometric ring */}
-            <circle cx="50" cy="50" r="45" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="35" strokeWidth="0.5" strokeDasharray="2 2" />
-            <circle cx="50" cy="50" r="25" strokeWidth="0.5" />
-            {/* 24 rays / spokes representing cosmic order */}
-            {[...Array(24)].map((_, i) => {
-              const angle = (i * 15 * Math.PI) / 180;
-              const x2 = (50 + 45 * Math.cos(angle)).toFixed(4);
-              const y2 = (50 + 45 * Math.sin(angle)).toFixed(4);
-              return (
-                <line
-                  key={i}
-                  x1="50"
-                  y1="50"
-                  x2={x2}
-                  y2={y2}
-                  strokeWidth="0.3"
-                />
-              );
-            })}
-            {/* Inner mandala flowers */}
-            <circle cx="50" cy="50" r="8" className="fill-orange-600/25" />
-          </svg>
-        </div>
-
-        {/* Temple silhouette, bottom-left — balances the chakra top-right.
-            Same treatment: low-opacity orange line art, purely ornamental. */}
-        <div className="pointer-events-none absolute -bottom-4 -left-4 opacity-[0.20] md:-bottom-6 md:left-0 lg:left-4" aria-hidden="true">
-          <svg
-            className="h-52 w-48 text-orange-700 md:h-80 md:w-72 lg:h-[24rem] lg:w-[21rem]"
-            viewBox="0 0 220 280"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {/* Flag over the central spire */}
-            <path d="M110 12 L110 44" />
-            <path d="M111.5 14 L136 21 L111.5 28 Z" fill="currentColor" fillOpacity="0.35" stroke="none" />
-
-            {/* Kalash and amalaka */}
-            <circle cx="110" cy="48" r="6" />
-            <ellipse cx="110" cy="59" rx="13" ry="5" />
-
-            {/* Central shikhara with rib lines */}
-            <path d="M110 61 C 90 104, 88 152, 82 198 L 138 198 C 132 152, 130 104, 110 61 Z" />
-            <path d="M110 74 L110 198" strokeOpacity="0.5" />
-            <path d="M99 112 L95 198" strokeOpacity="0.4" />
-            <path d="M121 112 L125 198" strokeOpacity="0.4" />
-
-            {/* Flanking shikharas */}
-            <circle cx="64" cy="122" r="4" />
-            <path d="M64 126 C 54 150, 53 176, 50 198 L 78 198 C 75 176, 74 150, 64 126 Z" />
-            <circle cx="156" cy="122" r="4" />
-            <path d="M156 126 C 146 150, 145 176, 142 198 L 170 198 C 167 176, 166 150, 156 126 Z" />
-
-            {/* Entablature, mandapa pillars and doorway */}
-            <rect x="44" y="198" width="132" height="12" rx="2" />
-            <rect x="52" y="210" width="10" height="46" rx="2" />
-            <rect x="82" y="210" width="10" height="46" rx="2" />
-            <rect x="128" y="210" width="10" height="46" rx="2" />
-            <rect x="158" y="210" width="10" height="46" rx="2" />
-            <path d="M100 256 L100 226 Q110 214 120 226 L120 256 Z" />
-
-            {/* Steps */}
-            <rect x="46" y="256" width="128" height="7" rx="2" />
-            <rect x="38" y="263" width="144" height="7" rx="2" />
-            <rect x="30" y="270" width="160" height="8" rx="2" />
-          </svg>
-        </div>
-
-        {/* Hero Content */}
-        <div className="max-w-6xl mx-auto text-center relative z-10 mt-12">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-500/20 bg-orange-500/10 text-orange-600 text-xs font-semibold uppercase tracking-wider mb-6"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            {copy.eyebrow}
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 font-playfair leading-tight text-slate-900"
-          >
-            <span className="bg-gradient-to-r from-orange-600 via-amber-500 to-orange-600 bg-clip-text text-transparent pb-1 inline-block">
-              {mainTitle}
-            </span>
-            {subTitle && (
-              <span className="text-slate-900 block md:inline md:ml-3">
-                <span className="hidden md:inline"> — </span>
-                {subTitle}
-              </span>
-            )}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="max-w-2xl mx-auto text-slate-700 text-base md:text-lg mb-10 leading-relaxed font-dm"
-          >
-            {hub?.answer_first || copy.answerFirst}
-          </motion.p>
-
-          {/* ==========================================
-              SEARCH BAR
-              ========================================== */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="max-w-xl mx-auto relative mb-12 shadow-lg shadow-orange-950/[0.04] rounded-2xl overflow-hidden"
-          >
-            <div className="flex items-center bg-white border border-orange-100 px-4 py-3.5 rounded-2xl transition-all duration-300 focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500/10">
-              <Search className="w-5.5 h-5.5 text-orange-500 mr-3" />
-              <input
-                type="text"
-                placeholder={copy.searchPlaceholder}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent text-slate-850 placeholder-slate-400 text-sm focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="text-slate-500 hover:text-slate-700 text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-md transition"
-                >
-                  {copy.clearLabel}
-                </button>
-              )}
-            </div>
-          </motion.div>
-
-          {/* ==========================================
-              FILTER BADGES
-              ========================================== */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-wrap items-center justify-center gap-2 md:gap-3"
-          >
-            {[ALL, ...CATEGORIES].map((category) => (
+          {/* Search */}
+          <div className="mt-5 flex h-12 max-w-xl items-center rounded-full border border-[#d9d6cf] bg-white px-4 focus-within:border-[#1a2b49]">
+            <Search className="mr-2.5 h-5 w-5 text-[#63687a]" aria-hidden="true" />
+            <label htmlFor="temple-search" className="sr-only">{copy.searchPlaceholder}</label>
+            <input
+              id="temple-search"
+              type="text"
+              placeholder={copy.searchPlaceholder}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent text-[15px] text-[#1a1a1a] placeholder-[#9a9eab] focus:outline-none"
+            />
+            {searchQuery && (
               <button
-                key={category}
-                onClick={() => {
-                  setActiveCategory(category);
-                  setExpandedCard(null);
-                }}
-                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-300 transform active:scale-95 ${
-                  activeCategory === category
-                    ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white border-transparent shadow-lg shadow-orange-500/20"
-                    : "bg-white text-slate-700 border-orange-100 hover:border-orange-300 hover:text-orange-600 hover:bg-orange-50/50 shadow-sm"
-                }`}
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="shrink-0 text-[13px] font-bold text-[#1a1a1a] underline underline-offset-4"
               >
-                {category === ALL ? copy.allCategoriesLabel : category}
+                {copy.clearLabel}
               </button>
-            ))}
-          </motion.div>
+            )}
+          </div>
 
           {/* Trust row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] font-medium text-slate-500"
-          >
-            <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 text-orange-500" /> {fillVars(copy.trust.sites, { count: enrichedTemples.length })}</span>
-            <span className="hidden sm:inline text-orange-200">•</span>
-            <span className="inline-flex items-center gap-1.5"><Clock className="w-4 h-4 text-orange-500" /> {copy.trust.timings}</span>
-            <span className="hidden sm:inline text-orange-200">•</span>
-            <span className="inline-flex items-center gap-1.5"><Car className="w-4 h-4 text-orange-500" /> {copy.trust.travel}</span>
-          </motion.div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-[#63687a]">
+            <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-[#c24400]" aria-hidden="true" /> {fillVars(copy.trust.sites, { count: enrichedTemples.length })}</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#c24400]" aria-hidden="true" /> {copy.trust.timings}</span>
+            <span className="inline-flex items-center gap-1.5"><Car className="h-4 w-4 text-[#c24400]" aria-hidden="true" /> {copy.trust.travel}</span>
+          </div>
+        </div>
+
+        {/* Category chips */}
+        <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto border-b border-[#eeece8] px-4 pb-5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+          {[ALL, ...CATEGORIES].map((category) => (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
+              onClick={() => {
+                setActiveCategory(category);
+                setExpandedCard(null);
+              }}
+              className={`inline-flex h-10 shrink-0 items-center rounded-full border px-4 text-[14px] font-bold transition-colors ${
+                activeCategory === category
+                  ? "border-[#1a2b49] bg-[#1a2b49] text-white"
+                  : "border-[#d9d6cf] bg-white text-[#1a1a1a] hover:border-[#1a2b49]"
+              }`}
+            >
+              {category === ALL ? copy.allCategoriesLabel : category}
+            </button>
+          ))}
         </div>
       </section>
 
       {/* ==========================================
           TEMPLES GRID SECTION
           ========================================== */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 -mt-8 relative z-20">
+      <section className="relative mx-auto w-full max-w-[1280px] px-4 py-8 md:px-6">
         {/* Results indicator */}
         <div className="mb-6 flex items-center justify-between">
           <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
@@ -495,7 +365,7 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-16 bg-white border border-orange-50 rounded-2xl shadow-sm p-8"
+            className="text-center py-16 bg-white border border-[#e6e3dc] rounded-xl shadow-sm p-8"
           >
             <Info className="w-12 h-12 text-amber-500 mx-auto mb-4" />
             <h3 className="text-lg font-bold text-slate-800 mb-1">{copy.noResults.title}</h3>
@@ -520,7 +390,7 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
                     key={temple._id}
-                    className="group bg-white rounded-3xl border border-orange-50 shadow-md hover:shadow-xl hover:border-orange-200 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                    className="group bg-white rounded-xl border border-[#e6e3dc] shadow-md hover:shadow-xl hover:border-[#e6e3dc] transition-all duration-300 overflow-hidden flex flex-col justify-between"
                   >
                     <div>
                       {/* Card header — clean temple photo with only a subtle
@@ -540,7 +410,7 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
                         <div className="absolute -right-4 -top-4 w-28 h-28 bg-white/5 rounded-full border border-white/10 pointer-events-none" />
 
                         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col p-5">
-                          <span className="text-[10px] font-bold text-white/85 uppercase tracking-widest bg-white/15 px-2 py-0.5 rounded-full w-max backdrop-blur-sm mb-1.5">
+                          <span className="inline-flex items-center gap-1.5 mb-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                             {temple.category}
                           </span>
                           <h3 className="text-xl font-bold text-white font-playfair tracking-wide leading-tight drop-shadow">
@@ -549,7 +419,7 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
                         </div>
 
                         {/* Deity SVG Icon */}
-                        <div className="absolute right-4 top-4 z-10 bg-white/95 p-2 rounded-2xl shadow-md border border-white/20 transform group-hover:scale-110 transition duration-300 flex items-center justify-center">
+                        <div className="absolute right-4 top-4 z-10 bg-white/95 p-2 rounded-xl shadow-md border border-white/20 transform group-hover:scale-110 transition duration-300 flex items-center justify-center">
                           {getTempleIcon(temple.category)}
                         </div>
                       </div>
@@ -558,7 +428,7 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
                       <div className="p-5">
                         {/* Deity Badge */}
                         <div className="flex items-center gap-1.5 mb-3">
-                          <span className="text-xs font-semibold text-slate-800 bg-orange-50 border border-orange-100 px-3 py-1 rounded-full">
+                          <span className="text-xs font-semibold text-slate-800 bg-orange-50 border border-[#e6e3dc] px-3 py-1 rounded-full">
                             {fillVars(copy.card.deityLabel, { deity: temple.deity })}
                           </span>
                         </div>
@@ -665,7 +535,7 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
                             </Link>
                             <button
                               onClick={() => setIsFormOpen(true)}
-                              className="flex-1 py-2.5 rounded-xl text-center text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition-all shadow-md shadow-orange-600/15 hover:shadow-orange-600/30 flex items-center justify-center gap-1 cursor-pointer"
+                              className="flex-1 py-2.5 rounded-xl text-center text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition-all shadow-md flex items-center justify-center gap-1 cursor-pointer"
                             >
                               <Map className="w-3.5 h-3.5" />
                               {copy.card.planCta}
@@ -685,19 +555,19 @@ export default function TemplesPageClient({ temples, hub, copy, details }: Templ
       {/* ==========================================
           PILGRIMAGE TRIP PLANNING CALLOUT
           ========================================== */}
-      <section className="bg-gradient-to-br from-amber-50 via-orange-50/50 to-amber-50/20 py-16 px-4 border-t border-orange-100">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="bg-[#f8f7f4] py-16 px-4 border-t border-[#e6e3dc]">
+        <div className="max-w-4xl">
           <Calendar className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 font-playfair mb-4">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-4">
             {copy.callout.title}
           </h2>
-          <p className="text-slate-650 text-sm md:text-base mb-8 max-w-2xl mx-auto font-dm leading-relaxed">
+          <p className="text-slate-650 text-sm md:text-base mb-8 max-w-2xl font-dm leading-relaxed">
             {copy.callout.text}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href={copy.callout.packagesCta.href}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold bg-orange-600 hover:bg-orange-700 text-white transition-all shadow-lg shadow-orange-600/20"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold bg-orange-600 hover:bg-orange-700 text-white transition-all shadow-lg "
             >
               {copy.callout.packagesCta.label}
             </Link>

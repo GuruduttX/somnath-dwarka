@@ -115,23 +115,23 @@ export default async function HotelCityPage({ params }: Params) {
 
       {/* ── Intro / answer-first ── */}
       <div className="bg-white">
-        <div className="mx-auto max-w-4xl px-4 pt-12 text-center sm:pt-14">
-          <p className="text-[15px] leading-[1.8] text-[#6b4c38] sm:text-base">{copy?.quickAnswer ?? h.answer_first}</p>
+        <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto pt-12 sm:pt-14">
+          <p className="text-[15px] leading-[1.8] text-[#63687a] sm:text-base">{copy?.quickAnswer ?? h.answer_first}</p>
         </div>
       </div>
 
       {/* ── Hotel listing ── */}
       <div className="bg-white">
         <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-14 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-orange-700">
+          <div className="max-w-2xl">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Sparkles size={14} />
               {v(t.listing.badge)}
             </span>
-            <h2 className="mt-5 text-3xl font-black leading-[1.1] tracking-[-0.02em] text-[#111827] sm:text-4xl">
-              {v(t.listing.headingStart)} <span className="text-orange-500">{v(t.listing.headingHighlight)}</span>
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-5">
+              {v(t.listing.headingStart)} <span className="text-[#63687a]">{v(t.listing.headingHighlight)}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
               {v(t.listing.intro)}
             </p>
           </div>
@@ -164,12 +164,12 @@ export default async function HotelCityPage({ params }: Params) {
       <div className="mx-auto max-w-7xl px-4 pb-2 sm:px-6 lg:px-10">
         <div className="grid gap-4 sm:grid-cols-3">
           {t.whyStrip.map((w, i) => ({ Icon: WHY_ICONS[i % WHY_ICONS.length], t: v(w.title), s: v(w.text) })).map(({ Icon, t, s }) => (
-            <div key={t} className="rounded-2xl border border-orange-100 bg-orange-50/40 p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-orange-600 ring-1 ring-orange-100">
+            <div key={t} className="rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-orange-600 ring-1 ring-[#e6e3dc]">
                 <Icon size={18} />
               </span>
-              <p className="mt-3 text-[15px] font-bold text-[#3a2416]">{t}</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#6b4c38]">{s}</p>
+              <p className="mt-3 text-[15px] font-bold text-[#1a2b49]">{t}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#63687a]">{s}</p>
             </div>
           ))}
         </div>

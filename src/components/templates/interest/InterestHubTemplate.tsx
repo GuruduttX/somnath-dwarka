@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Compass, MapPin, Navigation, BookOpen, Ticket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, MapPin, MessageCircle, BookOpen, Ticket } from "lucide-react";
+import PageHeader, { primaryBtn, secondaryBtn } from "@/src/components/emi/PageHeader";
 import PageShell from "@/src/components/shared/PageShell";
 import Faq from "@/src/components/shared/Faq";
 import CtaBand from "@/src/components/shared/CtaBand";
@@ -46,17 +47,7 @@ function imageFor(images: Record<string, { image: string }>, slug: string, index
 function highlightHeadline(text: string) {
   return text.split(/(gujarat)/i).map((part, i) =>
     /^gujarat$/i.test(part) ? (
-      <span
-        key={i}
-        className="inline-block pr-[0.06em] pb-[0.06em]"
-        style={{
-          backgroundImage:
-            "linear-gradient(100deg,#EA580C 0%,#F97316 30%,#F59E0B 55%,#EA580C 80%)",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
-        }}
-      >
+      <span key={i} className="text-[#63687a]">
         {part}
       </span>
     ) : (
@@ -82,12 +73,12 @@ function HeroArt({ slug }: { slug: string }) {
       >
         <defs>
           <linearGradient id="wl-hill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#FDBA74" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="#FDBA74" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffb07f" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#ffb07f" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="wl-hill2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ff8f4d" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#ff8f4d" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -96,15 +87,15 @@ function HeroArt({ slug }: { slug: string }) {
         <path d="M0,178 C180,146 320,182 500,166 C700,148 820,182 1000,170 C1180,158 1300,184 1440,168 L1440,220 L0,220 Z" fill="url(#wl-hill)" />
 
         {/* Acacia silhouettes, the shape of dry-forest country */}
-        <g fill="none" stroke="#C2410C" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round">
+        <g fill="none" stroke="#c24400" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round">
           <path d="M214 186 L214 150 M214 158 L198 146 M214 160 L232 148" />
-          <path d="M196 142 Q214 126 232 142 Q214 134 196 142 Z" fill="#C2410C" fillOpacity="0.16" stroke="none" />
+          <path d="M196 142 Q214 126 232 142 Q214 134 196 142 Z" fill="#c24400" fillOpacity="0.16" stroke="none" />
           <path d="M1108 188 L1108 154 M1108 162 L1094 152 M1108 164 L1124 154" />
-          <path d="M1092 148 Q1108 134 1124 148 Q1108 141 1092 148 Z" fill="#C2410C" fillOpacity="0.16" stroke="none" />
+          <path d="M1092 148 Q1108 134 1124 148 Q1108 141 1092 148 Z" fill="#c24400" fillOpacity="0.16" stroke="none" />
         </g>
 
         {/* Birds */}
-        <g fill="none" stroke="#B45309" strokeOpacity="0.4" strokeWidth="2.2" strokeLinecap="round">
+        <g fill="none" stroke="#c24400" strokeOpacity="0.4" strokeWidth="2.2" strokeLinecap="round">
           <path d="M980 62 q10 -9 20 0 q10 -9 20 0" />
           <path d="M1046 40 q7 -6 14 0 q7 -6 14 0" />
           <path d="M912 34 q6 -5 12 0 q6 -5 12 0" />
@@ -125,8 +116,8 @@ function HeroArt({ slug }: { slug: string }) {
       >
         <defs>
           <linearGradient id="hr-stone" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#EA580C" stopOpacity="0.30" />
-            <stop offset="100%" stopColor="#EA580C" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#ff5b00" stopOpacity="0.30" />
+            <stop offset="100%" stopColor="#ff5b00" stopOpacity="0.04" />
           </linearGradient>
         </defs>
 
@@ -138,15 +129,15 @@ function HeroArt({ slug }: { slug: string }) {
               <g key={x}>
                 <path d={`M${x} 220 L${x} ${220 - h} Q${x + 44} ${220 - h - 52} ${x + 88} ${220 - h} L${x + 88} 220`} />
                 <path d={`M${x + 16} 220 L${x + 16} ${220 - h + 14} Q${x + 44} ${220 - h - 24} ${x + 72} ${220 - h + 14} L${x + 72} 220`} strokeOpacity="0.55" />
-                <circle cx={x + 44} cy={220 - h - 16} r="3.5" fill="#EA580C" fillOpacity="0.30" stroke="none" />
+                <circle cx={x + 44} cy={220 - h - 16} r="3.5" fill="#ff5b00" fillOpacity="0.30" stroke="none" />
               </g>
             );
           })}
         </g>
 
         {/* Plinth the arcade stands on */}
-        <rect x="0" y="206" width="1440" height="3" fill="#EA580C" fillOpacity="0.20" />
-        <rect x="0" y="214" width="1440" height="2" fill="#EA580C" fillOpacity="0.12" />
+        <rect x="0" y="206" width="1440" height="3" fill="#ff5b00" fillOpacity="0.20" />
+        <rect x="0" y="214" width="1440" height="2" fill="#ff5b00" fillOpacity="0.12" />
       </svg>
     );
   }
@@ -166,13 +157,13 @@ function HeroSideArt({ slug }: { slug: string }) {
   const Left = wildlife ? (
     /* Reed and grass cluster */
     <svg viewBox="0 0 120 300" className="h-full w-full" aria-hidden="true">
-      <g fill="none" stroke="#C2410C" strokeOpacity="0.26" strokeWidth="2.2" strokeLinecap="round">
+      <g fill="none" stroke="#c24400" strokeOpacity="0.26" strokeWidth="2.2" strokeLinecap="round">
         <path d="M30 300 C26 230 34 176 22 118" />
         <path d="M52 300 C50 222 60 160 48 96" />
         <path d="M74 300 C72 236 84 186 76 136" />
         <path d="M96 300 C94 246 100 206 92 168" />
       </g>
-      <g fill="#EA580C" fillOpacity="0.16">
+      <g fill="#ff5b00" fillOpacity="0.16">
         <ellipse cx="22" cy="110" rx="6" ry="20" transform="rotate(-10 22 110)" />
         <ellipse cx="48" cy="88" rx="6" ry="22" transform="rotate(-6 48 88)" />
         <ellipse cx="76" cy="128" rx="5.5" ry="18" transform="rotate(-14 76 128)" />
@@ -182,7 +173,7 @@ function HeroSideArt({ slug }: { slug: string }) {
   ) : (
     /* Carved column, the kind that lines a stepwell storey */
     <svg viewBox="0 0 120 300" className="h-full w-full" aria-hidden="true">
-      <g stroke="#EA580C" strokeOpacity="0.26" strokeWidth="2.2" fill="none" strokeLinecap="round">
+      <g stroke="#ff5b00" strokeOpacity="0.26" strokeWidth="2.2" fill="none" strokeLinecap="round">
         <path d="M44 300 L44 96 M84 300 L84 96" />
         <path d="M36 96 L92 96 M32 84 L96 84" />
         <path d="M44 96 Q64 58 84 96" />
@@ -190,16 +181,16 @@ function HeroSideArt({ slug }: { slug: string }) {
         <path d="M38 300 L38 262 L90 262 L90 300" />
         <path d="M44 214 L84 214 M44 166 L84 166" strokeOpacity="0.45" />
       </g>
-      <circle cx="64" cy="70" r="4" fill="#EA580C" fillOpacity="0.24" />
-      <circle cx="64" cy="240" r="3" fill="#EA580C" fillOpacity="0.18" />
+      <circle cx="64" cy="70" r="4" fill="#ff5b00" fillOpacity="0.24" />
+      <circle cx="64" cy="240" r="3" fill="#ff5b00" fillOpacity="0.18" />
     </svg>
   );
 
   const Right = wildlife ? (
     /* Leafy frond */
     <svg viewBox="0 0 120 300" className="h-full w-full" aria-hidden="true">
-      <path d="M84 300 C88 214 76 150 58 74" fill="none" stroke="#C2410C" strokeOpacity="0.26" strokeWidth="2.4" strokeLinecap="round" />
-      <g fill="#EA580C" fillOpacity="0.14">
+      <path d="M84 300 C88 214 76 150 58 74" fill="none" stroke="#c24400" strokeOpacity="0.26" strokeWidth="2.4" strokeLinecap="round" />
+      <g fill="#ff5b00" fillOpacity="0.14">
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const y = 96 + i * 32;
           const w = 30 - i * 3;
@@ -215,15 +206,15 @@ function HeroSideArt({ slug }: { slug: string }) {
   ) : (
     /* Jharokha — the bracketed balcony window */
     <svg viewBox="0 0 120 300" className="h-full w-full" aria-hidden="true">
-      <g stroke="#EA580C" strokeOpacity="0.26" strokeWidth="2.2" fill="none" strokeLinecap="round">
+      <g stroke="#ff5b00" strokeOpacity="0.26" strokeWidth="2.2" fill="none" strokeLinecap="round">
         <path d="M30 300 L30 128 Q60 84 90 128 L90 300" />
         <path d="M42 300 L42 140 Q60 110 78 140 L78 300" strokeOpacity="0.5" />
         <path d="M22 128 L98 128 M26 118 L94 118" />
         <path d="M18 196 L102 196 M18 206 L102 206" strokeOpacity="0.4" />
         <path d="M30 128 L18 112 M90 128 L102 112" />
       </g>
-      <circle cx="60" cy="104" r="4.5" fill="#EA580C" fillOpacity="0.22" />
-      <path d="M60 96 L60 84" stroke="#EA580C" strokeOpacity="0.26" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="60" cy="104" r="4.5" fill="#ff5b00" fillOpacity="0.22" />
+      <path d="M60 96 L60 84" stroke="#ff5b00" strokeOpacity="0.26" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 
@@ -313,92 +304,52 @@ export default async function InterestHubTemplate({
   const [lead, ...rest] = entries;
 
   return (
-    <PageShell crumbs={crumbs} flushHero centerCrumb>
-      {/* ── HERO ── */}
-      <section className="relative -mt-28 overflow-hidden pt-40 pb-10 sm:pt-42 lg:pt-44 lg:pb-14">
-        <div className="absolute inset-0 z-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFF9F2_0%,#FFF4E8_55%,#FFFFFF_100%)]" />
-          <div className="absolute left-[10%] top-[8%] h-[55%] w-[45%] bg-[radial-gradient(ellipse_at_center,rgba(251,146,60,0.16)_0%,transparent_65%)]" />
-          <div className="absolute -right-[6%] bottom-[6%] h-[50%] w-[40%] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.14)_0%,transparent_65%)]" />
-          <div
-            className="absolute inset-0 opacity-[0.045]"
-            style={{
-              backgroundImage: "radial-gradient(circle,#EA580C 1px,transparent 1px)",
-              backgroundSize: "26px 26px",
-            }}
-          />
-          <HeroArt slug={slug} />
-          <HeroSideArt slug={slug} />
-        </div>
-
-        <div className="relative z-[2] mx-auto max-w-4xl px-5 text-center sm:px-8">
-          <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700 backdrop-blur-sm">
-            <Compass size={12} /> {theme.eyebrow}
-          </p>
-
-          <h1 className="font-playfair mt-7 text-4xl font-black leading-[1.08] tracking-[-0.03em] text-[#3a2416] sm:text-5xl lg:text-[3.5rem]">
-            {headlineLines.map((line) => (
-              <span key={line} className="block">
-                {highlightHeadline(line)}
-              </span>
-            ))}
-          </h1>
-
-          {chips.length ? (
-            <ul className="mt-7 flex flex-wrap justify-center gap-2.5">
-              {chips.map((c) => (
-                <li
-                  key={c}
-                  className="rounded-full border border-orange-200/70 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#7a4a2b] shadow-sm"
-                >
-                  {c}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          <p className="mx-auto mt-7 max-w-2xl text-[13px] leading-[1.75] text-[#6b4c38] sm:text-sm">
-            {answerFirst || theme.standfirst}
-          </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <a
-              href="#explore"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#EA580C_0%,#F97316_50%,#FB923C_100%)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(234,88,12,0.35)] transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              {fillVars(labels.exploreCta, v)}
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+    <PageShell crumbs={crumbs} flushHero>
+      {/* ── HERO — EMI page header ── */}
+      <PageHeader
+        id="hero"
+        eyebrow={
+          <span className="inline-flex items-center gap-1">
+            <Compass size={13} aria-hidden="true" /> {theme.eyebrow}
+          </span>
+        }
+        title={headlineLines.map((line, i) => (
+          <span key={line}>
+            {i > 0 ? " " : null}
+            {highlightHeadline(line)}
+          </span>
+        ))}
+        chips={chips}
+        lead={answerFirst || theme.standfirst}
+        actions={
+          <>
+            <a href="#explore" className={primaryBtn}>
+              {fillVars(labels.exploreCta, v)} <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a
-              href={waLink(contact, fillVars(labels.whatsappMessage, v))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white"
-            >
-              <Navigation size={15} />
-              {labels.whatsappCta}
+            <a href={waLink(contact, fillVars(labels.whatsappMessage, v))} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
+              <MessageCircle size={17} className="text-[#25a85a]" aria-hidden="true" /> {labels.whatsappCta}
             </a>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* ── CARD GRID ── */}
-      <section id="explore" className="scroll-mt-28 bg-white pb-16 pt-4 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <section id="explore" className="scroll-mt-20 bg-white pb-12 pt-10">
+        <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-600">
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
                 {fillVars(labels.countLabel, v)}
               </p>
-              <h2 className="font-playfair mt-2 text-3xl font-black tracking-[-0.02em] text-slate-900 sm:text-4xl">
+              <h2 className="mt-1 text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[28px] md:leading-[34px]">
                 {theme.gridHeading}
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-slate-500">{theme.gridBlurb}</p>
+            <p className="max-w-md text-[15px] leading-[23px] text-[#63687a]">{theme.gridBlurb}</p>
           </div>
 
           {entries.length ? (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {/* The first entry runs wide, as the way in. */}
               <InterestCard entry={lead} hub={slug} image={imageFor(images, lead.slug, 0)} labels={labels} featured />
               {rest.map((e, i) => (
@@ -416,7 +367,7 @@ export default async function InterestHubTemplate({
       {/* ── Editor prose, where the CMS doc carries any ── */}
       {paragraphs.length ? (
         <section className="bg-white pb-8">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto">
             <div className="space-y-4">
               {paragraphs.map((p, i) => (
                 <p key={i} className="text-[15px] leading-7 text-gray-700">
@@ -469,7 +420,7 @@ function InterestCard({
   return (
     <Link
       href={`/${hub}/${entry.slug}/`}
-      className={`group flex flex-col overflow-hidden rounded-[26px] border border-orange-100/80 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_26px_70px_rgba(234,88,12,0.14)] ${
+      className={`group flex flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#e6e3dc] ${
         featured ? "sm:col-span-2" : ""
       }`}
     >
@@ -478,14 +429,14 @@ function InterestCard({
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
         {/* Whether this is a place to visit or a guide to read. */}
-        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#7a4a2b] shadow-sm backdrop-blur-sm">
+        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#63687a] shadow-sm backdrop-blur-sm">
           {isGuide ? <BookOpen size={12} /> : <Ticket size={12} />}
           {isGuide ? labels.guideBadge : labels.visitBadge}
         </span>
 
         <h3
           className={`font-playfair absolute inset-x-0 bottom-0 px-5 pb-4 font-bold leading-tight text-white ${
-            featured ? "text-2xl sm:text-3xl" : "text-xl"
+ featured ? "text-2xl sm:text-3xl" : "text-xl"
           }`}
         >
           {title}

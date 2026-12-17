@@ -13,11 +13,11 @@ const VISIBLE_DESKTOP = 2;
 const AUTO_INTERVAL = 3400;
 const PAUSE_AFTER_INTERACTION = 6000;
 
-function StarRow({ count, size = 13, color = "#FBBF24" }: { count: number; size?: number; color?: string }) {
+function StarRow({ count, size = 13, color = "#ff8f4d" }: { count: number; size?: number; color?: string }) {
   return (
     <div className="flex items-center gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={size} style={{ color: i < count ? color : "#E5D6C8", fill: i < count ? color : "#E5D6C8" }} />
+        <Star key={i} size={size} style={{ color: i < count ? color : "#e6e3dc", fill: i < count ? color : "#e6e3dc" }} />
       ))}
     </div>
   );
@@ -157,7 +157,7 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: "radial-gradient(circle,rgba(234,88,12,.065) 1px,transparent 1px)", backgroundSize: "28px 28px" }}
+        style={{ backgroundImage: "radial-gradient(circle,rgba(255,91,0,.065) 1px,transparent 1px)", backgroundSize: "28px 28px" }}
       />
 
       <div className="relative max-w-6xl mx-auto px-5 md:px-8">
@@ -165,21 +165,21 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
         {/* ── HEADER ── */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 bg-white border border-orange-200 text-[#C2410C] text-[11px] font-bold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full mb-4">
-              <Star size={11} className="fill-[#EA580C] text-[#EA580C]" />
+            <div className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
+              <Star size={11} className="fill-[#ff5b00] text-[#ff5b00]" />
               Pilgrim Stories
             </div>
-            <h2 className="text-4xl md:text-[42px] font-extrabold text-[#1a1a1a] leading-[1.1] mb-2">
-              Blessings from our <span className="text-[#EA580C]">Yatris</span>
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-2">
+              Blessings from our <span className="text-[#63687a]">Yatris</span>
             </h2>
             <p className="text-[15px] text-[#888] leading-[1.7] max-w-[420px]">
               Thousands have walked these sacred paths with us. Here is what they carry back.
             </p>
           </div>
-          <div className="hidden md:flex gap-7 flex-shrink-0 border-l-2 border-orange-100 pl-8">
+          <div className="hidden md:flex gap-7 flex-shrink-0 border-l-2 border-[#e6e3dc] pl-8">
             {[{ value: "4,800+", label: "Happy Yatris" }, { value: "4.9 / 5", label: "Avg Rating" }, { value: "98%", label: "Recommend" }].map((s) => (
               <div key={s.label} className="text-center">
-                <p className="text-[22px] font-extrabold text-[#EA580C] leading-none">{s.value}</p>
+                <p className="text-[22px] font-extrabold text-[#ff5b00] leading-none">{s.value}</p>
                 <p className="text-[10px] text-[#bbb] font-bold uppercase tracking-wider mt-1.5">{s.label}</p>
               </div>
             ))}
@@ -191,15 +191,15 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
 
           {/* Featured panel */}
           <div
-            className="relative rounded-[20px] flex flex-col justify-between p-10 overflow-hidden"
-            style={{ background: "#EA580C", minHeight: "340px" }}
+            className="relative rounded-xl flex flex-col justify-between p-10 overflow-hidden"
+            style={{ background: "#ff5b00", minHeight: "340px" }}
           >
             <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full pointer-events-none" style={{ background: "rgba(255,255,255,0.07)" }} />
             <div className="absolute -bottom-8 -left-5 w-32 h-32 rounded-full pointer-events-none" style={{ background: "rgba(255,255,255,0.05)" }} />
             <span aria-hidden="true" className="absolute top-3 left-7 text-[80px] leading-none pointer-events-none select-none" style={{ color: "rgba(255,255,255,0.16)", fontFamily: "Georgia,serif" }}>&quot;</span>
 
             <div className="relative z-10">
-              <StarRow count={t.rating} size={15} color="#FDE68A" />
+              <StarRow count={t.rating} size={15} color="#ffb07f" />
               <p
                 className="mt-4 text-[16px] leading-[1.85] text-white/95 italic transition-all duration-200"
                 style={{ opacity: featFading ? 0 : 1, transform: featFading ? "translateY(8px)" : "translateY(0)" }}
@@ -249,10 +249,10 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
                     className="text-left rounded-[14px] p-4 w-full"
                     style={{
                       background: "#fff",
-                      border: i === activeIdx ? "1.5px solid #EA580C" : "1px solid #F0E8DF",
+                      border: i === activeIdx ? "1.5px solid #ff5b00" : "1px solid #f8f7f4",
                       opacity: i === activeIdx ? 1 : 0.62,
                       transform: i === activeIdx ? "scale(1)" : "scale(0.97)",
-                      boxShadow: i === activeIdx ? "0 4px 20px rgba(234,88,12,0.12)" : "none",
+                      boxShadow: i === activeIdx ? "0 4px 20px rgba(255,91,0,0.12)" : "none",
                       transition: "all 0.3s ease",
                       cursor: "pointer",
                     }}
@@ -278,8 +278,8 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
                   </button>
                 ))}
               </div>
-              <div className="absolute top-0 inset-x-0 h-10 pointer-events-none" style={{ background: "linear-gradient(to bottom,#FAF5EE,transparent)" }} />
-              <div className="absolute bottom-0 inset-x-0 h-10 pointer-events-none" style={{ background: "linear-gradient(to top,#FAF5EE,transparent)" }} />
+              <div className="absolute top-0 inset-x-0 h-10 pointer-events-none" style={{ background: "linear-gradient(to bottom,#fff6f0,transparent)" }} />
+              <div className="absolute bottom-0 inset-x-0 h-10 pointer-events-none" style={{ background: "linear-gradient(to top,#fff6f0,transparent)" }} />
             </div>
 
             <div className="flex justify-center gap-1.5 mt-4">
@@ -292,7 +292,7 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
                   style={{
                     width: i === activeIdx ? "20px" : "6px",
                     height: "6px",
-                    background: i === activeIdx ? "#EA580C" : "#E5D6C8",
+                    background: i === activeIdx ? "#ff5b00" : "#e6e3dc",
                     border: "none",
                     cursor: "pointer",
                     borderRadius: "100px",
@@ -308,12 +308,12 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
 
           {/* Featured card — fixed min-height so swapping reviews of different
               lengths doesn't push the cards/dots below up and down. */}
-          <div className="relative flex flex-col rounded-[18px] p-6 sm:p-8 mb-5 overflow-hidden min-h-[320px] sm:min-h-[300px]" style={{ background: "#EA580C" }}>
+          <div className="relative flex flex-col rounded-[18px] p-6 sm:p-8 mb-5 overflow-hidden min-h-[320px] sm:min-h-[300px]" style={{ background: "#ff5b00" }}>
             <div className="absolute -top-8 -right-8 w-36 h-36 rounded-full pointer-events-none" style={{ background: "rgba(255,255,255,0.07)" }} />
             <span aria-hidden="true" className="absolute top-2 left-5 text-[60px] leading-none pointer-events-none select-none" style={{ color: "rgba(255,255,255,0.14)", fontFamily: "Georgia,serif" }}>&quot;</span>
 
             <div className="relative z-10 flex flex-1 flex-col">
-              <StarRow count={t.rating} size={14} color="#FDE68A" />
+              <StarRow count={t.rating} size={14} color="#ffb07f" />
               <p
                 className="mt-3 text-[14px] sm:text-[15px] leading-[1.75] text-white/95 italic transition-all duration-200 line-clamp-6"
                 style={{ opacity: featFading ? 0 : 1, transform: featFading ? "translateY(6px)" : "translateY(0)" }}
@@ -364,8 +364,8 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
                   maxWidth: "300px",
                   scrollSnapAlign: "start",
                   background: "#fff",
-                  border: i === activeIdx ? "1.5px solid #EA580C" : "1px solid #F0E8DF",
-                  boxShadow: i === activeIdx ? "0 4px 16px rgba(234,88,12,0.12)" : "none",
+                  border: i === activeIdx ? "1.5px solid #ff5b00" : "1px solid #f8f7f4",
+                  boxShadow: i === activeIdx ? "0 4px 16px rgba(255,91,0,0.12)" : "none",
                   transition: "all 0.3s ease",
                   cursor: "pointer",
                 }}
@@ -398,7 +398,7 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
                 aria-label={`Testimonial ${i + 1}`}
                 onClick={() => activate(i, true)}
                 className="rounded-full transition-all duration-300"
-                style={{ width: i === activeIdx ? "20px" : "6px", height: "6px", background: i === activeIdx ? "#EA580C" : "#E5D6C8", border: "none", cursor: "pointer", borderRadius: "100px" }}
+                style={{ width: i === activeIdx ? "20px" : "6px", height: "6px", background: i === activeIdx ? "#ff5b00" : "#e6e3dc", border: "none", cursor: "pointer", borderRadius: "100px" }}
               />
             ))}
           </div>
@@ -408,8 +408,8 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
         <div className="text-center mt-12">
           <Link
             href="/somnath-dwarka-tour-package/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white px-8 py-3.5 text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5"
-            style={{ boxShadow: "0 8px 24px rgba(234,88,12,0.28)" }}
+            className="inline-flex items-center gap-2 rounded-full bg-[#ff5b00] hover:bg-[#c24400] text-white px-8 py-3.5 text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5"
+            style={{ boxShadow: "0 8px 24px rgba(255,91,0,0.28)" }}
           >
             Start Your Yatra
             <ArrowRight size={15} />

@@ -21,7 +21,7 @@ export default function FinalCTA() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="text-2xl md:text-5xl font-bold leading-tight bg-gradient-to-r from-amber-600 via-amber-600 to-orange-600 bg-clip-text text-transparent"
+              className="text-2xl md:text-5xl font-bold leading-tight bg-[#ff5b00] bg-clip-text text-transparent"
             >
               Begin Your Divine Journey
               <span className="block text-gray-800 mt-2">
@@ -42,9 +42,9 @@ export default function FinalCTA() {
               <motion.div
                 whileHover={{ y: -10 }}
                 className="
-            bg-white
+ bg-white
             border border-gray-100
-            rounded-3xl
+            rounded-xl
             p-8
             shadow-lg
             hover:shadow-xl
@@ -63,14 +63,11 @@ export default function FinalCTA() {
                 <Link href="/somnath-dwarka-tour-package/">
                   <button
                     className=" mt-6
-                                            px-6
+ px-6
                                             py-2
                                             rounded-full
                                             text-white
-                                            bg-gradient-to-r
-                                            from-amber-500
-                                            via-amber-500
-                                            to-orange-600
+                                            bg-[#ff5b00]
                                             hover:scale-105
                                             transition
                                             "
@@ -85,9 +82,9 @@ export default function FinalCTA() {
               <motion.div
                 whileHover={{ y: -10 }}
                 className="
-            bg-white
+ bg-white
             border border-gray-100
-            rounded-3xl
+            rounded-xl
             p-8
             shadow-lg
             hover:shadow-xl
@@ -106,15 +103,12 @@ export default function FinalCTA() {
 
                 <button
                   className="
-              mt-6
+ mt-6
               px-6
               py-2
               rounded-full
               text-white
-              bg-gradient-to-r
-              from-amber-500
-              via-amber-500
-              to-orange-600
+              bg-[#ff5b00]
               hover:scale-105
               transition
             "
@@ -129,9 +123,9 @@ export default function FinalCTA() {
               <motion.div
                 whileHover={{ y: -10 }}
                 className="
-            bg-white
+ bg-white
             border border-gray-100
-            rounded-3xl
+            rounded-xl
             p-8
             shadow-lg
             hover:shadow-xl
@@ -150,15 +144,12 @@ export default function FinalCTA() {
                 <Link href="/hotels">
                   <button
                     className="
-              mt-6
+ mt-6
               px-6
               py-2
               rounded-full
               text-white
-              bg-gradient-to-r
-              from-amber-500
-              via-amber-500
-              to-orange-600
+              bg-[#ff5b00]
               hover:scale-105
               transition
             "

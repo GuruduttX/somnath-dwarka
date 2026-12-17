@@ -40,9 +40,8 @@ export default function InclusionsExclusions({
   ].filter((column) => column.items?.length);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white p-4 sm:p-6 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
+    <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-4 sm:p-6">
       <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-950 sm:text-xl">
-        <span className="inline-block h-5 w-1 rounded-full bg-orange-500" />
         Inclusions &amp; exclusions
       </h3>
 

@@ -23,7 +23,7 @@ export default function ProductRatings({ items = PRODUCT_RATING_TILES }: { items
             return (
               <div
                 key={i}
-                className="flex flex-col items-center rounded-2xl border border-orange-100/80 bg-white p-4 text-center shadow-sm shadow-orange-100/60 sm:p-6 lg:p-8"
+                className="flex flex-col items-center rounded-xl border border-[#e6e3dc] bg-white p-4 text-center shadow-sm sm:p-6 lg:p-8"
               >
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-600 sm:mb-5 sm:h-12 sm:w-12">
                   <Icon size={18} className="sm:hidden" />

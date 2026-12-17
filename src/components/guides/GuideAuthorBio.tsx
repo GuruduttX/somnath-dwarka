@@ -19,9 +19,9 @@ export default async function GuideAuthorBio() {
   const AUTHOR = (await getPageContent(GUIDE_BLOCKS_PAGE)).author;
   return (
     <section aria-labelledby="guide-author" className="mt-12">
-      <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_10px_40px_rgba(234,88,12,0.07)]">
+      <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white ">
         {/* Banner — the avatar overlaps its lower edge */}
-        <div className="relative h-14 bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400">
+        <div className="relative h-14 bg-[#ff5b00]">
           <div className="absolute -right-6 -top-10 h-24 w-24 rounded-full bg-white/10" aria-hidden />
           <div className="absolute right-16 top-2 h-8 w-8 rounded-full bg-white/10" aria-hidden />
           <p
@@ -56,16 +56,16 @@ export default async function GuideAuthorBio() {
           <p className="mt-4 text-[14.5px] leading-7 text-gray-600">{AUTHOR.bio}</p>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-100 bg-orange-50 px-3 py-1.5 text-[12px] font-semibold text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-orange-50 px-3 py-1.5 text-[12px] font-semibold text-amber-800">
               <MapPin size={13} className="text-orange-500" />
               {AUTHOR.regionChip}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-100 bg-orange-50 px-3 py-1.5 text-[12px] font-semibold text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-orange-50 px-3 py-1.5 text-[12px] font-semibold text-amber-800">
               {AUTHOR.sinceChip}
             </span>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-orange-100 pt-4 text-[13px] font-semibold">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#e6e3dc] pt-4 text-[13px] font-semibold">
             <Link
               href={AUTHOR.path}
               className="inline-flex items-center gap-1.5 text-orange-600 transition hover:text-orange-700"

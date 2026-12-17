@@ -47,11 +47,11 @@ export default function BlogCategories({
   };
 
   return (
-    <div className="rounded-2xl bg-white/60 backdrop-blur-xl shadow-lg border border-white/40 p-5">
+    <div className="rounded-xl bg-white/60 backdrop-blur-xl shadow-lg border border-white/40 p-5">
 
       {/* Header */}
       <div className="flex items-center gap-2 mb-5">
-        <div className="w-1 h-5 rounded-full bg-gradient-to-b from-orange-400 to-amber-500" />
+        <div className="w-1 h-5 rounded-full bg-[#ff5b00]" />
         <h4 className="text-sm font-semibold text-gray-800">
           Blog Categories
         </h4>
@@ -109,7 +109,7 @@ export default function BlogCategories({
                         key={cat}
                         onClick={() => onCategoryChange(cat)}
                         className={`px-3 py-1 text-xs rounded-full transition-all ${isActive
-                            ? "bg-orange-500 text-white shadow"
+ ? "bg-orange-500 text-white shadow"
                             : "bg-white/80 text-gray-600 hover:bg-orange-100 hover:text-orange-600"
                           }`}
                       >
@@ -120,7 +120,7 @@ export default function BlogCategories({
                         key={cat}
                         href={`/blogs?category=${encodeURIComponent(cat)}`}
                         className={`px-3 py-1 text-xs rounded-full transition-all ${isActive
-                            ? "bg-orange-500 text-white shadow"
+ ? "bg-orange-500 text-white shadow"
                             : "bg-white/80 text-gray-600 hover:bg-orange-100 hover:text-orange-600"
                           }`}
                       >

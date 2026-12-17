@@ -32,9 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const card =
-  "overflow-hidden rounded-2xl border border-orange-100 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]";
-const h2 = "text-2xl sm:text-3xl font-bold text-slate-950 mb-4 flex items-center gap-2";
-const bar = <span className="h-7 w-1 rounded-full bg-orange-500 inline-block" />;
+  "overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 sm:p-8";
+const h2 = "text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px] mb-4";
+const bar = null;
 
 export default async function CabHubPage() {
   const [c, airports] = await Promise.all([getPageContent(TAXI_HUB_PAGE), getDataset(AIRPORT_TAXIS_DATASET)]);
@@ -103,7 +103,7 @@ export default async function CabHubPage() {
             {c.atAGlance.map((f) => (
               <div
                 key={f.label}
-                className="rounded-xl border border-orange-100/60 bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
+                className="rounded-xl border border-[#e6e3dc] bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
               >
                 <dt className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{f.label}</dt>
                 <dd className="mt-1.5 text-sm font-semibold text-slate-800 leading-snug">{f.value}</dd>
@@ -130,8 +130,8 @@ export default async function CabHubPage() {
       </Section>
 
       {/* ── Routes ── */}
-      <div className="w-full bg-gradient-to-br from-amber-50/25 via-white to-orange-50/20 border-y border-orange-100/30 relative overflow-hidden py-14 sm:py-16">
-        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ea580c 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+      <div className="w-full bg-gradient-to-br from-amber-50/25 via-white to-orange-50/20 border-y border-[#e6e3dc] relative overflow-hidden py-14 sm:py-16">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ff5b00 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <svg className="absolute right-0 top-6 w-72 h-44 opacity-[0.14] text-orange-500 pointer-events-none hidden md:block" viewBox="0 0 200 100" fill="none">
           <path d="M 0,50 Q 50,20 100,50 T 200,50" stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 8" />
           <circle cx="100" cy="50" r="4.5" fill="currentColor" />
@@ -140,11 +140,11 @@ export default async function CabHubPage() {
         <Section id="routes" wide className="!py-0 relative z-10">
           <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50/70 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-850">
+              <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
                 <Compass size={11} className="text-orange-500 animate-pulse" />
                 {c.routesEyebrow}
               </span>
-              <h2 className="mt-3 text-3xl font-black text-[#2d1b10] tracking-tight sm:text-4xl">
+              <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] mt-3 text-[#1a2b49]">
                 {c.routes.heading}
               </h2>
               <p className="mt-2 text-sm text-gray-650 leading-relaxed">{taxiRich(c.routes.intro)}</p>
@@ -152,7 +152,7 @@ export default async function CabHubPage() {
 
             <Link
               href="/somnath-dwarka-taxi-service/fare-rate-card/"
-              className="group inline-flex shrink-0 items-center gap-2.5 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-bold text-orange-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:shadow-md"
+              className="group inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[#e6e3dc] bg-white px-5 py-3 text-sm font-bold text-orange-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:shadow-md"
             >
               <ReceiptText size={16} className="text-orange-500" />
               {c.rateCardLinkLabel}
@@ -162,7 +162,7 @@ export default async function CabHubPage() {
 
           <RouteCardGrid routes={routes} />
 
-          <div className="mt-8 bg-white/75 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-orange-100/60 shadow-[0_12px_36px_rgba(234,88,12,0.03)]">
+          <div className="mt-8 bg-white/75 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-[#e6e3dc] ">
             <DataTable
               columns={["Route", "Distance", "Drive time", "En-route darshan"]}
               rows={routeRows}
@@ -172,8 +172,8 @@ export default async function CabHubPage() {
       </div>
 
       {/* ── Vehicles ── */}
-      <div className="w-full bg-gradient-to-br from-orange-50/20 via-white to-amber-50/25 border-b border-orange-100/30 relative overflow-hidden py-14 sm:py-16">
-        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ea580c 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+      <div className="w-full bg-gradient-to-br from-orange-50/20 via-white to-amber-50/25 border-b border-[#e6e3dc] relative overflow-hidden py-14 sm:py-16">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ff5b00 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <svg className="absolute -left-12 top-12 w-48 h-48 opacity-[0.08] text-orange-500 pointer-events-none hidden md:block" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.5">
           <circle cx="50" cy="50" r="40" />
           <line x1="50" y1="10" x2="50" y2="90" />
@@ -182,11 +182,11 @@ export default async function CabHubPage() {
 
         <Section id="vehicles" wide className="!py-0 relative z-10">
           <div className="mb-8 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50/70 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-850">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Shield size={11} className="text-orange-500" />
               {c.vehiclesEyebrow}
             </span>
-            <h2 className="mt-3 text-3xl font-black text-[#2d1b10] tracking-tight sm:text-4xl">
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] mt-3 text-[#1a2b49]">
               {c.vehicles.heading}
             </h2>
             <p className="mt-2 text-sm text-gray-650 leading-relaxed">{taxiRich(c.vehicles.intro)}</p>
@@ -194,31 +194,38 @@ export default async function CabHubPage() {
 
           <VehicleCardGrid vehicles={vehicles} hubPath={PATH} cards={c.vehicleCards} cardDefault={c.vehicleCardDefault} />
 
-          <div className="mt-8 bg-white/75 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-orange-100/60 shadow-[0_12px_36px_rgba(234,88,12,0.03)]">
+          <div className="mt-8 bg-white/75 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-[#e6e3dc] ">
             <DataTable columns={["Vehicle", "Seats", "Luggage", "Best suited for"]} rows={vehicleRows} />
           </div>
         </Section>
       </div>
 
       {/* ── Airports ── */}
-      <div className="w-full bg-gradient-to-br from-sky-50/20 via-white to-orange-50/20 border-b border-orange-100/30 relative overflow-hidden py-14 sm:py-16">
+      <div className="w-full bg-gradient-to-br from-sky-50/20 via-white to-orange-50/20 border-b border-[#e6e3dc] relative overflow-hidden py-14 sm:py-16">
         <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#3b82f6 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
 
         <Section id="airport" wide className="!py-0 relative z-10">
           <div className="mb-8 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/70 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-900">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Sparkles size={11} className="text-blue-500 animate-pulse" />
               {c.airportsEyebrow}
             </span>
-            <h2 className="mt-3 text-3xl font-black text-[#2d1b10] tracking-tight sm:text-4xl">
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] mt-3 text-[#1a2b49]">
               {c.airports.heading}
             </h2>
             <p className="mt-2 text-sm text-gray-650 leading-relaxed">{taxiRich(c.airports.intro)}</p>
           </div>
 
           <AirportCardGrid airports={airports} basePath={`${PATH}airport-taxi/`} />
+          {/* Up to the airport-taxi hub, the page above every airport transfer. */}
+          <Link
+            href={`${PATH}airport-taxi/`}
+            className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-[#dcdfe4] bg-white px-5 text-[14px] font-bold text-[#1a1a1a] transition-colors hover:bg-[#f5f3ef]"
+          >
+            All airport transfers &rarr;
+          </Link>
 
-          <div className="mt-8 bg-white/75 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-orange-100/60 shadow-[0_12px_36px_rgba(234,88,12,0.03)]">
+          <div className="mt-8 bg-white/75 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-[#e6e3dc] ">
             <DataTable columns={["Airport", "Transfers to", "Distance and time"]} rows={airportRows} />
           </div>
         </Section>
@@ -272,7 +279,7 @@ export default async function CabHubPage() {
             {c.whyBook.points.map((p) => (
               <li
                 key={p}
-                className="flex gap-3 rounded-xl border border-orange-100/40 bg-orange-50/20 p-3.5 text-sm text-slate-700"
+                className="flex gap-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-3.5 text-sm text-slate-700"
               >
                 <Star size={14} className="mt-0.5 shrink-0 fill-orange-300 text-orange-500" />
                 {p}
@@ -330,7 +337,7 @@ export default async function CabHubPage() {
           <h2 className={h2}>{bar}{c.howToBook.heading}</h2>
           <ol className="grid gap-4 sm:grid-cols-3">
             {c.howToBook.steps.map((s, i) => (
-              <li key={s} className="rounded-xl border border-orange-100/60 bg-orange-50/20 p-4">
+              <li key={s} className="rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-4">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-sm font-black text-white">
                   {i + 1}
                 </span>
@@ -353,7 +360,7 @@ export default async function CabHubPage() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
               >
                 {l.label}
                 <ArrowRight size={14} />

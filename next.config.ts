@@ -121,15 +121,21 @@ const nextConfig: NextConfig = {
       { source: "/blog/:slug", destination: "/guides/:slug/", permanent: true },
       { source: "/services", destination: "/somnath-dwarka-taxi-service/", permanent: true },
       // Legacy 404 URLs reported in Ubersuggest audit (with :path* to match slash & non-slash variants)
-      { source: "/best-places-to-visit-in-dwarka/:path*", destination: "/dwarka/", permanent: true },
+      { source: "/best-places-to-visit-in-dwarka/:path*", destination: "/dwarka/places/", permanent: true },
       { source: "/best-diu-tourist-attractions-for-nature-history-lovers/:path*", destination: "/diu/", permanent: true },
-      { source: "/guides/how-to-reach/:path*", destination: "/guides/how-to-reach-dwarka/", permanent: true },
-      { source: "/guides/places-to-visit/:path*", destination: "/guides/places-to-visit-in-somnath/", permanent: true },
-      { source: "/somnath/places-to-visit/:path*", destination: "/somnath/", permanent: true },
+      { source: "/guides/how-to-reach/:path*", destination: "/dwarka/how-to-reach-dwarka/", permanent: true },
+      { source: "/guides/places-to-visit/:path*", destination: "/somnath/places/", permanent: true },
+      { source: "/somnath/places-to-visit/:path*", destination: "/somnath/places/", permanent: true },
       { source: "/gujarat/:path*", destination: "/gujarat-tour-packages/", permanent: true },
       { source: "/kutch/:path*", destination: "/kutch-tour-package/", permanent: true },
       { source: "/sasan-gir/:path*", destination: "/gir/", permanent: true },
       { source: "/sasan gir/:path*", destination: "/gir/", permanent: true },
+      // The 2–5 day plans under /plan/itinerary/ moved to their package pages
+      // (lib/links.ts itineraryRedirect); the folder itself has no page.
+      { source: "/plan/itinerary", destination: "/plan/", permanent: true },
+      // Old /tours/ product URLs (linked from older guides) land on the package.
+      { source: "/tours/2-days-dwarka-tour-package/:path*", destination: "/somnath-dwarka-tour-package/2-days-1-night/", permanent: true },
+      { source: "/tours/7-days-saurashtra-darshan-tour/:path*", destination: "/gujarat-tour-packages/saurashtra-darshan/", permanent: true },
       // Cab routes moved under the taxi hub to match the URL map, which defines
       // no root-level -taxi URL. Old root paths 301 to their nested canonical.
       // [^/]+ is load-bearing: `.*-taxi` would also match the nested path and

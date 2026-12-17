@@ -152,7 +152,7 @@ function Lightbox({
         {/* Fixed-size frame: the box never resizes between images, so portrait
             and landscape shots letterbox inside it instead of making the
             arrows and counter jump around. */}
-        <div className="relative h-full w-full max-w-[900px] overflow-hidden rounded-2xl bg-white/5 shadow-2xl">
+        <div className="relative h-full w-full max-w-[900px] overflow-hidden rounded-xl bg-white/5 shadow-2xl">
           <img
             key={images[current]}
             src={images[current]}
@@ -186,7 +186,7 @@ function Lightbox({
             aria-label={`Show image ${i + 1}`}
             onClick={() => setCurrent(i)}
             className={`
-              h-12 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-200 cursor-pointer sm:h-14 sm:w-20
+ h-12 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-200 cursor-pointer sm:h-14 sm:w-20
               ${i === current ? "border-orange-500 opacity-100 scale-105" : "border-transparent opacity-50 hover:opacity-80"}
             `}
           >
@@ -249,7 +249,7 @@ export default function PackageVisualHeader({
           
           {/* Main Hero Image Tile */}
           <div 
-            className="relative min-h-[330px] overflow-hidden rounded-[20px] bg-stone-100 shadow-[0_24px_70px_rgba(15,23,42,0.12)] sm:min-h-[430px] lg:min-h-[540px] cursor-pointer group"
+            className="relative min-h-[330px] overflow-hidden rounded-xl bg-stone-100 sm:min-h-[430px] lg:min-h-[540px] cursor-pointer group"
             onClick={() => openLightbox(active)}
           >
             <Image
@@ -263,7 +263,7 @@ export default function PackageVisualHeader({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="absolute left-5 right-5 top-5 flex items-start justify-between gap-3 sm:left-7 sm:right-7 sm:top-7">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/92 px-3 py-2 text-xs font-bold text-[#C24A0A] shadow-sm backdrop-blur-md sm:text-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/92 px-3 py-2 text-xs font-bold text-[#c24400] shadow-sm backdrop-blur-md sm:text-sm">
                 <Clock size={15} />
                 {pkg.duration}
               </span>
@@ -276,7 +276,7 @@ export default function PackageVisualHeader({
             <div className="absolute bottom-6 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8">
               {/* Badge and location line are desktop-only — on a phone the tile
                   is small enough that the heading alone reads best. */}
-              <div className="mb-3 hidden items-center gap-2 rounded-full bg-white/14 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-100 ring-1 ring-white/20 backdrop-blur-md lg:inline-flex">
+              <div className="items-center gap-1.5 mb-3 hidden lg:inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                 <Sparkles size={13} />
                 Curated Package
               </div>
@@ -296,7 +296,7 @@ export default function PackageVisualHeader({
             {desktopTiles.map((tile, index) => (
               <div
                 key={`${tile.image}-${index}`}
-                className="group relative min-h-[150px] overflow-hidden rounded-[14px] bg-stone-100 shadow-[0_16px_40px_rgba(15,23,42,0.10)] sm:min-h-[190px] lg:min-h-0 cursor-pointer"
+                className="group relative min-h-[150px] overflow-hidden rounded-[14px] bg-stone-100 sm:min-h-[190px] lg:min-h-0 cursor-pointer"
                 onClick={() => openLightbox((index + 1) % gallery.length)}
               >
                 <Image
@@ -329,8 +329,8 @@ export default function PackageVisualHeader({
                 aria-label={`Show image ${index + 1} of ${gallery.length}`}
                 aria-current={index === active}
                 onClick={() => setActive(index)}
-                className={`group relative aspect-square w-20 shrink-0 snap-start overflow-hidden rounded-xl bg-stone-100 shadow-[0_8px_20px_rgba(15,23,42,0.10)] transition sm:w-24 ${
-                  index === active
+                className={`group relative aspect-square w-20 shrink-0 snap-start overflow-hidden rounded-xl bg-stone-100 transition sm:w-24 ${
+ index === active
                     ? "ring-2 ring-orange-500 ring-offset-2 ring-offset-white"
                     : "ring-1 ring-black/5 opacity-75"
                 }`}
@@ -348,7 +348,7 @@ export default function PackageVisualHeader({
         </div>
 
         {/* 3-Column Facts Strip */}
-        <div className="mt-4 grid grid-cols-3 overflow-hidden rounded-xl border border-orange-100 bg-white shadow-sm">
+        <div className="mt-4 grid grid-cols-3 overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-sm">
           {[
             { icon: <Clock size={17} />, label: "Duration", value: pkg.duration, shortValue: pkg.duration },
             { icon: <ShieldCheck size={17} />, label: "Private trip", value: "Cab + hotel assistance", shortValue: "Cab + hotel" },
@@ -359,14 +359,14 @@ export default function PackageVisualHeader({
             <div
               key={fact.label}
               className={`flex flex-col items-center gap-1.5 px-2 py-3.5 text-center sm:flex-row sm:gap-3 sm:px-5 sm:py-4 sm:text-left ${
-                index ? "border-l border-orange-100" : ""
+ index ? "border-l border-[#e6e3dc]" : ""
               }`}
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-orange-50 text-[#E85D04] sm:h-10 sm:w-10">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-orange-50 text-[#ff5b00] sm:h-10 sm:w-10">
                 {fact.icon}
               </span>
               <span>
-                <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-[#C24A0A] sm:text-[10px] sm:tracking-[0.16em]">
+                <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-[#c24400] sm:text-[10px] sm:tracking-[0.16em]">
                   {fact.label}
                 </span>
                 {/* Shortened copy keeps each column to a single line on a phone. */}

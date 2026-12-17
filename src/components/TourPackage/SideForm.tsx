@@ -6,7 +6,7 @@ import { useState } from "react";
 import { submitEnquiry } from "@/src/lib/crm/atlasLead";
 import { useContact } from "@/src/components/shared/SiteContentProvider";
 
-export default function SideForm() {
+export default function SideForm({ embedded = false }: { embedded?: boolean } = {}) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -92,17 +92,14 @@ export default function SideForm() {
 
   return (
     <div className="w-full z-10">
-      {/* FORM CARD */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-[0_10px_40px_rgba(15,23,42,0.07)] relative overflow-hidden">
-        {/* Subtle orange accent top bar */}
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500" />
-
-        <div className="mb-4">
-          <h3 className="text-[17px] font-bold tracking-tight text-slate-900">
-            Enquire About This Package
-          </h3>
-          <p className="text-[11.5px] text-slate-500 mt-0.5">
-            Get a free custom quote within 24 hours.
+      {/* FORM CARD — `embedded` drops the card chrome when the EMI booking card wraps it. */}
+      <div className={embedded ? "relative" : "bg-white rounded-xl border border-slate-200/80 p-5 relative overflow-hidden"}>
+        <div className="mb-3">
+          <p className="text-[15px] font-bold text-[#1a1a1a]">
+            {embedded ? "Not ready to book?" : "Enquire About This Package"}
+          </p>
+          <p className="text-[13px] text-[#63687a] mt-0.5">
+            Get a free quote and an instant call-back.
           </p>
         </div>
 
@@ -202,7 +199,7 @@ const Step1 = ({ form, setForm, next }: any) => {
 
       <button
          type="submit"
-        className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm py-3 rounded-lg transition-all duration-200 shadow-md shadow-orange-500/20 hover:shadow-lg hover:shadow-orange-500/30 active:scale-[0.98] cursor-pointer"
+        className="w-full h-12 rounded-full border-2 border-[#ff5b00] bg-white text-[#ff5b00] hover:bg-[#fff1e8] font-bold text-[15px] transition-colors duration-150 cursor-pointer"
       >
         Continue
       </button>
@@ -224,14 +221,14 @@ const Step2 = ({ form, setForm, next } : any) => {
     <div className="space-y-4">
        {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-sm shadow-sm">
+        <div className="w-8 h-8 rounded-full bg-[#ff5b00] flex items-center justify-center text-white text-sm shadow-sm">
           ✓
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-800">
             Awesome{" "}
-            <span className="text-orange-600">
+            <span className="text-[#63687a]">
               {form?.name?.split(" ")[0] || "Traveler"}!
             </span>
           </h2>
@@ -257,15 +254,15 @@ const Step2 = ({ form, setForm, next } : any) => {
                 setTimeout(() => next(), 250); // smooth transition
               }}
               className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all active:scale-[0.99]
-                ${isSelected 
-                  ? "border-orange-500 bg-orange-50/50 shadow-sm" 
-                  : "border-slate-200 hover:border-orange-300 hover:bg-orange-50/10"}
+ ${isSelected 
+                  ? "border-orange-500 bg-[#f8f7f4] shadow-sm" 
+                  : "border-slate-200 hover:border-orange-300 hover:bg-[#f8f7f4]"}
               `}
             >
               {/* Custom Radio */}
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                  ${isSelected ? "border-orange-500 bg-orange-500/10" : "border-slate-300"}
+ ${isSelected ? "border-orange-500 bg-orange-500/10" : "border-slate-300"}
                 `}
               >
                 {isSelected && (
@@ -297,14 +294,14 @@ const Step3 = ({ form, setForm, handleSubmit }: any) => {
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-sm shadow-sm">
+        <div className="w-8 h-8 rounded-full bg-[#ff5b00] flex items-center justify-center text-white text-sm shadow-sm">
           ✓
         </div>
 
         <div>
           <h2 className="text-base font-bold text-slate-800">
             Almost done{" "}
-            <span className="text-orange-600">
+            <span className="text-[#63687a]">
               {form?.name?.split(" ")[0] || "Traveler"}!
             </span>
           </h2>
@@ -333,16 +330,16 @@ const Step3 = ({ form, setForm, handleSubmit }: any) => {
                 await handleSubmit(updatedForm);
               }}
               className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all active:scale-[0.99]
-                ${isSelected
-                  ? "border-orange-500 bg-orange-50/50 shadow-sm"
-                  : "border-slate-200 hover:border-orange-300 hover:bg-orange-50/10"
+ ${isSelected
+                  ? "border-orange-500 bg-[#f8f7f4] shadow-sm"
+                  : "border-slate-200 hover:border-orange-300 hover:bg-[#f8f7f4]"
                 }
               `}
             >
               {/* Custom Radio */}
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors
-                  ${isSelected ? "border-orange-500 bg-orange-500/10" : "border-slate-300"}
+ ${isSelected ? "border-orange-500 bg-orange-500/10" : "border-slate-300"}
                 `}
               >
                 {isSelected && (
@@ -368,9 +365,9 @@ const Success = ({ form }: any) => {
       
       {/* Icon with glow */}
       <div className="relative mb-6">
-        <div className="absolute inset-0 rounded-full bg-orange-300 blur-xl opacity-40"></div>
+        <div className="absolute inset-0 rounded-full bg-orange-300 hidden opacity-40"></div>
         
-        <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-2xl shadow-lg">
+        <div className="relative w-16 h-16 rounded-full bg-[#ff5b00] flex items-center justify-center text-white text-2xl shadow-lg">
           ✓
         </div>
       </div>
@@ -378,7 +375,7 @@ const Success = ({ form }: any) => {
       {/* Heading */}
       <h2 className="text-2xl font-semibold text-gray-800">
         Thank you{" "}
-        <span className="text-orange-500">{firstName}!</span>
+        <span className="text-[#63687a]">{firstName}!</span>
       </h2>
 
       {/* Subtext */}

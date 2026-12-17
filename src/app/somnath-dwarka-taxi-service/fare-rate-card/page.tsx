@@ -38,9 +38,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const card =
-  "overflow-hidden rounded-2xl border border-orange-100 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]";
-const h2 = "text-2xl font-bold text-slate-950 mb-4 flex items-center gap-2";
-const bar = <span className="h-6 w-1 rounded-full bg-orange-500 inline-block" />;
+  "overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 sm:p-8";
+const h2 = "text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px] mb-4";
+const bar = null;
 
 export default async function FareRateCardPage() {
   const contact = await getContact();
@@ -65,7 +65,7 @@ export default async function FareRateCardPage() {
   return (
     <PageShell crumbs={crumbs}>
       <Section wide>
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#2d1b10]">{C.h1}</h1>
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{C.h1}</h1>
         <p className="mt-4 max-w-3xl text-slate-600 leading-relaxed">{C.quickAnswer}</p>
       </Section>
 
@@ -77,7 +77,7 @@ export default async function FareRateCardPage() {
             {C.atAGlance.map((f) => (
               <div
                 key={f.label}
-                className="rounded-xl border border-orange-100/60 bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
+                className="rounded-xl border border-[#e6e3dc] bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
               >
                 <dt className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{f.label}</dt>
                 <dd className="mt-1.5 text-sm font-semibold text-slate-800 leading-snug">{f.value}</dd>
@@ -136,7 +136,7 @@ export default async function FareRateCardPage() {
               <Link
                 key={v.slug}
                 href={cabPath(v.slug)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
               >
                 {v.vehicle}
                 <ArrowRight size={14} />
@@ -193,7 +193,7 @@ export default async function FareRateCardPage() {
             {C.whyBook.points.map((pt) => (
               <li
                 key={pt}
-                className="flex gap-3 rounded-xl border border-orange-100/40 bg-orange-50/20 p-3.5 text-sm text-slate-700"
+                className="flex gap-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-3.5 text-sm text-slate-700"
               >
                 <Star size={14} className="mt-0.5 shrink-0 fill-orange-300 text-orange-500" />
                 {pt}
@@ -229,7 +229,7 @@ export default async function FareRateCardPage() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
               >
                 {l.label}
                 <ArrowRight size={14} />

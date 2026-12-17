@@ -63,8 +63,8 @@ export default async function ComparisonPage({ params }: Params) {
 
   return (
     <PageShell crumbs={crumbs}>
-      <div className="max-w-4xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{c.h1}</h1>
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6 [&>*]:max-w-[880px]">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{c.h1}</h1>
         <AnswerFirst tag="opinion">{c.answer_first}</AnswerFirst>
       </div>
 
@@ -88,7 +88,7 @@ export default async function ComparisonPage({ params }: Params) {
         {c.recommended_target ? (
           <Link
             href={c.recommended_target}
-            className="inline-block mt-4 px-5 py-3 rounded-full bg-[#E87722] text-white font-semibold"
+            className="inline-block mt-4 px-5 py-3 rounded-full bg-[#ff5b00] text-white font-semibold"
           >
             {copy.recommendedCta}
           </Link>

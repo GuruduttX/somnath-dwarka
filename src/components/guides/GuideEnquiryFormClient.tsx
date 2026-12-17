@@ -39,7 +39,7 @@ export default function GuideEnquiryFormClient({ context, copy }: { context: str
   }
 
   const field =
-    "w-full rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm text-gray-800 placeholder-gray-400 transition focus:border-orange-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-100";
+    "w-full rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm text-gray-800 placeholder-gray-400 transition focus:border-orange-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#e6e3dc]";
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-3" aria-label={`Enquiry — ${context}`}>
@@ -59,7 +59,7 @@ export default function GuideEnquiryFormClient({ context, copy }: { context: str
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:from-orange-600 hover:to-amber-600 disabled:opacity-60"
+        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff5b00] py-3.5 text-sm font-semibold text-white shadow-lg transition hover:from-orange-600 hover:to-amber-600 disabled:opacity-60"
       >
         {status === "sending" ? (
           <>

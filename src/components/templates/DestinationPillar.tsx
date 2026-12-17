@@ -24,6 +24,8 @@ import { ICONS } from "./destination/icons";
 import { heroMeta } from "./destination/data";
 import { DWARKA_PILLAR_PAGE, SOMNATH_PILLAR_PAGE, type PillarCopy } from "./destination/content";
 import { fillVars, toLinks } from "./copy";
+import PillarGuides from "./PillarGuides";
+import { PATH_REDIRECTS } from "@/src/config/structure";
 
 /*
   /somnath/ and /dwarka/. Everything on the page is editable through the CMS:
@@ -55,7 +57,8 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
   if (!d || !hero) return null;
   const meta = heroMeta(hero);
 
-  const temples = topics.filter((t) => t.destination === slug);
+  // Topics folded into another page (PATH_REDIRECTS) are not linked from here.
+  const temples = topics.filter((t) => t.destination === slug && !PATH_REDIRECTS[destinationTopicPath(slug, t.slug)]);
   const selfPath = destinationPath(slug);
   const v = { destination: d.destination };
   const topicCta = (topic: string) => c.temple.topicCtas.find((x) => x.topic === topic)?.label || c.temple.defaultCta;
@@ -85,7 +88,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-28 lg:px-10 xl:px-12">
         <Reveal>
           <div 
-            className="relative overflow-hidden rounded-3xl border border-orange-200 bg-gradient-to-br from-white via-orange-50/30 to-orange-100/10 p-6 sm:p-7.5 shadow-[0_16px_40px_rgba(234,88,12,0.06)] backdrop-blur-md transition-all hover:border-orange-300/80"
+            className="relative overflow-hidden rounded-xl border border-[#e6e3dc] bg-gradient-to-br from-white via-orange-50/30 to-orange-100/10 p-6 sm:p-7.5 backdrop-blur-md transition-all hover:border-orange-300/80"
           >
             {/* Ambient decorative watermark glyph */}
             <span 
@@ -97,12 +100,12 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
             
             <div className="mb-3.5"><FactTag type="verified" /></div>
             
-            <p className="relative text-[14.5px] sm:text-[15px] leading-relaxed text-[#4a3223] font-medium">
+            <p className="relative text-[14.5px] sm:text-[15px] leading-relaxed text-[#1a2b49] font-medium">
               {d.answer_first}
             </p>
 
             {/* Subtle Divider Line */}
-            <div className="my-5 border-t border-orange-100/50" />
+            <div className="my-5 border-t border-[#e6e3dc]" />
 
             {/* In-page navigation jump links (sleek orange theme) */}
             <nav aria-label="On this page" className="relative flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -111,7 +114,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                 <span>{c.tocHeading}</span>
               </span>
               <span className="hidden sm:inline text-orange-200">|</span>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-bold text-[#6b4c38] tracking-wide">
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-bold text-[#63687a] tracking-wide">
                 {c.toc.map((it) => (
                   <li key={it.id}>
                     <a href={`#${it.id}`} className="hover:text-orange-650 transition-colors">
@@ -126,44 +129,44 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
       </div>
 
       {/* ── Significance ── */}
-      <div className="w-full bg-gradient-to-b from-orange-50/15 via-white to-amber-50/10 border-b border-orange-100/20 py-4 relative">
-        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ea580c 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
+      <div className="w-full bg-gradient-to-b from-orange-50/15 via-white to-amber-50/10 border-b border-[#e6e3dc] py-4 relative">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ff5b00 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
         <DPSection id="significance" eyebrow={c.significance.eyebrow} title={c.significance.title}>
           <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
             <Reveal>
               <div
-                className="relative h-full overflow-hidden rounded-3xl border border-orange-200 p-6 sm:p-8 flex flex-col justify-between hover:shadow-md transition-shadow bg-gradient-to-br from-white via-orange-50/20 to-orange-100/10 [&_.fact-tag--faith]:bg-orange-50 [&_.fact-tag--faith]:text-orange-750 [&_.fact-tag--faith]:border-orange-200/60"
+                className="relative h-full overflow-hidden rounded-xl border border-[#e6e3dc] p-6 sm:p-8 flex flex-col justify-between hover:shadow-md transition-shadow bg-gradient-to-br from-white via-orange-50/20 to-orange-100/10 [&_.fact-tag--faith]:bg-orange-50 [&_.fact-tag--faith]:text-orange-750 [&_.fact-tag--faith]:border-[#e6e3dc]"
               >
                 <div>
                   <div className="mb-4"><FactTag type="faith" /></div>
-                  <p className="text-[15px] sm:text-[15.5px] leading-relaxed text-[#4a3223] font-medium">{d.significance}</p>
+                  <p className="text-[15px] sm:text-[15.5px] leading-relaxed text-[#1a2b49] font-medium">{d.significance}</p>
                 </div>
-                <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white border border-orange-200 px-4 py-2 text-xs font-bold text-orange-850 shadow-xs">
-                  <span className="h-2.5 w-2.5 rounded-full animate-pulse bg-orange-500 shadow-[0_0_8px_#f97316]" />
+                <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white border border-[#e6e3dc] px-4 py-2 text-xs font-bold text-orange-850 shadow-xs">
+                  <span className="h-2.5 w-2.5 rounded-full animate-pulse bg-orange-500 shadow-[0_0_8px_#ff5b00]" />
                   {meta.deity}
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-orange-200 bg-gradient-to-br from-[#FFFDF9] via-white to-[#FFF3E4] p-6 shadow-sm sm:p-8 hover:shadow-md transition-shadow">
+              <div className="flex h-full flex-col justify-between gap-6 rounded-xl border border-[#e6e3dc] bg-gradient-to-br from-[#ffffff] via-white to-[#fff6f0] p-6 shadow-sm sm:p-8 hover:shadow-md transition-shadow">
                 <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-md">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md">
                     <CalendarHeart size={20} />
                   </span>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-orange-650">{c.significance.bestTimeLabel}</p>
-                    <p className="text-base font-extrabold text-[#2a1a10] mt-0.5">{d.best_time}</p>
+                    <p className="text-base font-extrabold text-[#1a2b49] mt-0.5">{d.best_time}</p>
                   </div>
                 </div>
                 <div className="h-px bg-gradient-to-r from-orange-200/50 to-transparent" />
                 <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-md">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md">
                     <Star size={20} />
                   </span>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-orange-650">{c.significance.deityLabel}</p>
-                    <p className="text-base font-extrabold text-[#2a1a10] mt-0.5">{meta.deityShort}</p>
+                    <p className="text-base font-extrabold text-[#1a2b49] mt-0.5">{meta.deityShort}</p>
                   </div>
                 </div>
               </div>
@@ -173,7 +176,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
       </div>
 
       {/* ── How to reach ── */}
-      <div className="w-full bg-gradient-to-b from-amber-50/10 via-white to-[#F2F7FB]/40 border-b border-orange-100/20 py-4 relative">
+      <div className="w-full bg-gradient-to-b from-amber-50/10 via-white to-[#F2F7FB]/40 border-b border-[#e6e3dc] py-4 relative">
         <div className="absolute inset-0 opacity-[0.01] pointer-events-none" style={{ backgroundImage: "radial-gradient(#3b82f6 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <DPSection id="reach" eyebrow={c.reach.eyebrow} title={c.reach.title}>
           <div className="grid gap-6 sm:grid-cols-3">
@@ -183,7 +186,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
               const photo = src ? { src, alt: hero.reach[i].photo_alt } : null;
               return (
                 <Reveal key={r.mode} delay={i * 0.08} className="h-full">
-                  <div className="group relative h-full overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-[0_10px_30px_rgba(234,88,12,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-350 hover:shadow-[0_22px_50px_rgba(234,88,12,0.12)]">
+                  <div className="group relative h-full overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-350 ">
                     {/* Mode photo — the icon chip rides the bottom edge so the card
                         still reads at a glance when the image is slow to load. */}
                     {photo && (
@@ -195,15 +198,15 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <span className="absolute inset-0 bg-gradient-to-t from-[#2D1B10]/45 via-transparent to-transparent" />
+                        <span className="absolute inset-0 bg-gradient-to-t from-[#1a2b49]/45 via-transparent to-transparent" />
                       </div>
                     )}
                     <div className="relative p-6 pt-5">
-                      <span className={`relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-md transition-transform group-hover:scale-108 ${photo ? "-mt-11 mb-1 ring-4 ring-white" : ""}`}>
+                      <span className={`relative grid h-12 w-12 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md transition-transform group-hover:scale-108 ${photo ? "-mt-11 mb-1 ring-4 ring-white" : ""}`}>
                         <Icon size={22} />
                       </span>
-                      <h3 className="relative mt-4 text-lg font-black text-[#2D1B10]">{r.mode}</h3>
-                      <p className="relative mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#6b4c38] font-semibold">{r.detail}</p>
+                      <h3 className="relative mt-4 text-lg font-black text-[#1a2b49]">{r.mode}</h3>
+                      <p className="relative mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#63687a] font-semibold">{r.detail}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -211,11 +214,11 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
             })}
           </div>
           <Reveal delay={0.1}>
-            <div className="mt-6 rounded-2xl border border-orange-100/80 bg-orange-50/40 p-4 sm:p-5 flex items-start gap-3.5 shadow-inner">
+            <div className="mt-6 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-4 sm:p-5 flex items-start gap-3.5 shadow-inner">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
                 <ShieldCheck size={15} />
               </span>
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#6b4c38] font-medium">
+              <p className="text-xs sm:text-[13px] leading-relaxed text-[#63687a] font-medium">
                 {d.how_to_reach}
               </p>
             </div>
@@ -225,7 +228,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
 
       {/* ── Temple timings ── */}
       {temples.length ? (
-        <div className="w-full bg-gradient-to-b from-[#F2F7FB]/40 via-white to-orange-50/15 border-b border-orange-100/20 py-4 relative">
+        <div className="w-full bg-gradient-to-b from-[#F2F7FB]/40 via-white to-orange-50/15 border-b border-[#e6e3dc] py-4 relative">
           <DPSection id="temple" eyebrow={c.temple.eyebrow} title={c.temple.title}>
             {(() => {
               const mainTemple = temples.find((t) => t.topic === "timings") || temples[0];
@@ -237,7 +240,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
 
                   {/* Primary Timings Card (full width) */}
                   <Reveal>
-                    <div className="relative overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-[0_16px_40px_rgba(234,88,12,0.06)] lg:flex lg:items-stretch">
+                    <div className="relative overflow-hidden rounded-xl border border-[#e6e3dc] bg-white lg:flex lg:items-stretch">
                     {/* Temple photo — a banner above the schedule on small screens,
                         a full-height panel beside it from lg up. */}
                     {templePhoto && (
@@ -249,7 +252,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                           sizes="(max-width: 1024px) 100vw, 340px"
                           className="object-cover object-center"
                         />
-                        <span className="absolute inset-0 bg-gradient-to-t from-[#2D1B10]/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-white/25" />
+                        <span className="absolute inset-0 bg-gradient-to-t from-[#1a2b49]/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-white/25" />
                       </div>
                     )}
                     <div className="relative flex min-w-0 flex-1 flex-col p-5 sm:p-6">
@@ -275,13 +278,13 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                           <rect x="5" y="164" width="190" height="6" rx="1" fill="url(#templeOrange-left)" opacity="0.6" />
                           <defs>
                             <radialGradient id="sunGlow-left" cx="50%" cy="50%" r="50%">
-                              <stop offset="0%" stopColor="#EA580C" />
-                              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                              <stop offset="0%" stopColor="#ff5b00" />
+                              <stop offset="100%" stopColor="#ff8f4d" stopOpacity="0" />
                             </radialGradient>
                             <linearGradient id="templeOrange-left" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#F59E0B" />
-                              <stop offset="50%" stopColor="#EA580C" />
-                              <stop offset="100%" stopColor="#B85C10" />
+                              <stop offset="0%" stopColor="#ff8f4d" />
+                              <stop offset="50%" stopColor="#ff5b00" />
+                              <stop offset="100%" stopColor="#c24400" />
                             </linearGradient>
                           </defs>
                         </svg>
@@ -289,26 +292,26 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
 
                       <div className="relative z-10">
                         {/* Header */}
-                        <div className="flex items-center gap-3 mb-4 pb-3 border-b border-orange-100/60">
-                          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-sm">
+                        <div className="flex items-center gap-3 mb-4 pb-3 border-b border-[#e6e3dc]">
+                          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-sm">
                             <Clock size={18} />
                           </span>
                           <div>
-                            <span className="font-extrabold text-[#2a1a10] text-base sm:text-lg">{mainTemple.h1}</span>
+                            <span className="font-extrabold text-[#1a2b49] text-base sm:text-lg">{mainTemple.h1}</span>
                             <p className="text-[10px] text-orange-655 font-bold uppercase tracking-[0.08em] mt-0.5">{c.temple.mainKicker}</p>
                           </div>
                         </div>
 
                         {/* Description */}
-                        <p className="text-[13px] leading-relaxed text-[#6b4c38] font-medium mb-4">
+                        <p className="text-[13px] leading-relaxed text-[#63687a] font-medium mb-4">
                           {mainTemple.answer_first}
                         </p>
 
                         {/* Timings Rows */}
                         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                           {mainTemple.timings.map((tm) => (
-                            <div key={tm.label} className="flex items-center justify-between gap-3 text-xs sm:text-[13px] font-semibold py-2 px-3 rounded-xl bg-orange-50/20 border border-orange-100/30 hover:border-orange-200 transition-colors">
-                              <span className="text-[#6b4c38]">{tm.label}</span>
+                            <div key={tm.label} className="flex items-center justify-between gap-3 text-xs sm:text-[13px] font-semibold py-2 px-3 rounded-xl bg-[#f8f7f4] border border-[#e6e3dc] hover:border-[#e6e3dc] transition-colors">
+                              <span className="text-[#63687a]">{tm.label}</span>
                               <span className="rounded-lg bg-orange-50 border border-orange-150 px-2.5 py-0.5 font-extrabold text-orange-700">
                                 {tm.open}
                                 {tm.close && tm.close !== "—" ? ` – ${tm.close}` : ""}
@@ -319,11 +322,11 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                       </div>
 
                       {/* Rules Callouts (Dress Code & Photography) */}
-                      <div className="relative z-10 mt-5 pt-4 border-t border-orange-100/50">
+                      <div className="relative z-10 mt-5 pt-4 border-t border-[#e6e3dc]">
                         <div className="grid gap-2.5 sm:grid-cols-2">
                           {mainTemple.dress_code && (
-                            <div className="rounded-2xl bg-stone-50/80 border border-stone-200/50 p-3 flex items-start gap-3">
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-orange-100/60">
+                            <div className="rounded-xl bg-stone-50/80 border border-stone-200/50 p-3 flex items-start gap-3">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-[#e6e3dc]">
                                 <ShieldCheck size={16} />
                               </span>
                               <div className="leading-tight">
@@ -333,8 +336,8 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                             </div>
                           )}
                           {mainTemple.photography_rule && (
-                            <div className="rounded-2xl bg-stone-50/80 border border-stone-200/50 p-3 flex items-start gap-3">
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-orange-100/60">
+                            <div className="rounded-xl bg-stone-50/80 border border-stone-200/50 p-3 flex items-start gap-3">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-[#e6e3dc]">
                                 <Camera size={16} />
                               </span>
                               <div className="leading-tight">
@@ -379,25 +382,25 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
 
                       return (
                         <Reveal key={sub.slug} delay={(i + 1) * 0.08} className="h-full">
-                          <div className="group relative overflow-hidden rounded-3xl border border-orange-100 bg-white p-5 shadow-[0_4px_20px_rgba(234,88,12,0.02)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_16px_40px_rgba(234,88,12,0.08)] h-full flex flex-col justify-between">
+                          <div className="group relative overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300  h-full flex flex-col justify-between">
                             <div className="flex items-center justify-between gap-3 mb-2.5">
                               <div className="flex items-center gap-2.5">
-                                <span className="grid h-8 w-8 place-items-center rounded-xl bg-orange-50 text-orange-650 ring-1 ring-orange-100/60 transition-colors group-hover:bg-orange-500 group-hover:text-white">
+                                <span className="grid h-8 w-8 place-items-center rounded-xl bg-orange-50 text-orange-650 ring-1 ring-[#e6e3dc] transition-colors group-hover:bg-orange-500 group-hover:text-white">
                                   {getIcon(sub.topic)}
                                 </span>
-                                <span className="font-extrabold text-[#2a1a10] text-sm sm:text-base">{sub.h1}</span>
+                                <span className="font-extrabold text-[#1a2b49] text-sm sm:text-base">{sub.h1}</span>
                               </div>
                             </div>
                             
-                            <p className="text-[12.5px] leading-relaxed text-[#6b4c38] font-medium line-clamp-2">
+                            <p className="text-[12.5px] leading-relaxed text-[#63687a] font-medium line-clamp-2">
                               {sub.answer_first}
                             </p>
                             
                             <Link
                               href={destinationTopicPath(slug, sub.slug)}
-                              className="mt-4 flex items-center justify-between border-t border-orange-50/50 pt-3"
+                              className="mt-4 flex items-center justify-between border-t border-[#e6e3dc] pt-3"
                             >
-                              <span className="text-[11.5px] font-extrabold uppercase tracking-wider text-orange-655 transition-colors group-hover:text-[#E87722]">
+                              <span className="text-[11.5px] font-extrabold uppercase tracking-wider text-orange-655 transition-colors group-hover:text-[#ff5b00]">
                                 {topicCta(sub.topic)}
                               </span>
                               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-50 text-orange-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">
@@ -418,8 +421,8 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
       ) : null}
 
       {/* ── Places to visit ── */}
-      <div className="w-full bg-gradient-to-b from-orange-50/15 via-white to-[#FAF6EE] border-b border-orange-100/20 py-4 relative">
-        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ea580c 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
+      <div className="w-full bg-gradient-to-b from-orange-50/15 via-white to-[#fff6f0] border-b border-[#e6e3dc] py-4 relative">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(#ff5b00 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
         <DPSection id="places" eyebrow={c.places.eyebrow} title={c.places.title}>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {d.top_places.map((p, i) => {
@@ -429,7 +432,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                 <Reveal key={p.slug} delay={(i % 3) * 0.08} className="h-full">
                   <Link
                     href={destinationPlacePath(slug, p.slug)}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100/80 bg-white shadow-[0_10px_30px_rgba(234,88,12,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-355 hover:shadow-[0_24px_55px_rgba(234,88,12,0.12)]"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-355 "
                   >
                     {/* Every card gets the same band so the grid stays even.
                         Places still awaiting a photo get a tinted panel carrying
@@ -444,12 +447,12 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <span className="absolute inset-0 bg-gradient-to-t from-[#2D1B10]/50 via-[#2D1B10]/5 to-transparent" />
+                          <span className="absolute inset-0 bg-gradient-to-t from-[#1a2b49]/50 via-[#1a2b49]/5 to-transparent" />
                         </>
                       ) : (
                         <span
                           aria-hidden
-                          className="absolute inset-0 grid place-items-center bg-gradient-to-br from-orange-100/70 via-amber-50 to-orange-50 text-6xl font-black text-orange-500/25 transition-transform duration-500 group-hover:scale-105"
+                          className="absolute inset-0 grid place-items-center bg-[#f8f7f4] text-6xl font-black text-orange-500/25 transition-transform duration-500 group-hover:scale-105"
                           style={{ fontFamily: "var(--font-mono, monospace)" }}
                         >
                           {meta.glyph}
@@ -461,13 +464,13 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
                     </div>
 
                     <div className="relative flex flex-1 flex-col p-6 pt-5">
-                      <span className="-mt-11 mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-md ring-4 ring-white transition-all duration-305 group-hover:scale-108 group-hover:rotate-3">
+                      <span className="-mt-11 mb-1 grid h-12 w-12 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md ring-4 ring-white transition-all duration-305 group-hover:scale-108 group-hover:rotate-3">
                         <Icon size={20} />
                       </span>
-                      <h3 className="mt-4 text-lg font-black text-[#2D1B10]">{p.name}</h3>
-                      <p className="mt-2 flex-1 text-xs sm:text-[13px] leading-relaxed text-[#6b4c38] font-semibold">{p.blurb}</p>
+                      <h3 className="mt-4 text-lg font-black text-[#1a2b49]">{p.name}</h3>
+                      <p className="mt-2 flex-1 text-xs sm:text-[13px] leading-relaxed text-[#63687a] font-semibold">{p.blurb}</p>
 
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 group-hover:text-orange-700 pt-2 border-t border-orange-50/30">
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 group-hover:text-orange-700 pt-2 border-t border-[#e6e3dc]">
                         <MapPinned size={13} className="text-orange-500" />
                         <span>{c.places.cardCta}</span>
                         <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -478,23 +481,30 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
               );
             })}
           </div>
+          {/* Up to the places hub: every place, grouped by area, with a route. */}
+          <Link
+            href={destinationTopicPath(slug, "places")}
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-[#dcdfe4] bg-white px-5 text-[14px] font-bold text-[#1a1a1a] transition-colors hover:bg-[#f5f3ef]"
+          >
+            All {d.top_places.length} places to visit in {d.destination} <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </DPSection>
       </div>
 
       {/* ── Key distances ── */}
-      <div className="w-full bg-gradient-to-b from-[#FAF6EE] via-white to-[#F6FAFD] border-b border-orange-100/20 py-4 relative">
+      <div className="w-full bg-gradient-to-b from-[#fff6f0] via-white to-[#F6FAFD] border-b border-[#e6e3dc] py-4 relative">
         <DPSection id="distances" eyebrow={c.distances.eyebrow} title={c.distances.title}>
           <Reveal>
-            <div className="mb-6 flex flex-wrap items-center gap-3.5 rounded-2xl border border-orange-100/80 bg-gradient-to-br from-orange-50/40 to-amber-50/30 px-5 py-4.5 shadow-inner">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-md">
+            <div className="mb-6 flex flex-wrap items-center gap-3.5 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-5 py-4.5 shadow-inner">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md">
                 <Route size={18} />
               </span>
-              <p className="text-xs sm:text-[14px] font-bold text-[#4a3223] leading-relaxed">
+              <p className="text-xs sm:text-[14px] font-bold text-[#1a2b49] leading-relaxed">
                 {fillVars(c.distances.banner, v)}
               </p>
             </div>
             
-            <div className="bg-white/70 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-orange-100/60 shadow-[0_12px_36px_rgba(234,88,12,0.03)]">
+            <div className="bg-white/70 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-[#e6e3dc] ">
               <DataTable
                 columns={c.distances.columns}
                 rows={d.key_distances.map((k) => [k.from, k.to, k.distance, k.duration])}
@@ -506,13 +516,15 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
       </div>
 
       {/* ── Map ── */}
-      <div className="w-full bg-gradient-to-b from-[#F6FAFD] via-white to-[#FFFDFC] py-4 relative">
+      <div className="w-full bg-gradient-to-b from-[#F6FAFD] via-white to-[#ffffff] py-4 relative">
         <DPSection id="map" eyebrow={c.map.eyebrow} title={fillVars(c.map.title, v)}>
-          <Reveal className="[&_div]:my-0 [&_div]:rounded-3xl overflow-hidden [&_div]:shadow-[0_18px_50px_rgba(234,88,12,0.10)] border border-orange-100/60 rounded-3xl">
+          <Reveal className="[&_div]:my-0 [&_div]:rounded-xl overflow-hidden [&_div]: border border-[#e6e3dc] rounded-xl">
             <MapEmbed query={d.map_query} title={fillVars(c.map.embedTitle, v)} />
           </Reveal>
         </DPSection>
       </div>
+
+      <PillarGuides destination={slug} name={d.destination} />
 
       <Faq items={d.faq} heading={fillVars(c.faqHeading, v)} />
       <CtaBand context={fillVars(c.ctaContext, v)} />
@@ -524,6 +536,7 @@ export default async function DestinationPillar({ slug }: { slug: string }) {
           name: d.destination,
           description: d.answer_first,
           path: selfPath,
+          type: "TouristDestination",
         })}
       />
     </PageShell>

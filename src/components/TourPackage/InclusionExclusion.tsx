@@ -23,7 +23,7 @@ export default function InclusionExclusion({
         </h2>
 
         {/* MAIN CONTAINER */}
-        <div className="rounded-3xl border border-orange-100/80 bg-white shadow-sm shadow-orange-100/60 overflow-hidden">
+        <div className="rounded-xl border border-[#e6e3dc] bg-white shadow-sm overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* INCLUSIONS */}
             <div className="p-8 border-b-2 md:border-b-0 md:border-r border-orange-300/80">

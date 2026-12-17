@@ -30,9 +30,9 @@ import { getContact } from "@/src/lib/pages/siteSettings";
 export type CabRoute = SeedCabRoute;
 
 const card =
-  "overflow-hidden rounded-2xl border border-orange-100 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]";
-const h2 = "text-2xl font-bold text-slate-950 mb-4 flex items-center gap-2";
-const bar = <span className="h-6 w-1 rounded-full bg-orange-500 inline-block" />;
+  "overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 sm:p-8";
+const h2 = "text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px] mb-4";
+const bar = null;
 
 export default async function CabRoutePage({
   slug,
@@ -96,7 +96,7 @@ export default async function CabRoutePage({
               {copy.atAGlance.map((f) => (
                 <div
                   key={f.label}
-                  className="rounded-xl border border-orange-100/60 bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
+                  className="rounded-xl border border-[#e6e3dc] bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
                 >
                   <dt className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{f.label}</dt>
                   <dd className="mt-1.5 text-sm font-semibold text-slate-800 leading-snug">{f.value}</dd>
@@ -167,7 +167,7 @@ export default async function CabRoutePage({
               {r.stops.map((s) => (
                 <li
                   key={s}
-                  className="rounded-full border border-orange-100 bg-white px-3.5 py-1.5 text-xs font-semibold text-gray-700 shadow-2xs"
+                  className="rounded-full border border-[#e6e3dc] bg-white px-3.5 py-1.5 text-xs font-semibold text-gray-700 shadow-2xs"
                 >
                   {s}
                 </li>
@@ -227,7 +227,7 @@ export default async function CabRoutePage({
               {copy.whyBook.points.map((pt) => (
                 <li
                   key={pt}
-                  className="flex gap-3 rounded-xl border border-orange-100/40 bg-orange-50/20 p-3.5 text-sm text-slate-700"
+                  className="flex gap-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-3.5 text-sm text-slate-700"
                 >
                   <Star size={14} className="mt-0.5 shrink-0 fill-orange-300 text-orange-500" />
                   {pt}
@@ -297,7 +297,7 @@ export default async function CabRoutePage({
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
                 >
                   {l.label}
                   <ArrowRight size={14} />

@@ -81,34 +81,34 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="services" className="relative py-10 md:py-20 overflow-hidden bg-gradient-to-b from-white via-amber-50/40 to-white">
+    <section id="services" className="relative py-10 md:py-20 overflow-hidden bg-white">
 
-      <div className="absolute top-0 left-0 w-80 h-80 bg-orange-200/20 blur-3xl rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-amber-200/20 blur-3xl rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-0 w-80 h-80 bg-orange-200/20 hidden rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-amber-200/20 hidden rounded-full pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Heading */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-700 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">
+        <div className="mb-12">
+          <div className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             ✦ Get In Touch
           </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-br from-orange-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] bg-[#ff5b00] bg-clip-text text-transparent">
             Plan Your Divine Journey
           </h2>
           <div className="flex items-center justify-center gap-3 mt-3">
             <svg width="80" height="12" viewBox="0 0 80 12" fill="none">
-              <line x1="0" y1="6" x2="26" y2="6" stroke="#fdba74" strokeWidth="1.5" strokeLinecap="round"/>
-              <circle cx="34" cy="6" r="3" fill="#f97316"/>
-              <circle cx="43" cy="6" r="2" fill="#fbbf24"/>
-              <circle cx="50" cy="6" r="1.5" fill="#fde68a"/>
+              <line x1="0" y1="6" x2="26" y2="6" stroke="#ffb07f" strokeWidth="1.5" strokeLinecap="round"/>
+              <circle cx="34" cy="6" r="3" fill="#ff5b00"/>
+              <circle cx="43" cy="6" r="2" fill="#ff8f4d"/>
+              <circle cx="50" cy="6" r="1.5" fill="#ffb07f"/>
             </svg>
             <p className="text-gray-400 text-sm">We'll get back to you within 2 hours</p>
             <svg width="80" height="12" viewBox="0 0 80 12" fill="none">
-              <circle cx="30" cy="6" r="1.5" fill="#fde68a"/>
-              <circle cx="37" cy="6" r="2" fill="#fbbf24"/>
-              <circle cx="46" cy="6" r="3" fill="#f97316"/>
-              <line x1="54" y1="6" x2="80" y2="6" stroke="#fdba74" strokeWidth="1.5" strokeLinecap="round"/>
+              <circle cx="30" cy="6" r="1.5" fill="#ffb07f"/>
+              <circle cx="37" cy="6" r="2" fill="#ff8f4d"/>
+              <circle cx="46" cy="6" r="3" fill="#ff5b00"/>
+              <line x1="54" y1="6" x2="80" y2="6" stroke="#ffb07f" strokeWidth="1.5" strokeLinecap="round"/>
             </svg>
           </div>
         </div>
@@ -129,8 +129,8 @@ export default function ContactSection() {
 
             <div className="grid grid-cols-2 gap-2.5">
               {stats.map(({ icon: Icon, value, label }) => (
-                <div key={label} className="flex items-center gap-3 bg-white border border-amber-100 rounded-xl px-3.5 py-3 shadow-sm">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center flex-shrink-0">
+                <div key={label} className="flex items-center gap-3 bg-white border border-[#e6e3dc] rounded-xl px-3.5 py-3 shadow-sm">
+                  <div className="w-8 h-8 rounded-lg bg-[#ff5b00] flex items-center justify-center flex-shrink-0">
                     <Icon size={14} className="text-white" />
                   </div>
                   <div>
@@ -141,7 +141,7 @@ export default function ContactSection() {
               ))}
             </div>
 
-            <div className="bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-400 rounded-xl md:rounded-2xl p-2 md:p-4">
+            <div className="bg-[#ff5b00] rounded-xl md:rounded-xl p-2 md:p-4">
               <p className="text-white font-bold text-xs uppercase tracking-wider mb-2.5">Why Choose Us</p>
               <ul className="grid grid-cols-2 gap-y-2 gap-x-8">
                 {whyUs.map((item) => (
@@ -160,7 +160,7 @@ export default function ContactSection() {
                 { icon: Clock, label: "8AM – 9PM Daily" },
                 { icon: MapPin, label: "Vrindavan, UP" },
               ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 bg-white border border-amber-100 rounded-xl px-3 py-2.5 shadow-sm">
+                <div key={label} className="flex items-center gap-2 bg-white border border-[#e6e3dc] rounded-xl px-3 py-2.5 shadow-sm">
                   <Icon size={12} className="text-amber-500 flex-shrink-0" />
                   <span className="text-gray-500 text-xs truncate">{label}</span>
                 </div>
@@ -175,7 +175,7 @@ export default function ContactSection() {
             transition={{ duration: 0.55, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <div className="bg-white rounded-2xl border border-amber-100 shadow-xl shadow-amber-100/30 p-6 overflow-y-auto max-h-[520px]">
+            <div className="bg-white rounded-xl border border-[#e6e3dc] shadow-xl p-6 overflow-y-auto max-h-[520px]">
 
               {/* ── Step 1 — all original fields ── */}
               {step === 1 && (
@@ -226,7 +226,7 @@ export default function ContactSection() {
 
                   <button
                     type="submit"
-                    className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 text-white font-bold text-sm shadow-md shadow-amber-200/50 hover:shadow-lg hover:shadow-amber-300/60 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer mt-1"
+                    className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#ff5b00] text-white font-bold text-sm shadow-md hover:shadow-lg  hover:-translate-y-0.5 transition-all duration-200 cursor-pointer mt-1"
                   >
                     Next
                     <ArrowRight size={15} />
@@ -254,13 +254,13 @@ export default function ContactSection() {
                           await handleSubmit(opt);
                         }}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-all
-                          ${selected
+ ${selected
                             ? "border-amber-400 bg-amber-50 shadow-sm"
-                            : "border-gray-200 bg-gray-50 hover:border-amber-300 hover:bg-amber-50/50"
+                            : "border-gray-200 bg-gray-50 hover:border-amber-300 hover:bg-[#f8f7f4]"
                           }`}
                       >
                         <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all
-                          ${selected ? "border-amber-500" : "border-gray-300"}`}>
+ ${selected ? "border-orange-500" : "border-gray-300"}`}>
                           {selected && <div className="w-2 h-2 rounded-full bg-amber-500" />}
                         </div>
                         <span className="text-sm text-gray-700 font-medium">{opt}</span>
@@ -284,7 +284,7 @@ export default function ContactSection() {
               {/* ── Step 3 — Success ── */}
               {step === 3 && (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center mb-4 shadow-lg shadow-amber-200">
+                  <div className="w-14 h-14 rounded-xl bg-[#ff5b00] flex items-center justify-center mb-4 shadow-lg ">
                     <CheckCircle2 size={26} className="text-white" />
                   </div>
                   <h4 className="text-lg font-extrabold text-gray-900 mb-1">Enquiry Sent!</h4>

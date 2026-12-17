@@ -6,11 +6,11 @@ export default function BlogEnquiryCTA() {
     return (
         <section id="blog-enquiry-cta" className="w-full bg-white py-6 md:py-10 px-6 md:px-12 lg:px-20">
 
-            <div className="max-w-6xl mx-auto rounded-3xl border border-gray-200 shadow-sm p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="max-w-6xl mx-auto rounded-xl border border-gray-200 shadow-sm p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
 
                 {/* LEFT CONTENT */}
                 <div className="max-w-xl text-center md:text-left">
-                    <h2 className="text-xl md:text-3xl font-semibold text-gray-900">
+                    <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
                         Plan Your Spiritual Journey Today
                     </h2>
 
@@ -35,7 +35,7 @@ export default function BlogEnquiryCTA() {
                 {/* RIGHT CTA */}
                 <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto justify-center">
 
-                    <button className="bg-orange-500 text-white px-2 md:px-6  py-3 rounded-full font-medium shadow-md hover:bg-orange-600 transition cursor-pointer text-sm md:text-md">
+                    <button className="bg-orange-500 text-white px-2 md:px-6 py-3 rounded-full font-medium shadow-md hover:bg-orange-600 transition cursor-pointer text-sm md:text-md">
                         Get Enquiry
                     </button>
 

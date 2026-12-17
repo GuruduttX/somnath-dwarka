@@ -16,7 +16,7 @@ export default function BookDarshanCTA() {
   return (
     <section id="book-darshan" className="py-2 sm:py-3 md:py-4 px-3 sm:px-6 lg:px-8 bg-white">
       <div className="w-full max-w-[1600px] mx-auto">
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-orange-500 via-orange-500 to-amber-500">
+        <div className="relative overflow-hidden rounded-xl sm:rounded-xl bg-[#ff5b00]">
 
           {/* Decorative SVG mandala & background patterns */}
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -35,8 +35,8 @@ export default function BookDarshanCTA() {
             <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "repeating-linear-gradient(45deg,#fff 0px,#fff 1px,transparent 1px,transparent 24px)" }} />
             
             {/* Soft background light glows */}
-            <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
-            <div className="absolute -bottom-10 right-0 h-80 w-80 rounded-full bg-amber-400/20 blur-3xl" />
+            <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-white/10 hidden" />
+            <div className="absolute -bottom-10 right-0 h-80 w-80 rounded-full bg-amber-400/20 hidden" />
           </div>
 
           <div className="relative px-5 py-6 sm:px-10 md:py-10 lg:px-16">
@@ -46,7 +46,7 @@ export default function BookDarshanCTA() {
               <div className="flex flex-col justify-center py-0 lg:py-4">
 
                 {/* Badge */}
-                <span className="mb-3 sm:mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                <span className="items-center gap-1.5 mb-3 sm:mb-4 inline-flex w-fit text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                   <Sparkles size={9} />
                   Divine Dwarka Experience
                 </span>
@@ -105,7 +105,7 @@ export default function BookDarshanCTA() {
 
               {/* ══ RIGHT — Form ═════════════════════════════════════ */}
               <div className="flex items-center justify-center lg:justify-end py-0 lg:py-4">
-                <div className="w-full max-w-md rounded-2xl bg-white p-5 sm:p-7 shadow-2xl shadow-black/15">
+                <div className="w-full max-w-md rounded-xl bg-white p-5 sm:p-7 shadow-2xl shadow-black/15">
 
                   {/* Form header */}
                   <div className="mb-4 sm:mb-5">
@@ -126,7 +126,7 @@ export default function BookDarshanCTA() {
                         placeholder="Full Name"
                         value={formData.name}
                         onChange={e => setFormData({ ...formData, name: e.target.value })}
-                        className="h-11.5 w-full rounded-xl border border-orange-100 bg-orange-50/50 px-4 text-sm text-gray-800 outline-none placeholder:text-gray-400 transition-all focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                        className="h-11.5 w-full rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-4 text-sm text-gray-800 outline-none placeholder:text-gray-400 transition-all focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-[#e6e3dc]"
                       />
                     </div>
 
@@ -136,13 +136,13 @@ export default function BookDarshanCTA() {
                         placeholder="Phone Number"
                         value={formData.phone}
                         onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                        className="h-11.5 w-full rounded-xl border border-orange-100 bg-orange-50/50 px-4 text-sm text-gray-800 outline-none placeholder:text-gray-400 transition-all focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                        className="h-11.5 w-full rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-4 text-sm text-gray-800 outline-none placeholder:text-gray-400 transition-all focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-[#e6e3dc]"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="group mt-1 flex h-11.5 w-full items-center justify-center gap-2 rounded-xl bg-orange-500 text-sm font-semibold text-white shadow-md shadow-orange-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-300/50 active:translate-y-0 cursor-pointer"
+                      className="group mt-1 flex h-11.5 w-full items-center justify-center gap-2 rounded-xl bg-orange-500 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg  active:translate-y-0 cursor-pointer"
                     >
                       Book Darshan
                       <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />

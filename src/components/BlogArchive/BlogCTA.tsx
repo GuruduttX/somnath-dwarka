@@ -12,7 +12,7 @@ export default function GlobalCTA() {
       <div className="relative max-w-5xl mx-auto text-center">
 
         {/* Heading */}
-        <h2 className="text-3xl md:text-5xl font-bold text-gray-900 leading-tight">
+        <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
           Your Divine Journey Starts Here
         </h2>
 
@@ -31,7 +31,7 @@ export default function GlobalCTA() {
 
           {/* Shimmer Button */}
           <Link href="/somnath-dwarka-tour-package/">
-            <button className="relative overflow-hidden rounded-full px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-amber-600 to-orange-500 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+            <button className="relative overflow-hidden rounded-full px-8 py-4 text-lg font-semibold text-white bg-[#ff5b00] transition-all duration-300 hover:scale-105 hover:shadow-xl">
 
               <span className="relative z-10">Plan My Trip</span>
 
@@ -43,7 +43,7 @@ export default function GlobalCTA() {
 
           {/* Outline Button */}
           <Link href="/contact">
-            <button className="rounded-full border border-amber-500 px-8 py-4 text-lg font-semibold text-amber-600 transition-all duration-300 hover:bg-amber-600 hover:text-white hover:shadow-lg">
+            <button className="rounded-full border border-orange-500 px-8 py-4 text-lg font-semibold text-amber-600 transition-all duration-300 hover:bg-amber-600 hover:text-white hover:shadow-lg">
               Talk to Our Expert
             </button>
           </Link>

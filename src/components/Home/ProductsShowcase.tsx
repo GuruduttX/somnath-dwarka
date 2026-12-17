@@ -67,13 +67,13 @@ export default function ProductsShowcase({ packages }: { packages: TourCardData[
 
       {/* ── SECTION HEADER ── */}
       <div className="mx-auto mb-10 flex max-w-3xl flex-col items-center text-center">
-        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.13em] text-orange-600 shadow-sm">
+        <span className="items-center gap-1.5 mb-4 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
           <Sparkles size={12} strokeWidth={2.5} />
           Tour Packages
         </span>
 
         <h2 className="max-w-[660px] text-[clamp(30px,4vw,48px)] font-bold leading-tight tracking-tight text-gray-950">
-          <span className="text-orange-500">Curated Somnath &amp;</span> Dwarka journeys
+          <span className="text-[#63687a]">Curated Somnath &amp;</span> Dwarka journeys
         </h2>
 
         <p className="mt-4 max-w-[620px] text-[15px] font-normal leading-relaxed text-gray-600">
@@ -82,7 +82,7 @@ export default function ProductsShowcase({ packages }: { packages: TourCardData[
       </div>
 
       {/* ── FILTER PILLS + COUNT ── */}
-      <div className="mb-9 rounded-3xl border border-orange-100 bg-white/80 p-3 shadow-sm backdrop-blur">
+      <div className="mb-9 rounded-xl border border-[#e6e3dc] bg-white/80 p-3 shadow-sm backdrop-blur">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
           {/* pills: single swipeable row on mobile, wrap on ≥sm */}
           <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 sm:mx-0 sm:flex-wrap sm:px-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -91,9 +91,9 @@ export default function ProductsShowcase({ packages }: { packages: TourCardData[
                 key={f}
                 onClick={() => handleFilter(f)}
                 className={`
-                  shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] cursor-pointer font-semibold transition-all duration-200 sm:px-5 sm:py-2.5 sm:text-[13.5px]
+ shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] cursor-pointer font-semibold transition-all duration-200 sm:px-5 sm:py-2.5 sm:text-[13.5px]
                   ${activeFilter === f
-                    ? "bg-orange-500 text-white shadow-md shadow-orange-200"
+                    ? "bg-orange-500 text-white shadow-md "
                     : "bg-white text-gray-600 border border-gray-200 hover:border-orange-300 hover:text-orange-600"
                   }
                 `}
@@ -120,7 +120,7 @@ export default function ProductsShowcase({ packages }: { packages: TourCardData[
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-orange-200 bg-white py-20 text-center">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#e6e3dc] bg-white py-20 text-center">
           <Compass className="text-orange-500" size={42} />
           <p className="mt-4 text-lg font-semibold text-gray-800">No packages found</p>
           <p className="mt-1 text-sm text-gray-500">Publish a matching package from admin or try another filter.</p>
@@ -134,7 +134,7 @@ export default function ProductsShowcase({ packages }: { packages: TourCardData[
         <p className="text-[14px] text-gray-400">
           Can&apos;t find what you&apos;re looking for?
         </p>
-        <button onClick={() => setOpen(true)} className="cursor-pointer rounded-full border border-orange-500 px-8 py-3 text-[14.5px] font-bold text-orange-600 transition-all duration-200 hover:bg-orange-500 hover:text-white hover:shadow-lg hover:shadow-orange-200 active:scale-95">
+        <button onClick={() => setOpen(true)} className="cursor-pointer rounded-full border border-orange-500 px-8 py-3 text-[14.5px] font-bold text-orange-600 transition-all duration-200 hover:bg-orange-500 hover:text-white hover:shadow-lg active:scale-95">
           Request Custom Package
         </button>
       </div>

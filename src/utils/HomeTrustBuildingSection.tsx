@@ -29,17 +29,17 @@ export default function HomeTrustBuildingSection() {
         onClose={() => setIsFormOpen(false)}
         defaultService="Tour Package"
       />
-      <section id="home-trust" className="py-6 sm:py-8 px-4 sm:px-8 lg:px-16 xl:px-24 bg-gradient-to-b from-orange-50/50 to-white">
+      <section id="home-trust" className="py-6 sm:py-8 px-4 sm:px-8 lg:px-16 xl:px-24 bg-[#f8f7f4]">
         <div className="w-full mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="relative overflow-hidden rounded-2xl bg-white border border-orange-100 shadow-xl shadow-orange-200/30"
+            className="relative overflow-hidden rounded-xl bg-white border border-[#e6e3dc] shadow-xl "
           >
             {/* Top accent bar */}
-            <div className="h-1 bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600" />
+            <div className="h-1 bg-[#ff5b00]" />
 
             {/* Content Grid */}
             <div className="grid lg:grid-cols-5 gap-0">
@@ -53,7 +53,7 @@ export default function HomeTrustBuildingSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 }}
                   viewport={{ once: true }}
-                  className="inline-flex items-center gap-1.5 bg-orange-100 text-orange-700 text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full mb-4"
+                  className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]"
                 >
                   <MapPin size={12} />
                   Gujarat Pilgrimage
@@ -68,7 +68,7 @@ export default function HomeTrustBuildingSection() {
                   className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight mb-2"
                 >
                   Discover Sacred{" "}
-                  <span className="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">
+                  <span className="bg-[#ff5b00] bg-clip-text text-transparent">
                     Dwarka & Somnath
                   </span>
                 </motion.h2>
@@ -95,9 +95,9 @@ export default function HomeTrustBuildingSection() {
                   {highlights.map(({ icon: Icon, text }, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-orange-50/80 border border-orange-100/80 hover:border-orange-200 transition-colors"
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#f8f7f4] border border-[#e6e3dc] hover:border-[#e6e3dc] transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center flex-shrink-0 shadow-sm shadow-orange-200">
+                      <div className="w-8 h-8 rounded-lg bg-[#ff5b00] flex items-center justify-center flex-shrink-0 shadow-sm ">
                         <Icon size={15} className="text-white" />
                       </div>
                       <span className="text-gray-700 text-xs font-medium">{text}</span>
@@ -117,7 +117,7 @@ export default function HomeTrustBuildingSection() {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setIsFormOpen(true)}
-                    className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold text-sm shadow-md shadow-orange-300/40 cursor-pointer hover:shadow-lg hover:shadow-orange-300/50 transition-shadow"
+                    className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#ff5b00] text-white font-bold text-sm shadow-md cursor-pointer hover:shadow-lg  transition-shadow"
                   >
                     View Tour Packages <ArrowRight size={15} />
                   </motion.button>
@@ -125,7 +125,7 @@ export default function HomeTrustBuildingSection() {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setIsFormOpen(true)}
-                    className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white border-2 border-orange-200 text-orange-600 font-semibold text-sm hover:bg-orange-50 hover:border-orange-300 transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white border-2 border-[#e6e3dc] text-orange-600 font-semibold text-sm hover:bg-orange-50 hover:border-orange-300 transition-colors cursor-pointer"
                   >
                     Get Free Quote <ArrowRight size={15} />
                   </motion.button>
@@ -138,10 +138,10 @@ export default function HomeTrustBuildingSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
-                className="lg:col-span-2 bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 px-6 sm:px-8 py-6 sm:py-8 flex flex-col justify-center relative overflow-hidden"
+                className="lg:col-span-2 bg-[#ff5b00] px-6 sm:px-8 py-6 sm:py-8 flex flex-col justify-center relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-orange-400/20 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full hidden pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-orange-400/20 rounded-full hidden pointer-events-none" />
                 <div
                   className="absolute inset-0 opacity-10 pointer-events-none"
                   style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "20px 20px" }}

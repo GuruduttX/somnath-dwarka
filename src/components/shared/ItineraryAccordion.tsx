@@ -50,12 +50,12 @@ export default function ItineraryAccordion({ days }: { days: ItineraryDay[] }) {
           <details
             key={d.day}
             open={i === 0}
-            className="group border border-[#FFE4CC] rounded-2xl bg-white overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.02)] transition-all duration-300 open:shadow-[0_12px_35px_rgba(234,88,12,0.03)]"
+            className="group border border-[#ffeadb] rounded-xl bg-white overflow-hidden transition-all duration-300 open:"
           >
             <summary className="cursor-pointer list-none px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 select-none">
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 {/* Sleek Squircle Day Badge - dynamic orange on open, peach on close */}
-                <div className="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex flex-col items-center justify-center font-bold transition-all duration-200 bg-[#FFF0E0] group-open:bg-orange-500 shadow-sm">
+                <div className="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex flex-col items-center justify-center font-bold transition-all duration-200 bg-[#ffeadb] group-open:bg-orange-500 shadow-sm">
                   <span className="text-[9px] uppercase tracking-wider font-extrabold leading-none mb-0.5 text-orange-600 group-open:text-orange-100 transition-colors">
                     Day
                   </span>
@@ -87,7 +87,7 @@ export default function ItineraryAccordion({ days }: { days: ItineraryDay[] }) {
               <ChevronDown size={20} strokeWidth={2.2} className="text-orange-500 transition-transform duration-300 group-open:rotate-180 shrink-0" />
             </summary>
 
-            <div className="h-px bg-[#FFE4CC] mx-4 sm:mx-5" />
+            <div className="h-px bg-[#ffeadb] mx-4 sm:mx-5" />
 
             <div className="px-4 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4 text-slate-600 text-sm sm:text-base leading-relaxed bg-white">
               <div className="pl-0 sm:pl-[64px]">
@@ -114,7 +114,7 @@ export default function ItineraryAccordion({ days }: { days: ItineraryDay[] }) {
                       {d.stops.map((s, si) => (
                         <span
                           key={si}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-50/60 border border-orange-100/30 text-orange-700 text-xs font-semibold shadow-sm shadow-orange-500/2 hover:scale-[1.02] transition-transform cursor-default"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#f8f7f4] border border-[#e6e3dc] text-orange-700 text-xs font-semibold shadow-sm hover:scale-[1.02] transition-transform cursor-default"
                         >
                           <MapPin size={11} className="text-orange-500" />
                           {s}
@@ -127,8 +127,8 @@ export default function ItineraryAccordion({ days }: { days: ItineraryDay[] }) {
                 {/* Decorative timeline dashes at bottom */}
                 <div className="flex items-center gap-1 mt-5">
                   <span className="w-10 h-1 rounded-full bg-orange-500" />
-                  <span className="w-4.5 h-1 rounded-full bg-[#FFEAD6]" />
-                  <span className="w-2.5 h-1 rounded-full bg-[#FFF5EB]" />
+                  <span className="w-4.5 h-1 rounded-full bg-[#ffeadb]" />
+                  <span className="w-2.5 h-1 rounded-full bg-[#fff6f0]" />
                 </div>
               </div>
             </div>

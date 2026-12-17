@@ -15,6 +15,7 @@ export function refreshSite() {
     revalidatePath("/", "layout");
     // Route handlers sit outside the layout tree; they list every page too.
     revalidatePath("/sitemap.xml");
+    revalidatePath("/sitemaps/[file]", "page");
     revalidatePath("/llms.txt");
     revalidateTag(CUSTOM_PAGES_TAG, "max");
   } catch (error) {

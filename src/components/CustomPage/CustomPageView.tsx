@@ -41,10 +41,10 @@ function Button({ link, variant }: { link: CustomPageLink; variant: "primary" | 
   if (!link.label || !link.href) return null;
   const cls =
     variant === "primary"
-      ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-200 hover:-translate-y-0.5"
+      ? "bg-[#ff5b00] text-white shadow-lg  hover:-translate-y-0.5"
       : variant === "light"
         ? "bg-white text-orange-700 hover:-translate-y-0.5"
-        : "border border-orange-200 bg-white text-gray-900 hover:border-orange-400 hover:text-orange-700";
+        : "border border-[#e6e3dc] bg-white text-gray-900 hover:border-orange-400 hover:text-orange-700";
   const className = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold transition duration-300 ${cls}`;
   const inner = (
     <>
@@ -68,7 +68,7 @@ function SectionHead({ heading, intro }: { heading: string; intro?: string }) {
   return (
     <div className="mb-8 max-w-3xl">
       {heading && <h2 className={H2}>{heading}</h2>}
-      {heading && <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-amber-500 to-orange-400" />}
+      {heading && <div className="mt-4 h-1 w-20 rounded-full bg-[#ff5b00]" />}
       {intro && <p className={`mt-5 ${BODY}`}>{text(intro)}</p>}
     </div>
   );
@@ -104,7 +104,7 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
           </div>
           {s.image && (
             <div
-              className={`relative aspect-[4/3] overflow-hidden rounded-3xl border border-orange-100 shadow-xl shadow-orange-100 ${s.imageSide === "left" ? "lg:order-1" : ""}`}
+              className={`relative aspect-[4/3] overflow-hidden rounded-xl border border-[#e6e3dc] shadow-xl ${s.imageSide === "left" ? "lg:order-1" : ""}`}
             >
               <CmsImage src={s.image} alt={s.imageAlt || s.heading} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
             </div>
@@ -117,7 +117,7 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
           <SectionHead heading={s.heading} intro={s.intro} />
           <ul className="grid gap-4 sm:grid-cols-2">
             {s.items.map((item, i) => (
-              <li key={i} className="flex gap-3 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm">
+              <li key={i} className="flex gap-3 rounded-xl border border-[#e6e3dc] bg-white p-4 shadow-sm">
                 <CheckCircle2 size={20} strokeWidth={2.4} className="mt-0.5 shrink-0 text-orange-500" aria-hidden="true" />
                 <span className="text-[15.5px] leading-relaxed text-gray-700">{text(item)}</span>
               </li>
@@ -155,7 +155,7 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
                 </>
               );
               const cls =
-                "group flex flex-col overflow-hidden rounded-2xl border border-orange-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-100";
+                "group flex flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ";
               if (!c.href) return <div key={i} className={cls}>{body}</div>;
               return isOutside(c.href) ? (
                 <a key={i} href={c.href} className={cls} rel="noopener">
@@ -188,7 +188,7 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
       if (!s.image) return null;
       return (
         <figure className="mx-auto max-w-5xl">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-orange-100 shadow-xl shadow-orange-100">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-[#e6e3dc] shadow-xl ">
             <CmsImage src={s.image} alt={s.imageAlt || s.caption} sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" />
           </div>
           {s.caption && <figcaption className="mt-3 text-center text-[14px] text-gray-500">{s.caption}</figcaption>}
@@ -198,7 +198,7 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
       return (
         <div>
           <SectionHead heading={s.heading} />
-          <div className="overflow-x-auto rounded-2xl border border-orange-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-[#e6e3dc] bg-white">
             <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
               <thead>
                 <tr className="bg-orange-50">
@@ -211,7 +211,7 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
               </thead>
               <tbody>
                 {s.rows.map((r, i) => (
-                  <tr key={i} className="border-t border-orange-100">
+                  <tr key={i} className="border-t border-[#e6e3dc]">
                     {r.map((cell, j) => (
                       <td key={j} className={`px-4 py-3 align-top ${j === 0 ? "font-semibold text-gray-900" : "text-gray-700"}`}>
                         {text(cell)}
@@ -226,10 +226,10 @@ function Section({ s, packages }: { s: CustomPageSection; packages: Record<strin
       );
     case "cta":
       return (
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 px-6 py-12 text-center text-white sm:px-12">
+        <div className="relative overflow-hidden rounded-xl bg-[#ff5b00] px-6 py-12 text-white sm:px-12">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10" />
-          <h2 className="relative text-2xl font-bold leading-tight md:text-4xl">{s.heading}</h2>
-          {s.text && <p className="relative mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-white/90">{s.text}</p>}
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] relative">{s.heading}</h2>
+          {s.text && <p className="relative mt-4 max-w-2xl text-[16px] leading-relaxed text-white/90">{s.text}</p>}
           <div className="relative mt-7 flex justify-center">
             <Button link={s.button} variant="light" />
           </div>
@@ -264,18 +264,18 @@ export default function CustomPageView({
       )}
 
       <main id="main-content" className="bg-white">
-        <section className="relative overflow-hidden" style={{ background: "linear-gradient(135deg, #FFFAF3 0%, #FFF1E1 100%)" }}>
+        <section className="relative overflow-hidden" style={{ background: "linear-gradient(135deg, #ffffff 0%, #fff6f0 100%)" }}>
           <div
             className={`relative mx-auto grid w-[94%] max-w-[1400px] grid-cols-1 items-center gap-10 pb-14 pt-10 lg:pb-20 lg:pt-14 ${h.image ? "lg:grid-cols-2" : ""}`}
           >
             <div className={h.image ? "" : "mx-auto max-w-3xl text-center"}>
               {h.eyebrow && (
-                <span className="inline-flex items-center rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-orange-600">
+                <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
                   {h.eyebrow}
                 </span>
               )}
 
-              <h1 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl lg:text-5xl">{h.heading || page.title}</h1>
+              <h1 className="mt-2 text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{h.heading || page.title}</h1>
 
               {h.subheading && (
                 <p className={`mt-5 text-[16px] leading-relaxed text-gray-700 sm:text-[17px] ${h.image ? "max-w-xl" : "mx-auto max-w-2xl"}`}>
@@ -292,7 +292,7 @@ export default function CustomPageView({
             </div>
 
             {h.image && (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#F1DCC0] shadow-[0_10px_34px_-14px_rgba(200,90,10,0.30)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#ffd0b0] shadow-[0_10px_34px_-14px_rgba(200,90,10,0.30)]">
                 <CmsImage src={h.image} alt={h.imageAlt || page.title} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
               </div>
             )}
@@ -300,7 +300,7 @@ export default function CustomPageView({
         </section>
 
         {page.sections.map((s, i) => (
-          <section key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#FFFDF9]"}>
+          <section key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#ffffff]"}>
             <div className="mx-auto w-[94%] max-w-[1200px] py-12 md:py-16">
               <Section s={s} packages={packages} />
             </div>
@@ -310,9 +310,9 @@ export default function CustomPageView({
         {page.faqs.length > 0 && <Faq items={page.faqs.map((f) => ({ question: plain(f.q), answer: plain(f.a) }))} />}
 
         {page.showEnquiryForm && (
-          <section id="enquiry-section" className="scroll-mt-24 bg-[#FFFDF9]">
+          <section id="enquiry-section" className="scroll-mt-24 bg-[#ffffff]">
             <div className="mx-auto w-[94%] max-w-xl py-12 md:py-16">
-              <h2 className="mb-6 text-center text-2xl font-bold text-gray-900 md:text-3xl">Plan your yatra with a local team</h2>
+              <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-6 text-center">Plan your yatra with a local team</h2>
               <EnquiryForm context={plain(page.title)} />
             </div>
           </section>

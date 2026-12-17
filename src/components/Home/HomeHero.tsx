@@ -104,7 +104,7 @@ export default async function HomeHero() {
 
         @keyframes shine { 0%{ transform: translateX(-160%) skewX(-18deg) } 42%,100%{ transform: translateX(340%) skewX(-18deg) } }
         .headline-grad {
-          background: linear-gradient(100deg,#EA580C 0%,#F97316 30%,#F59E0B 55%,#EA580C 80%);
+          background: linear-gradient(100deg,#ff5b00 0%,#ff5b00 30%,#ff8f4d 55%,#ff5b00 80%);
           background-size: 200% auto;
           -webkit-background-clip: text; background-clip: text;
           color: transparent;
@@ -133,22 +133,22 @@ export default async function HomeHero() {
           {/* soft saffron glow top-left */}
           <div className="absolute -left-[8%] -top-[12%] h-[70%] w-[55%] bg-[radial-gradient(ellipse_at_35%_40%,rgba(251,146,60,0.30)_0%,transparent_62%)]" />
           {/* amber glow bottom-right */}
-          <div className="absolute -right-[6%] bottom-[2%] h-[62%] w-[48%] bg-[radial-gradient(ellipse_at_70%_75%,rgba(245,158,11,0.22)_0%,transparent_62%)]" />
+          <div className="absolute -right-[6%] bottom-[2%] h-[62%] w-[48%] bg-[radial-gradient(ellipse_at_70%_75%,rgba(255,143,77,0.22)_0%,transparent_62%)]" />
           {/* pink whisper */}
           <div className="absolute right-[20%] top-[6%] h-[38%] w-[30%] bg-[radial-gradient(ellipse_at_center,rgba(251,113,133,0.12)_0%,transparent_65%)]" />
           {/* dotted texture */}
           <div
             className="absolute inset-0 opacity-[0.05]"
-            style={{ backgroundImage: "radial-gradient(circle,#EA580C 1px,transparent 1px)", backgroundSize: "26px 26px" }}
+            style={{ backgroundImage: "radial-gradient(circle,#ff5b00 1px,transparent 1px)", backgroundSize: "26px 26px" }}
           />
         </div>
 
         {/* Om watermark — left, shifted down so it clears the navbar */}
-        <div className="font-playfair pointer-events-none absolute left-[2%] top-[34%] z-[1] hidden select-none text-[255px] leading-none text-[#EA580C]/[0.06] lg:block" aria-hidden="true">ॐ</div>
+        <div className="font-playfair pointer-events-none absolute left-[2%] top-[34%] z-[1] hidden select-none text-[255px] leading-none text-[#ff5b00]/[0.06] lg:block" aria-hidden="true">ॐ</div>
 
         {/* Sudarshan Chakra watermark — right side, shifted down, faint (SVG) */}
         <svg
-          className="chakra-spin pointer-events-none absolute -right-[2%] top-[38%] z-[1] hidden h-[300px] w-[300px] text-[#EA580C]/[0.09] lg:block xl:h-[360px] xl:w-[360px]"
+          className="chakra-spin pointer-events-none absolute -right-[2%] top-[38%] z-[1] hidden h-[300px] w-[300px] text-[#ff5b00]/[0.09] lg:block xl:h-[360px] xl:w-[360px]"
           viewBox="0 0 200 200"
           fill="none"
           stroke="currentColor"
@@ -180,7 +180,7 @@ export default async function HomeHero() {
             </p>
 
             {/* Mobile hero image */}
-            <div className="h-anim hd2 relative mt-5 w-full max-w-[440px] overflow-hidden rounded-[26px] border-4 border-white shadow-[0_20px_50px_rgba(234,88,12,0.25)] sm:hidden [aspect-ratio:16/11]">
+            <div className="h-anim hd2 relative mt-5 w-full max-w-[440px] overflow-hidden rounded-xl border-4 border-white sm:hidden [aspect-ratio:16/11]">
               {/* Mobile LCP image. Plain <img> to pre-sized files (not
                   /_next/image); React hoists a matching preload into <head>,
                   so it starts downloading with the document. */}
@@ -193,13 +193,13 @@ export default async function HomeHero() {
             </div>
 
             {/* Headline */}
-            <h1 className="font-playfair h-anim hd2 mt-5 text-[40px] font-black leading-[1.05] tracking-[-0.02em] text-[#3a2416] sm:text-5xl lg:text-6xl xl:text-[68px]">
+            <h1 className="font-playfair h-anim hd2 mt-5 text-[40px] font-black leading-[1.05] tracking-[-0.02em] text-[#1a2b49] sm:text-5xl lg:text-6xl xl:text-[68px]">
               {headline}
             </h1>
 
             {/* Lead and price in one paragraph; key phrases and the price
                 (with its occupancy basis) picked out in bold orange. */}
-            <p className="speakable h-anim hd3 mt-5 max-w-[580px] text-[15px] leading-[1.8] text-[#6b4c38] lg:text-base">
+            <p className="speakable h-anim hd3 mt-5 max-w-[580px] text-[15px] leading-[1.8] text-[#63687a] lg:text-base">
               {highlight(hero.lead, hero.highlights)}{" "}
               <strong className="font-semibold text-orange-700">{hero.priceLine}</strong>{" "}
               {hero.priceTail}
@@ -229,11 +229,11 @@ export default async function HomeHero() {
             {/* Route facts */}
             {/* Three equal columns on phones (labels may wrap) so the row never
                 overflows; a left-aligned row from lg up. */}
-            <ul className="h-anim hd6 mt-7 grid w-full grid-cols-3 divide-x divide-orange-200/70 border-t border-orange-200/60 pt-6 sm:w-auto lg:flex lg:justify-start">
+            <ul className="h-anim hd6 mt-7 grid w-full grid-cols-3 divide-x divide-[#eeece8] border-t border-[#e6e3dc] pt-6 sm:w-auto lg:flex lg:justify-start">
               {FACTS.map(({ value, label }) => (
                 <li key={label} className="min-w-0 px-1.5 text-center sm:px-6 lg:px-9 lg:text-left lg:first:pl-0 lg:last:pr-0">
                   <p className="font-playfair whitespace-nowrap text-[17px] font-bold leading-none text-orange-600 min-[400px]:text-xl sm:text-2xl">{value}</p>
-                  <p className="mt-1.5 text-[9.5px] font-semibold uppercase leading-snug tracking-[0.08em] text-[#9a7358] sm:text-[10px] sm:tracking-[0.12em]">{label}</p>
+                  <p className="mt-1.5 text-[9.5px] font-semibold uppercase leading-snug tracking-[0.08em] text-[#63687a] sm:text-[10px] sm:tracking-[0.12em]">{label}</p>
                 </li>
               ))}
             </ul>
@@ -245,7 +245,7 @@ export default async function HomeHero() {
             {/* rotating sun-ray glow */}
             <div
               className="sun-rays pointer-events-none absolute h-[520px] w-[520px] rounded-full opacity-[0.5]"
-              style={{ background: "conic-gradient(from 0deg,transparent 0deg,rgba(251,146,60,0.16) 12deg,transparent 24deg,rgba(245,158,11,0.14) 36deg,transparent 48deg,rgba(251,146,60,0.16) 60deg,transparent 72deg,rgba(245,158,11,0.14) 84deg,transparent 96deg,rgba(251,146,60,0.16) 108deg,transparent 120deg,rgba(245,158,11,0.14) 132deg,transparent 144deg,rgba(251,146,60,0.16) 156deg,transparent 168deg,rgba(245,158,11,0.14) 180deg,transparent 192deg,rgba(251,146,60,0.16) 204deg,transparent 216deg,rgba(245,158,11,0.14) 228deg,transparent 240deg,rgba(251,146,60,0.16) 252deg,transparent 264deg,rgba(245,158,11,0.14) 276deg,transparent 288deg,rgba(251,146,60,0.16) 300deg,transparent 312deg,rgba(245,158,11,0.14) 324deg,transparent 336deg,rgba(251,146,60,0.16) 348deg,transparent 360deg)", maskImage: "radial-gradient(circle,transparent 34%,black 42%,black 70%,transparent 78%)", WebkitMaskImage: "radial-gradient(circle,transparent 34%,black 42%,black 70%,transparent 78%)" }}
+              style={{ background: "conic-gradient(from 0deg,transparent 0deg,rgba(251,146,60,0.16) 12deg,transparent 24deg,rgba(255,143,77,0.14) 36deg,transparent 48deg,rgba(251,146,60,0.16) 60deg,transparent 72deg,rgba(255,143,77,0.14) 84deg,transparent 96deg,rgba(251,146,60,0.16) 108deg,transparent 120deg,rgba(255,143,77,0.14) 132deg,transparent 144deg,rgba(251,146,60,0.16) 156deg,transparent 168deg,rgba(255,143,77,0.14) 180deg,transparent 192deg,rgba(251,146,60,0.16) 204deg,transparent 216deg,rgba(255,143,77,0.14) 228deg,transparent 240deg,rgba(251,146,60,0.16) 252deg,transparent 264deg,rgba(255,143,77,0.14) 276deg,transparent 288deg,rgba(251,146,60,0.16) 300deg,transparent 312deg,rgba(255,143,77,0.14) 324deg,transparent 336deg,rgba(251,146,60,0.16) 348deg,transparent 360deg)", maskImage: "radial-gradient(circle,transparent 34%,black 42%,black 70%,transparent 78%)", WebkitMaskImage: "radial-gradient(circle,transparent 34%,black 42%,black 70%,transparent 78%)" }}
               aria-hidden="true"
             />
             {/* soft blob behind cards */}
@@ -253,17 +253,17 @@ export default async function HomeHero() {
 
             {/* journey path connecting the two temples */}
             <svg className="pointer-events-none absolute inset-0 z-[3] h-full w-full" viewBox="0 0 420 560" fill="none" aria-hidden="true">
-              <path d="M120 150 C 60 260, 360 300, 300 420" stroke="#EA580C" strokeOpacity="0.5" strokeWidth="2.5" className="journey-dash" strokeLinecap="round" />
+              <path d="M120 150 C 60 260, 360 300, 300 420" stroke="#ff5b00" strokeOpacity="0.5" strokeWidth="2.5" className="journey-dash" strokeLinecap="round" />
               {/* Somnath pin */}
-              <circle cx="120" cy="150" r="12" fill="#EA580C" fillOpacity="0.18" className="pin-pulse" />
-              <circle cx="120" cy="150" r="5" fill="#EA580C" />
+              <circle cx="120" cy="150" r="12" fill="#ff5b00" fillOpacity="0.18" className="pin-pulse" />
+              <circle cx="120" cy="150" r="5" fill="#ff5b00" />
               {/* Dwarka pin */}
-              <circle cx="300" cy="420" r="12" fill="#F59E0B" fillOpacity="0.2" className="pin-pulse" />
-              <circle cx="300" cy="420" r="5" fill="#F59E0B" />
+              <circle cx="300" cy="420" r="12" fill="#ff8f4d" fillOpacity="0.2" className="pin-pulse" />
+              <circle cx="300" cy="420" r="5" fill="#ff8f4d" />
             </svg>
 
             {/* Somnath polaroid */}
-            <div className="float-som absolute left-[2%] top-[4%] z-[4] w-[224px] rounded-[22px] border-[6px] border-white bg-white shadow-[0_28px_60px_rgba(234,88,12,0.28)]">
+            <div className="float-som absolute left-[2%] top-[4%] z-[4] w-[224px] rounded-xl border-[6px] border-white bg-white ">
               <div className="relative h-[268px] overflow-hidden rounded-[14px]">
                 {/* Desktop-only polaroid (parent is `hidden lg:flex`). Left to
                     lazy-load: forcing eager/high priority made mobile preload
@@ -275,15 +275,15 @@ export default async function HomeHero() {
               </div>
               <div className="flex items-center justify-between px-2 pb-1 pt-2">
                 <div>
-                  <p className="text-[13px] font-bold text-[#3a2416]">Somnath Temple</p>
-                  <p className="flex items-center gap-1 text-[10.5px] text-[#9a7358]"><MapPin size={9} className="text-orange-500" /> Veraval, Gujarat</p>
+                  <p className="text-[13px] font-bold text-[#1a2b49]">Somnath Temple</p>
+                  <p className="flex items-center gap-1 text-[10.5px] text-[#63687a]"><MapPin size={9} className="text-orange-500" /> Veraval, Gujarat</p>
                 </div>
                 <Sparkles size={16} className="text-amber-400" />
               </div>
             </div>
 
             {/* Dwarka polaroid */}
-            <div className="float-dwk absolute bottom-[3%] right-[1%] z-[5] w-[200px] rounded-[22px] border-[6px] border-white bg-white shadow-[0_28px_60px_rgba(245,158,11,0.3)]">
+            <div className="float-dwk absolute bottom-[3%] right-[1%] z-[5] w-[200px] rounded-xl border-[6px] border-white bg-white ">
               <div className="relative h-[236px] overflow-hidden rounded-[14px]">
                 <Image src={CARD_DWARKA} alt="Dwarkadhish Temple, Dwarka" fill sizes="200px" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
@@ -291,32 +291,32 @@ export default async function HomeHero() {
               </div>
               <div className="flex items-center justify-between px-2 pb-1 pt-2">
                 <div>
-                  <p className="text-[13px] font-bold text-[#3a2416]">Dwarkadhish</p>
-                  <p className="flex items-center gap-1 text-[10.5px] text-[#9a7358]"><MapPin size={9} className="text-orange-500" /> Dwarka, Gujarat</p>
+                  <p className="text-[13px] font-bold text-[#1a2b49]">Dwarkadhish</p>
+                  <p className="flex items-center gap-1 text-[10.5px] text-[#63687a]"><MapPin size={9} className="text-orange-500" /> Dwarka, Gujarat</p>
                 </div>
                 <Star size={15} className="fill-amber-400 text-amber-400" />
               </div>
             </div>
 
             {/* Floating chip — route/distance */}
-            <div className="float-chip absolute right-[0%] top-[6%] z-[6] flex items-center gap-2.5 rounded-2xl border border-orange-100 bg-white/95 px-3.5 py-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.12)] backdrop-blur">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#EA580C,#FB923C)]">
+            <div className="float-chip absolute right-[0%] top-[6%] z-[6] flex items-center gap-2.5 rounded-xl border border-[#e6e3dc] bg-white/95 px-3.5 py-2.5 backdrop-blur">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ff5b00]">
                 <Navigation size={15} className="text-white" />
               </div>
               <div>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#9a7358]">Dwarka → Somnath</p>
-                <p className="text-[13px] font-bold text-[#3a2416]">≈ 233 km coastal drive</p>
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#63687a]">Dwarka → Somnath</p>
+                <p className="text-[13px] font-bold text-[#1a2b49]">≈ 233 km coastal drive</p>
               </div>
             </div>
 
             {/* Floating chip — duration */}
-            <div className="float-chip2 absolute bottom-[8%] left-[0%] z-[6] flex items-center gap-2.5 rounded-2xl border border-orange-100 bg-white/95 px-3.5 py-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.12)] backdrop-blur">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#F59E0B,#FBBF24)]">
+            <div className="float-chip2 absolute bottom-[8%] left-[0%] z-[6] flex items-center gap-2.5 rounded-xl border border-[#e6e3dc] bg-white/95 px-3.5 py-2.5 backdrop-blur">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ff5b00]">
                 <CalendarDays size={15} className="text-white" />
               </div>
               <div>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#9a7358]">Core route</p>
-                <p className="text-[13px] font-bold text-[#3a2416]">2 Nights · 3 Days</p>
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#63687a]">Core route</p>
+                <p className="text-[13px] font-bold text-[#1a2b49]">2 Nights · 3 Days</p>
               </div>
             </div>        
           </div>
@@ -325,7 +325,7 @@ export default async function HomeHero() {
         {/* ── WAVE to white ── */}
         <div className="relative z-10 -mb-px w-full" aria-hidden="true">
           <svg viewBox="0 0 1440 110" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="block h-[60px] w-full sm:h-[80px] lg:h-[100px]">
-            <path d="M0,20 C180,80 360,0 540,40 C720,80 900,10 1080,50 C1200,75 1340,30 1440,45 L1440,110 L0,110 Z" fill="rgba(234,88,12,0.10)" />
+            <path d="M0,20 C180,80 360,0 540,40 C720,80 900,10 1080,50 C1200,75 1340,30 1440,45 L1440,110 L0,110 Z" fill="rgba(255,91,0,0.10)" />
             <path d="M0,45 C120,10 300,70 480,48 C660,26 840,72 1020,52 C1160,36 1320,65 1440,55 L1440,110 L0,110 Z" fill="rgba(251,146,60,0.10)" />
             <path d="M0,65 C200,30 380,88 560,68 C740,48 920,85 1100,70 C1240,58 1360,75 1440,68 L1440,110 L0,110 Z" fill="white" />
           </svg>

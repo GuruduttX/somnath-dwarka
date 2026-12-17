@@ -25,11 +25,11 @@ function HubCard({ href, title, blurb, kind, isFlagship = false }: HubCardProps)
     <li>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl p-[2px] bg-transparent"
+        className="group relative block h-full rounded-xl p-[2px] bg-transparent"
       >
         {/* Glow border wrapper */}
         <div
-          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
+          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
         />
 
         {/* Card Body */}
@@ -37,12 +37,12 @@ function HubCard({ href, title, blurb, kind, isFlagship = false }: HubCardProps)
           className="relative h-full rounded-[14px] bg-white p-5 flex items-center justify-between gap-4 overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-md"
         >
           {/* Subtle background spotlight */}
-          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 hidden transition-opacity duration-500 group-hover:opacity-100" />
 
           {/* Left Text */}
           <div className="flex-1 min-w-0">
             {isFlagship ? (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-orange-100 text-orange-850 mb-2">
+              <span className="items-center gap-1.5 inline-flex mb-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
                 Flagship Yatra
               </span>
             ) : null}
@@ -57,7 +57,7 @@ function HubCard({ href, title, blurb, kind, isFlagship = false }: HubCardProps)
           </div>
 
           {/* Right Icon */}
-          <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-stone-50 rounded-xl border border-stone-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-orange-100">
+          <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-stone-50 rounded-xl border border-stone-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-[#e6e3dc]">
             <DynamicIcon slug={slug} defaultType={kind} className="group-hover:scale-110" />
           </div>
         </div>
@@ -98,11 +98,11 @@ function InterestCard({ href, title, blurb }: InterestCardProps) {
     <li>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl p-[2px] bg-transparent"
+        className="group relative block h-full rounded-xl p-[2px] bg-transparent"
       >
         {/* Glow border wrapper */}
         <div
-          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
+          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
         />
 
         {/* Card Body */}
@@ -110,7 +110,7 @@ function InterestCard({ href, title, blurb }: InterestCardProps) {
           className="relative h-full rounded-[14px] bg-white p-5 flex items-center justify-between gap-4 overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-md"
         >
           {/* Subtle background spotlight */}
-          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 hidden transition-opacity duration-500 group-hover:opacity-100" />
 
           {/* Left Text */}
           <div className="flex-1 min-w-0">
@@ -125,7 +125,7 @@ function InterestCard({ href, title, blurb }: InterestCardProps) {
           </div>
 
           {/* Right Icon */}
-          <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-stone-50 rounded-xl border border-stone-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-orange-100">
+          <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-stone-50 rounded-xl border border-stone-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-[#e6e3dc]">
             <DynamicIcon slug={slug} defaultType="interest" className="group-hover:scale-110" />
           </div>
         </div>
@@ -158,11 +158,11 @@ function PersonaCard({ href, title, blurb, slug }: PersonaCardProps) {
     <li>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl p-[2px] bg-transparent"
+        className="group relative block h-full rounded-xl p-[2px] bg-transparent"
       >
         {/* Glow border wrapper */}
         <div
-          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
+          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
         />
 
         {/* Card Body */}
@@ -170,7 +170,7 @@ function PersonaCard({ href, title, blurb, slug }: PersonaCardProps) {
           className="relative h-full rounded-[14px] bg-white p-5 flex items-center justify-between gap-4 overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-md"
         >
           {/* Subtle background spotlight */}
-          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 hidden transition-opacity duration-500 group-hover:opacity-100" />
 
           {/* Left Text */}
           <div className="flex-1 min-w-0">
@@ -185,7 +185,7 @@ function PersonaCard({ href, title, blurb, slug }: PersonaCardProps) {
           </div>
 
           {/* Right Icon */}
-          <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-stone-50 rounded-xl border border-stone-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-orange-100">
+          <div className="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-stone-50 rounded-xl border border-stone-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-[#e6e3dc]">
             <DynamicIcon slug={slug} defaultType="persona" className="group-hover:scale-110" />
           </div>
         </div>
@@ -219,8 +219,8 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
   return (
     <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2">
       {/* Title & Subheading */}
-      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+      <div className="max-w-3xl mb-8 sm:mb-10">
+        <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] text-stone-900">
           Plan Your Sacred Journey
         </h2>
         <p className="mt-3 text-base sm:text-lg text-stone-600 font-medium">
@@ -235,8 +235,8 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
           <button
             onClick={() => setActiveTab("journey")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 cursor-pointer ${
-              activeTab === "journey"
-                ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md"
+ activeTab === "journey"
+                ? "bg-[#ff5b00] text-white shadow-md"
                 : "text-stone-600 hover:text-orange-600 hover:bg-stone-50/50"
             }`}
           >
@@ -251,8 +251,8 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
           <button
             onClick={() => setActiveTab("interest")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 cursor-pointer ${
-              activeTab === "interest"
-                ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md"
+ activeTab === "interest"
+                ? "bg-[#ff5b00] text-white shadow-md"
                 : "text-stone-600 hover:text-orange-600 hover:bg-stone-50/50"
             }`}
           >
@@ -266,8 +266,8 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
           <button
             onClick={() => setActiveTab("traveller")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 cursor-pointer ${
-              activeTab === "traveller"
-                ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md"
+ activeTab === "traveller"
+                ? "bg-[#ff5b00] text-white shadow-md"
                 : "text-stone-600 hover:text-orange-600 hover:bg-stone-50/50"
             }`}
           >
@@ -289,7 +289,7 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
           <div className="transition-opacity duration-355 ease-in-out opacity-100">
             {/* Circuits Grid */}
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-1 h-5 bg-gradient-to-b from-orange-600 to-amber-500 rounded-full" />
+              <span className="w-1 h-5 bg-[#ff5b00] rounded-full" />
               <h3 className="text-xs md:text-sm font-bold uppercase tracking-wider text-orange-855">
                 Pilgrimage circuits
               </h3>
@@ -317,7 +317,7 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
             {destinations.length > 0 && (
               <>
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-1 h-5 bg-gradient-to-b from-orange-500 to-red-500 rounded-full" />
+                  <span className="w-1 h-5 bg-[#ff5b00] rounded-full" />
                   <h3 className="text-xs md:text-sm font-bold uppercase tracking-wider text-orange-855">
                     Destination packages
                   </h3>
@@ -342,7 +342,7 @@ export default function TravelTabs({ circuits, destinations, personas }: TravelT
         {activeTab === "interest" && (
           <div className="transition-opacity duration-355 ease-in-out opacity-100">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-1 h-5 bg-gradient-to-b from-amber-500 to-orange-500 rounded-full" />
+              <span className="w-1 h-5 bg-[#ff5b00] rounded-full" />
               <h3 className="text-xs md:text-sm font-bold uppercase tracking-wider text-orange-855">
                 Theme-Based Travel
               </h3>

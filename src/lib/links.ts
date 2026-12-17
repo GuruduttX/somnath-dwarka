@@ -8,6 +8,8 @@
  * - Orphan check + duplicate-anchor report for CI/QA.
  */
 import type { RelatedLink } from "@/src/components/shared/RelatedLinks";
+import { LISTICLE_GUIDE_MERGES, PLACE_GUIDE_MERGES } from "@/src/config/placeHubs";
+import { GUIDE_REDIRECTS, PATH_REDIRECTS, SPOKE_GUIDE_MERGES, moneyLinksFor } from "@/src/config/structure";
 
 export const MONEY_PAGES = {
   packages: "/somnath-dwarka-tour-package/",
@@ -31,6 +33,16 @@ const DURATION_SLUGS: Record<number, string> = {
  */
 export const packageVariantHref = (days: number): string =>
   DURATION_SLUGS[days] ? `${MONEY_PAGES.packages}${DURATION_SLUGS[days]}/` : MONEY_PAGES.packages;
+
+/**
+ * /plan/itinerary/{n}-day/ pages were thin copies of the same day plan the
+ * package page of that length sells, with no hub above them. They 301 to that
+ * package page, which owns the "{n} day Somnath Dwarka" query.
+ */
+export function itineraryRedirect(day: string): string | null {
+  const m = /^([2-5])-day$/.exec(day);
+  return m ? packageVariantHref(Number(m[1])) : null;
+}
 
 /**
  * Destination-led home cards map to the hub that owns that destination's head
@@ -104,6 +116,16 @@ export type LinkContext = {
   extra?: RelatedLink[];
 };
 
+/**
+ * The specific money pages a guide or spoke funnels into (an n-day package, a
+ * destination's own package, its hotel page), as related links. The hub-level
+ * money pages already get a link from every page; these feed the variants.
+ */
+export function moneyRelated(path: string, destination: string | null): RelatedLink[] {
+  const slug = path.split("/").filter(Boolean).pop() ?? "";
+  return moneyLinksFor(slug, destination).map((m) => ({ ...m, type: "money" as const }));
+}
+
 /** Build the related-links set enforcing the SOP §8 minimum. */
 export function buildRelatedLinks(ctx: LinkContext): RelatedLink[] {
   const out: RelatedLink[] = [];
@@ -135,14 +157,14 @@ export function findOrphans(
 
 /** Mapping of legacy/broken internal URLs to their canonical equivalents (trailing slash form). */
 const LEGACY_URL_MAP: Record<string, string> = {
-  "/best-places-to-visit-in-dwarka/": "/dwarka/",
+  "/best-places-to-visit-in-dwarka/": "/dwarka/places/",
   "/best-diu-tourist-attractions-for-nature-history-lovers/": "/diu/",
   "/guides/how-to-reach/": "/guides/how-to-reach-dwarka/",
-  "/guides/places-to-visit/": "/somnath/",
-  // Neither guide exists; the destination pillars list the places.
-  "/guides/places-to-visit-in-somnath/": "/somnath/",
-  "/guides/places-to-visit-in-dwarka/": "/dwarka/",
-  "/somnath/places-to-visit/": "/somnath/",
+  "/guides/places-to-visit/": "/somnath/places/",
+  // Neither guide exists; the places hubs list the places.
+  "/guides/places-to-visit-in-somnath/": "/somnath/places/",
+  "/guides/places-to-visit-in-dwarka/": "/dwarka/places/",
+  "/somnath/places-to-visit/": "/somnath/places/",
   "/gujarat/": "/gujarat-tour-packages/",
   "/kutch/": "/kutch-tour-package/",
   "/sasan-gir/": "/gir/",
@@ -155,7 +177,38 @@ const LEGACY_URL_MAP: Record<string, string> = {
   "/5-day-dwarka-somnath-gir-itinerary/": "/guides/5-day-dwarka-somnath-gir-itinerary/",
   "/dwarka-to-nageshwar-temple-distance/": "/guides/dwarka-to-nageshwar-distance/",
   "/best-places-to-visit-near-sarangpur-hanuman-temple/": "/guides/best-places-to-visit-near-sarangpur-hanuman-temple/",
+  "/plan/itinerary/2-day/": `${MONEY_PAGES.packages}2-days-1-night/`,
+  "/plan/itinerary/3-day/": `${MONEY_PAGES.packages}3-days-2-nights/`,
+  "/plan/itinerary/4-day/": `${MONEY_PAGES.packages}4-days-3-nights/`,
+  "/plan/itinerary/5-day/": `${MONEY_PAGES.packages}5-days-4-nights/`,
+  // Old URLs still linked from guide bodies that answer 404.
+  "/darbar-hall-museum-junagadh/": "/guides/darbar-hall-museum-junagadh/",
+  "/uparkot-fort-junagadh/": "/junagadh-girnar/uparkot-fort/",
+  "/porbandar-tourism/": "/guides/porbandar-tourism/",
+  "/dwarka-somnath-gir-tour-package-spiritual-wildlife-journey/": "/somnath-dwarka-gir-tour-package/",
+  "/dwarka-somnath-porbandar-cab-tour-book-now/": "/somnath-dwarka-taxi-service/",
+  "/most-beautiful-historical-places-in-gujarat/": "/heritage-tours-gujarat/",
+  "/sasan-gir-to-somnath-distance-by-road-travel-time-and-best-route/": "/guides/somnath-to-gir-distance/",
+  "/somnath-tour-package-for-family-couples-solo-travelers/": `${MONEY_PAGES.packages}for-family/`,
+  "/tours/2-days-dwarka-tour-package/": `${MONEY_PAGES.packages}2-days-1-night/`,
+  "/tours/7-days-saurashtra-darshan-tour/": "/gujarat-tour-packages/saurashtra-darshan/",
+  // Guides merged into a place spoke, a places hub or a silo spoke, and
+  // retired guides (src/config/placeHubs.ts, src/config/structure.ts): links
+  // point straight at the page that now carries them, not at the 301.
+  ...Object.fromEntries(
+    Object.entries({ ...PLACE_GUIDE_MERGES, ...LISTICLE_GUIDE_MERGES, ...SPOKE_GUIDE_MERGES, ...GUIDE_REDIRECTS }).map(
+      ([slug, to]) => [`/guides/${slug}/`, to]
+    )
+  ),
+  // Twin spokes and /plan/ stubs (src/config/structure.ts).
+  ...PATH_REDIRECTS,
 };
+
+/** Lower-cased keys, so a guide link with capital letters still finds its entry. */
+const LEGACY_URL_MAP_LC: Record<string, string> = Object.fromEntries(
+  Object.entries(LEGACY_URL_MAP).map(([k, v]) => [k.toLowerCase(), v])
+);
+const legacyTarget = (p: string): string | undefined => LEGACY_URL_MAP[p] ?? LEGACY_URL_MAP_LC[p.toLowerCase()];
 
 /**
  * Guide bodies in the CMS carry links mangled by an earlier find-and-replace
@@ -183,8 +236,15 @@ export function canonicalPath(path: string): string {
       break;
     }
   }
-  return LEGACY_URL_MAP[p] ?? (p === `${path}/` ? path : p);
+  // Follow the map to its end (an old slug may point at a guide that has
+  // since merged into a place page), so a link never lands on a redirect.
+  let mapped = legacyTarget(p);
+  for (let i = 0; mapped && legacyTarget(mapped) && i < 5; i++) mapped = legacyTarget(mapped);
+  return mapped ?? (p === `${path}/` ? path : p);
 }
+
+/** True when an internal path answers with a 301 (it must stay out of the sitemap and link lists). */
+export const isRedirectedPath = (path: string): boolean => canonicalPath(path) !== path;
 
 /** Rewrites legacy / 404 links within HTML content to clean canonical links. */
 export function sanitizeHtmlLinks(html: string): string {

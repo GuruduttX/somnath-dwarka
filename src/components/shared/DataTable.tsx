@@ -23,10 +23,10 @@ export default function DataTable({
       {caption ? (
         <figcaption className="mb-3 text-xs font-bold uppercase tracking-wider text-orange-700">{caption}</figcaption>
       ) : null}
-      <div className="overflow-x-auto rounded-xl border border-orange-200 bg-white shadow-[0_4px_24px_rgba(234,88,12,0.02)]">
+      <div className="overflow-x-auto rounded-xl border border-[#e6e3dc] bg-white ">
         <table className="w-full text-xs sm:text-sm border-collapse">
           <thead>
-            <tr className="bg-gradient-to-r from-orange-50/90 via-amber-50/60 to-orange-50/90 text-[#2D1B10] border-b border-orange-200/80 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+            <tr className="bg-[#f8f7f4] text-[#1a2b49] border-b border-[#e6e3dc] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
               {columns.map((c) => (
                 <th key={c} className="px-5 py-3.5 text-left whitespace-nowrap">
                   {c}
@@ -38,10 +38,10 @@ export default function DataTable({
             {rows.map((r, ri) => (
               <tr 
                 key={ri} 
-                className={`transition-colors hover:bg-orange-50/25 ${ri % 2 ? "bg-orange-50/10" : "bg-white"}`}
+                className={`transition-colors hover:bg-[#f8f7f4] ${ri % 2 ? "bg-[#f8f7f4]" : "bg-white"}`}
               >
                 {r.map((cell, ci) => (
-                  <td key={ci} className="px-5 py-3 text-slate-700 font-medium border-b border-orange-100/40">
+                  <td key={ci} className="px-5 py-3 text-slate-700 font-medium border-b border-[#e6e3dc]">
                     {cell}
                   </td>
                 ))}

@@ -39,8 +39,8 @@ export default function Policies({ PackageData }: any) {
 
   return (
     <section id="policies" className="max-w-6xl mx-auto py-6 md:py-20 px-6">
-      <div className="mb-14 text-center md:text-start">
-        <h2 className="text-3xl font-semibold text-gray-900">
+      <div className="mb-14 md:text-start">
+        <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
           Policies & Important Information
         </h2>
         <p className="mt-4 text-gray-600 max-w-2xl leading-relaxed">
@@ -55,10 +55,10 @@ export default function Policies({ PackageData }: any) {
           return (
             <div
               key={index}
-              className={`rounded-2xl border transition-colors duration-300 overflow-hidden ${
-                isOpen
+              className={`rounded-xl border transition-colors duration-300 overflow-hidden ${
+ isOpen
                   ? "border-orange-300 bg-orange-50"
-                  : "border-orange-100/80 bg-white hover:border-orange-300"
+                  : "border-[#e6e3dc] bg-white hover:border-orange-300"
               }`}
             >
               {/* Toggle Header */}
@@ -74,7 +74,7 @@ export default function Policies({ PackageData }: any) {
                 </div>
                 <ChevronDown
                   className={`w-5 h-5 text-orange-500 transition-transform duration-300 flex-shrink-0 ${
-                    isOpen ? "rotate-180" : ""
+ isOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
@@ -89,7 +89,7 @@ export default function Policies({ PackageData }: any) {
                     transition={{ duration: 0.3 }}
                   >
                     <div className="px-6 pb-5">
-                      <div className="h-px w-full bg-gradient-to-r from-orange-500 via-orange-400 to-yellow-300 mb-4" />
+                      <div className="h-px w-full bg-[#ff5b00] mb-4" />
                       <p className="text-gray-700 leading-relaxed text-sm md:text-base">
                         {item.description}
                       </p>

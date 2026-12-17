@@ -8,7 +8,7 @@ export default function BlogContent({ content }: BlogContentProps) {
 
             <section id="blog-article" className="mx-auto px-0 sm:px-2">
                 <div className="BlogContent
-                    prose prose-slate max-w-none
+ prose prose-slate max-w-none
                     prose-ul:list-disc prose-ul:pl-6
                     prose-ol:list-decimal prose-ol:pl-6
                     prose-li:my-1

@@ -8,6 +8,7 @@
 import type { Metadata } from "next";
 import { SITE_URL, BRAND, CONTACT, IS_STAGING, OPERATOR } from "@/src/config/site";
 import type { Contact } from "@/src/lib/contact";
+import { canonicalPath } from "@/src/lib/links";
 
 export type Crumb = { name: string; path: string };
 
@@ -64,11 +65,26 @@ type MetaInput = {
   tags?: string[];
 };
 
+/**
+ * A CMS canonical_override on this site is followed through the redirect map:
+ * an override naming a URL that now 301s (a merged twin) resolves to where it
+ * lands, which is often this page itself. Overrides to another domain stay.
+ */
+function resolveCanonical(path: string, override?: string): string {
+  if (!override) return abs(path);
+  const local = override.startsWith(SITE_URL)
+    ? override.slice(SITE_URL.length) || "/"
+    : override.startsWith("/")
+      ? override
+      : null;
+  return local === null ? override : abs(canonicalPath(local));
+}
+
 /** Build a page's <head> metadata (title ≤60, meta ≤155, self-canonical, OG/Twitter). */
 export function buildMetadata(input: MetaInput): Metadata {
   const title = composeTitle(input.title);
   const description = clamp(input.description, 155);
-  const canonical = input.canonicalOverride ?? abs(input.path);
+  const canonical = resolveCanonical(input.path, input.canonicalOverride);
   const image = input.ogImage ?? BRAND.ogImage;
   // Staging is noindex sitewide (SOP §15); production honours per-page noindex.
   const noindex = IS_STAGING || !!input.noindex;
@@ -737,10 +753,12 @@ export function placeSchema(opts: {
   description: string;
   path: string;
   image?: string;
+  /** A destination pillar (a town or region) is a TouristDestination; a single sight a TouristAttraction. */
+  type?: "TouristAttraction" | "TouristDestination";
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "TouristAttraction",
+    "@type": opts.type ?? "TouristAttraction",
     name: opts.name,
     description: opts.description,
     url: abs(opts.path),

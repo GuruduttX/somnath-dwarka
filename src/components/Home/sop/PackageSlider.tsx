@@ -20,7 +20,7 @@ export type SliderPackage = {
 /** How many cards the rail shows at once — keeps the home DOM small. */
 const SHOWN = 10;
 
-const IMG_FALLBACK = "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=70";
+const IMG_FALLBACK = "/images/home/HomeHero.webp";
 
 function shuffled<T>(list: T[]) {
   const out = [...list];
@@ -105,14 +105,14 @@ export default function PackageSlider({ packages }: { packages: SliderPackage[] 
   if (!packages.length) return null;
 
   const btn =
-    "flex h-11 w-11 items-center justify-center rounded-full border border-orange-200 bg-white text-orange-700 transition hover:border-orange-400 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40";
+    "flex h-11 w-11 items-center justify-center rounded-full border border-[#e6e3dc] bg-white text-orange-700 transition hover:border-orange-400 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
-    <section id="more-packages" aria-labelledby="more-packages-h" className="w-full px-4 sm:px-8 lg:px-16 xl:px-24">
+    <section id="more-packages" aria-labelledby="more-packages-h" className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-600">Handpicked for you</p>
-          <h2 id="more-packages-h" className="text-2xl font-bold leading-tight text-[#2D1B10] md:text-3xl">
+          <h2 id="more-packages-h" className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
             More tour packages to explore
           </h2>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-slate-600">
@@ -123,7 +123,7 @@ export default function PackageSlider({ packages }: { packages: SliderPackage[] 
           <button
             type="button"
             onClick={onShuffle}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 text-[13.5px] font-semibold text-orange-700 transition hover:border-orange-400 hover:bg-orange-50"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-4 text-[13.5px] font-semibold text-orange-700 transition hover:border-orange-400 hover:bg-orange-50"
           >
             <Shuffle size={15} aria-hidden="true" /> Shuffle
           </button>
@@ -146,20 +146,20 @@ export default function PackageSlider({ packages }: { packages: SliderPackage[] 
           <li key={p.id} className="w-[78vw] max-w-[290px] shrink-0 sm:w-[290px]">
             <Link
               href={p.href}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_14px_36px_rgba(234,88,12,0.12)]"
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition duration-300 hover:-translate-y-1 hover:border-orange-300 "
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-orange-50">
                 <SlideImage src={p.image} alt={p.title} />
                 <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
                   {p.duration ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11.5px] font-semibold text-[#2D1B10] shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11.5px] font-semibold text-[#1a2b49] shadow-sm">
                       <Clock size={12} className="text-orange-600" aria-hidden="true" /> {p.duration}
                     </span>
                   ) : (
                     <span />
                   )}
                   {p.badge ? (
-                    <span className="rounded-full bg-orange-600 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-white shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                       {p.badge}
                     </span>
                   ) : null}
@@ -172,10 +172,10 @@ export default function PackageSlider({ packages }: { packages: SliderPackage[] 
                     <MapPin size={12} className="shrink-0 text-orange-500" aria-hidden="true" /> {p.location}
                   </p>
                 ) : null}
-                <h3 className="mb-3 mt-1.5 line-clamp-2 text-[16px] font-bold leading-snug text-[#2D1B10] group-hover:text-orange-700">
+                <h3 className="mb-3 mt-1.5 line-clamp-2 text-[16px] font-bold leading-snug text-[#1a2b49] group-hover:text-orange-700">
                   {p.title}
                 </h3>
-                <div className="mt-auto flex items-end justify-between border-t border-orange-100 pt-3">
+                <div className="mt-auto flex items-end justify-between border-t border-[#e6e3dc] pt-3">
                   {p.price > 0 ? (
                     <span>
                       <span className="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">From</span>
@@ -197,7 +197,7 @@ export default function PackageSlider({ packages }: { packages: SliderPackage[] 
       {/* Scroll position indicator. */}
       <div className="relative mt-5 h-1 w-full overflow-hidden rounded-full bg-orange-100" aria-hidden="true">
         <div
-          className="absolute inset-y-0 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-[left,width] duration-200"
+          className="absolute inset-y-0 rounded-full bg-[#ff5b00] transition-[left,width] duration-200"
           style={{ left: `${progress.start}%`, width: `${Math.max(progress.size, 8)}%` }}
         />
       </div>

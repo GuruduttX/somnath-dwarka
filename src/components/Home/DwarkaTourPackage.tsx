@@ -67,20 +67,20 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
       />
     <section id="dwarka-packages" className="relative bg-white pt-8 pb-6 md:pt-10 md:pb-20 overflow-hidden">
 
-      <div className="relative w-full px-4 sm:px-8 lg:px-16 xl:px-24">
+      <div className="relative mx-auto w-full max-w-[1280px] px-4 md:px-6">
 
         {/* HEADER */}
         <div className="flex items-end justify-between gap-6 mb-10 md:mb-14">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700 shadow-sm">
+            <div className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <MapPin size={13} />
               Sacred Dwarka Tours
             </div>
 
-            <h2 className="mt-5 text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.05]">
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-5">
               Popular Dwarka
               <br />
-              <span className="text-orange-500">Tour Packages</span>
+              <span className="text-[#63687a]">Tour Packages</span>
             </h2>
 
             <p className="mt-5 max-w-2xl text-[15px] md:text-[17px] leading-8 text-slate-600">
@@ -99,7 +99,7 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
             </button>
             <button
               onClick={() => scroll("right")}
-              className="h-12 w-12 rounded-full bg-orange-500 flex items-center justify-center text-white hover:bg-orange-600 transition-all duration-300 shadow-[0_10px_30px_rgba(249,115,22,0.25)]"
+              className="h-12 w-12 rounded-full bg-orange-500 flex items-center justify-center text-white hover:bg-orange-600 transition-all duration-300 "
             >
               <ChevronRight size={20} />
             </button>
@@ -113,7 +113,7 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
           onMouseMove={handleMouseMove}
           onMouseUp={stopDragging}
           onMouseLeave={stopDragging}
-          className={`flex gap-5 overflow-x-auto scroll-smooth  hide-scrollbar snap-x snap-mandatory pb-4 no-scrollbar select-none ${
+          className={`flex gap-5 overflow-x-auto scroll-smooth hide-scrollbar snap-x snap-mandatory pb-4 no-scrollbar select-none ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
@@ -125,11 +125,11 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
                 key={pkg.id}
                 href={pkg.href}
                 draggable={false}
-                className="group relative shrink-0 w-[320px] md:w-[360px] rounded-[26px] overflow-hidden bg-white border border-stone-200/70 shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex flex-col transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(234,88,12,0.14)] snap-start"
+                className="group relative shrink-0 w-[320px] md:w-[360px] rounded-xl overflow-hidden bg-white border border-stone-200/70 flex flex-col transition-all duration-500 hover:-translate-y-1 snap-start"
               >
                 {/* IMAGE */}
                 <div className="p-2.5">
-                  <div className="relative h-[200px] overflow-hidden rounded-[20px]">
+                  <div className="relative h-[200px] overflow-hidden rounded-xl">
                     <Image
                       src={pkg.image}
                       alt={pkg.title}
@@ -144,7 +144,7 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
                     <div className="absolute top-3 left-3">
                       <span
                         className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white text-[12.5px] font-semibold shadow-md"
-                        style={{ background: "linear-gradient(105deg, #F97316 0%, #FB923C 100%)" }}
+                        style={{ background: "linear-gradient(105deg, #ff5b00 0%, #ff5b00 100%)" }}
                       >
                         <MapPin size={13} strokeWidth={2.5} />
                         {pkg.destination}
@@ -164,7 +164,7 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
 
                   {/* CATEGORY + DURATION */}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[13px] font-semibold px-3.5 py-2 rounded-xl text-orange-500 border border-orange-200">
+                    <span className="text-[13px] font-semibold px-3.5 py-2 rounded-xl text-orange-500 border border-[#e6e3dc]">
                       {pkg.category}
                     </span>
                     <div className="flex items-center gap-2 text-slate-700 text-[14px] font-semibold">
@@ -174,14 +174,14 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
                   </div>
 
                   {/* INCLUSIONS */}
-                  <div className="flex items-center gap-2 px-3 py-3 rounded-2xl border border-orange-100 bg-orange-50/40">
+                  <div className="flex items-center gap-2 px-3 py-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4]">
                     {inclusions.map(({ key, label, Icon }) => {
                       const active = Boolean(pkg[key as keyof CarouselCard]);
                       return (
                         <div
                           key={key}
                           className={`flex flex-col items-center gap-1.5 flex-1 transition-colors ${
-                            active ? "text-orange-500" : "text-stone-300"
+ active ? "text-orange-500" : "text-stone-300"
                           }`}
                         >
                           <Icon size={18} strokeWidth={1.8} />
@@ -202,13 +202,13 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
                       e.stopPropagation();
                       setIsFormOpen(true);
                     }}
-                    className="flex-1 py-4 text-[15px] font-semibold text-slate-800 bg-orange-50/60 hover:bg-orange-100/70 transition-all duration-200 cursor-pointer"
+                    className="flex-1 py-4 text-[15px] font-semibold text-slate-800 bg-[#f8f7f4] hover:bg-orange-100/70 transition-all duration-200 cursor-pointer"
                   >
                     Enquire now
                   </button>
                   <div
                     className="flex-1 py-4 text-white text-[15px] font-bold text-center flex items-center justify-center gap-1.5 transition-all duration-200"
-                    style={{ background: "linear-gradient(105deg, #F97316 0%, #FBBF24 100%)" }}
+                    style={{ background: "linear-gradient(105deg, #ff5b00 0%, #ff8f4d 100%)" }}
                   >
                     View Tour
                     <ArrowUpRight
@@ -232,7 +232,7 @@ export default function DwarkaTourPackage({ packages }: { packages: CarouselCard
           </button>
           <button
             onClick={() => scroll("right")}
-            className="h-11 w-11 rounded-full bg-orange-500 flex items-center justify-center text-white shadow-[0_8px_20px_rgba(249,115,22,0.3)]"
+            className="h-11 w-11 rounded-full bg-orange-500 flex items-center justify-center text-white "
           >
             <ChevronRight size={18} />
           </button>

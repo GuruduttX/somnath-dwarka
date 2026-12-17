@@ -21,12 +21,12 @@ function Lamp({ flameDelayClass }: { flameDelayClass: string }) {
     <div className="relative flex flex-col items-center">
       {/* suspension strings meeting the bowl */}
       <svg width="46" height="20" viewBox="0 0 46 20" className="opacity-70" aria-hidden="true">
-        <path d="M23 0 L9 20 M23 0 L23 20 M23 0 L37 20" stroke="#b45309" strokeWidth="0.9" fill="none" />
+        <path d="M23 0 L9 20 M23 0 L23 20 M23 0 L37 20" stroke="#c24400" strokeWidth="0.9" fill="none" />
       </svg>
 
       <div className="relative -mt-1">
         {/* glow halo */}
-        <span className="pointer-events-none absolute left-1/2 top-[-14px] h-12 w-12 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.55)_0%,transparent_70%)] blur-[2px] hd-glow" />
+        <span className="pointer-events-none absolute left-1/2 top-[-14px] h-12 w-12 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.55)_0%,transparent_70%)] hidden hd-glow" />
 
         {/* flame */}
         <svg
@@ -38,26 +38,26 @@ function Lamp({ flameDelayClass }: { flameDelayClass: string }) {
         >
           <path
             d="M7 0C8.5 3 10 4.4 10 7a3 3 0 1 1-6 0c0-1.4.6-2.4 1.4-3.4C6 4.6 6.6 5.4 7 6c.5-.7.6-1.6 0-3-.3-.9-.4-2 0-3Z"
-            fill="#FBBF24"
+            fill="#ff8f4d"
           />
-          <path d="M7 4c.9 1.2 1.4 2.2 1.4 3.4a1.4 1.4 0 1 1-2.8 0C5.6 6.2 6.2 5 7 4Z" fill="#FDE68A" />
+          <path d="M7 4c.9 1.2 1.4 2.2 1.4 3.4a1.4 1.4 0 1 1-2.8 0C5.6 6.2 6.2 5 7 4Z" fill="#ffb07f" />
         </svg>
 
         {/* brass bowl */}
         <svg width="48" height="26" viewBox="0 0 48 26" aria-hidden="true">
           <defs>
             <linearGradient id="hd-bowl" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#FCD34D" />
-              <stop offset="0.5" stopColor="#F59E0B" />
-              <stop offset="1" stopColor="#B45309" />
+              <stop offset="0" stopColor="#ff8f4d" />
+              <stop offset="0.5" stopColor="#ff8f4d" />
+              <stop offset="1" stopColor="#c24400" />
             </linearGradient>
           </defs>
           {/* rim */}
-          <ellipse cx="24" cy="4" rx="22" ry="4.2" fill="#FBBF24" />
-          <ellipse cx="24" cy="3.4" rx="22" ry="3.4" fill="#FDE68A" />
+          <ellipse cx="24" cy="4" rx="22" ry="4.2" fill="#ff8f4d" />
+          <ellipse cx="24" cy="3.4" rx="22" ry="3.4" fill="#ffb07f" />
           {/* bowl body with a pinched spout */}
           <path d="M2 4 C2 16 12 24 24 24 C36 24 46 16 46 4 C40 8 8 8 2 4 Z" fill="url(#hd-bowl)" />
-          <path d="M0.5 4.2 C4 6 10 7 10 4.6 L6 3 Z" fill="#B45309" />
+          <path d="M0.5 4.2 C4 6 10 7 10 4.6 L6 3 Z" fill="#c24400" />
         </svg>
       </div>
     </div>
@@ -119,7 +119,7 @@ export default function HangingDiyas() {
         >
           {/* thread */}
           <span
-            className="block w-px bg-gradient-to-b from-amber-700/10 via-amber-700/40 to-amber-700/60"
+            className="block w-px bg-[#ff5b00]"
             style={{ height: d.h }}
           />
           <span className="block -mt-px h-1.5 w-1.5 rounded-full border border-amber-700/60 bg-amber-100" />

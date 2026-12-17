@@ -32,7 +32,7 @@ export default function TravelCTA() {
       />
       <section id="travel-cta" className="py-6 sm:py-8 md:py-10 px-3 sm:px-6 lg:px-8">
         <div className="w-full max-w-[1600px] mx-auto">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 shadow-xl shadow-orange-500/25">
+          <div className="relative overflow-hidden rounded-xl sm:rounded-xl bg-[#ff5b00] shadow-xl ">
             {/* Dot pattern */}
             <div
               className="absolute inset-0 pointer-events-none opacity-10"
@@ -44,9 +44,9 @@ export default function TravelCTA() {
             />
 
             {/* Decorative orbs */}
-            <div className="absolute -top-16 -left-16 w-48 sm:w-64 h-48 sm:h-64 rounded-full bg-white/10 pointer-events-none blur-xl" />
+            <div className="absolute -top-16 -left-16 w-48 sm:w-64 h-48 sm:h-64 rounded-full bg-white/10 pointer-events-none hidden" />
             <div className="absolute -bottom-12 left-32 w-36 sm:w-48 h-36 sm:h-48 rounded-full bg-orange-300/10 pointer-events-none blur-lg" />
-            <div className="absolute top-1/2 right-0 w-32 h-32 rounded-full bg-orange-400/15 pointer-events-none blur-2xl" />
+            <div className="absolute top-1/2 right-0 w-32 h-32 rounded-full bg-orange-400/15 pointer-events-none hidden" />
 
             <div className="relative grid lg:grid-cols-2 items-stretch">
               {/* LEFT — Text Content */}
@@ -57,12 +57,12 @@ export default function TravelCTA() {
                 viewport={{ once: true }}
                 className="px-5 sm:px-8 md:px-12 lg:px-14 py-6 sm:py-8 text-white flex flex-col justify-center items-center lg:items-start"
               >
-               <div className="inline-flex items-center justify-center gap-2 bg-white/15 border border-white/25 rounded-full px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold tracking-widest uppercase mb-4 sm:mb-5 w-fit backdrop-blur-sm">
+               <div className="items-center gap-1.5 inline-flex mb-4 sm:mb-5 w-fit text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                 <MapPin size={12} className="opacity-80" />
                 {"Sacred Dwarka & Somnath Journey"}
               </div>
 
-                <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight mb-3 sm:mb-4 text-center lg:text-left">
+                <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-3 sm:mb-4 text-center lg:text-left">
                 Experience the Sacred
                 <br />
                 Dwarka & Somnath Journey
@@ -79,7 +79,7 @@ export default function TravelCTA() {
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setIsFormOpen(true)}
-                    className="flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white text-orange-600 font-bold text-sm shadow-lg shadow-orange-900/20 cursor-pointer w-full sm:w-auto hover:bg-orange-50 transition-colors"
+                    className="flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white text-orange-600 font-bold text-sm shadow-lg cursor-pointer w-full sm:w-auto hover:bg-orange-50 transition-colors"
                   >
                     Book Tour Package <ArrowRight size={16} />
                   </motion.button>

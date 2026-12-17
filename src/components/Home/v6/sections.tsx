@@ -18,7 +18,7 @@ function LinkCard({ href, title, blurb }: { href: string; title: string; blurb?:
     <li>
       <Link
         href={href}
-        className="block h-full rounded-xl border border-orange-100 bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"
+        className="block h-full rounded-xl border border-[#e6e3dc] bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"
       >
         <span className="block font-semibold text-gray-900">{title}</span>
         {blurb ? <span className="mt-1 block text-sm text-gray-600">{blurb}</span> : null}
@@ -38,11 +38,11 @@ function InterestCard({ href, title, blurb, className = "" }: { href: string; ti
     <li className={className}>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl p-[2px] bg-transparent"
+        className="group relative block h-full rounded-xl p-[2px] bg-transparent"
       >
         {/* Glow border wrapper */}
         <div
-          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
+          className={`absolute inset-0 rounded-xl bg-gradient-to-br ${borderGradient} transition-all duration-300 group-hover:-translate-y-1`}
         />
 
         {/* Card Body */}
@@ -50,7 +50,7 @@ function InterestCard({ href, title, blurb, className = "" }: { href: string; ti
           className="relative h-full rounded-[14px] bg-white p-4 sm:p-5 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-md"
         >
           {/* Subtle background spotlight */}
-          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-orange-500/5 hidden transition-opacity duration-500 group-hover:opacity-100" />
 
           {/* Left Text */}
           <div className="flex-1 min-w-0">
@@ -66,7 +66,7 @@ function InterestCard({ href, title, blurb, className = "" }: { href: string; ti
 
           {/* Right Icon — tinted orange so every tile reads as one palette (the source SVGs
               carry their own multi-colour gradients). */}
-          <div className="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center bg-orange-50 rounded-xl border border-orange-100 transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-orange-200 [&_svg]:[filter:grayscale(1)_sepia(1)_saturate(6)_hue-rotate(-12deg)]">
+          <div className="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center bg-orange-50 rounded-xl border border-[#e6e3dc] transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:border-[#e6e3dc] [&_svg]:[filter:grayscale(1)_sepia(1)_saturate(6)_hue-rotate(-12deg)]">
             <DynamicIcon slug={slug} defaultType="interest" className="group-hover:scale-110" />
           </div>
         </div>
@@ -108,7 +108,7 @@ export function OfferRibbon({ offers }: { offers: Offer[] }) {
   if (!offers.length) return null;
 
   return (
-    <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2">
+    <div className="rounded-lg border border-[#e6e3dc] bg-amber-50 px-4 py-2">
       {offers.map((o) => (
         <p key={o.id} className="text-sm text-amber-900">
           <strong className="font-semibold">{o.label}</strong> — {o.detail}
@@ -160,8 +160,8 @@ function EssentialCard({ href, title, className = "" }: { href: string; title: s
   if (normHref.includes("aarti") || normHref.includes("darshan")) {
     icon = (
       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-amber-600 transition-all duration-300 group-hover:scale-110" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2C12 2 14.5 5.5 14.5 7.5C14.5 9 13.5 10 12 10C10.5 10 9.5 9 9.5 7.5C9.5 5.5 12 2 12 2Z" fill="#F97316" stroke="#EA580C" />
-        <path d="M5 16C5 13 8 13 12 13C16 13 19 13 19 16C19 19 16 20 12 20C8 20 5 19 5 16Z" fill="#F59E0B" stroke="#D97706" />
+        <path d="M12 2C12 2 14.5 5.5 14.5 7.5C14.5 9 13.5 10 12 10C10.5 10 9.5 9 9.5 7.5C9.5 5.5 12 2 12 2Z" fill="#ff5b00" stroke="#ff5b00" />
+        <path d="M5 16C5 13 8 13 12 13C16 13 19 13 19 16C19 19 16 20 12 20C8 20 5 19 5 16Z" fill="#ff8f4d" stroke="#ff5b00" />
       </svg>
     ); // diya flame / sacred
   } else if (normHref.includes("distance") || normHref.includes("route")) {
@@ -197,12 +197,12 @@ function EssentialCard({ href, title, className = "" }: { href: string; title: s
     <li className={className}>
       <Link
         href={href}
-        className="group relative block h-full rounded-2xl bg-transparent"
+        className="group relative block h-full rounded-xl bg-transparent"
       >
-        <div className="h-full rounded-2xl border border-stone-200 bg-white p-4 transition-all duration-300 group-hover:border-orange-300 group-hover:-translate-y-1 group-hover:shadow-sm">
+        <div className="h-full rounded-xl border border-stone-200 bg-white p-4 transition-all duration-300 group-hover:border-orange-300 group-hover:-translate-y-1 group-hover:shadow-sm">
           <div className="flex flex-col-reverse items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
             {/* Mini Icon wrapper */}
-            <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center transition-colors duration-300 group-hover:bg-orange-50/50 group-hover:border-orange-100">
+            <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center transition-colors duration-300 group-hover:bg-[#f8f7f4] group-hover:border-[#e6e3dc]">
               {icon}
             </div>
             {/* Text */}
@@ -263,7 +263,7 @@ export function HowItWorks() {
       ) : null}
       <ol className="grid gap-4 sm:grid-cols-2">
         {steps.map((s, i) => (
-          <li key={s.title} className="rounded-xl border border-orange-100 bg-white p-4">
+          <li key={s.title} className="rounded-xl border border-[#e6e3dc] bg-white p-4">
             <span className="text-xs font-semibold uppercase tracking-wide text-orange-600">
               Step {i + 1}
             </span>

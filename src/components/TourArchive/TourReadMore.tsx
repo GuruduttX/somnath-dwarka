@@ -11,24 +11,24 @@ export default function ToursReadMore() {
       className="relative py-16 sm:py-20 overflow-hidden"
       style={{
         background:
-          "linear-gradient(160deg, #FFF9EE 0%, #FFFBF2 50%, #FFF8E6 100%)",
+          "linear-gradient(160deg, #fff6f0 0%, #fff6f0 50%, #fff6f0 100%)",
       }}
     >
       {/* Decorative blobs */}
-      <div className="pointer-events-none absolute top-0 left-1/4 w-64 h-64 rounded-full bg-yellow-100 opacity-50 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 right-1/4 w-72 h-48 rounded-full bg-orange-100 opacity-40 blur-3xl" />
+      <div className="pointer-events-none absolute top-0 left-1/4 w-64 h-64 rounded-full bg-yellow-100 opacity-50 hidden" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 w-72 h-48 rounded-full bg-orange-100 opacity-40 hidden" />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
 
         {/* Title */}
-        <div className="text-center mb-8">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-orange-100 text-orange-600 text-xs font-semibold tracking-wide uppercase mb-4">
+        <div className="mb-8">
+          <span className="inline-flex items-center gap-1.5 mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             About Our Packages
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
             Mathura Vrindavan Tour Packages
           </h2>
-          <p className="text-gray-500 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="text-gray-500 mt-3 text-sm sm:text-base max-w-2xl">
             Discover the divine land of Lord Krishna through curated spiritual
             journeys across Mathura, Vrindavan, Govardhan and Barsana.
           </p>
@@ -36,7 +36,7 @@ export default function ToursReadMore() {
         </div>
 
         {/* Content Card */}
-        <div className="bg-white border border-orange-100 rounded-3xl shadow-lg shadow-orange-100/40 p-6 sm:p-8 md:p-10 leading-relaxed text-gray-600 text-sm sm:text-base">
+        <div className="bg-white border border-[#e6e3dc] rounded-xl shadow-lg p-6 sm:p-8 md:p-10 leading-relaxed text-gray-600 text-sm sm:text-base">
 
           {/* Top accent bar */}
           <div className="h-1 w-full rounded-full bg-linear-to-r from-orange-400 via-amber-300 to-yellow-300 mb-6" />
@@ -88,7 +88,7 @@ export default function ToursReadMore() {
           {/* Button */}
           <button
             onClick={() => setOpen(!open)}
-            className="inline-flex items-center gap-2 mt-6 px-5 py-2 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-semibold text-sm hover:bg-orange-100 transition cursor-pointer"
+            className="inline-flex items-center gap-2 mt-6 px-5 py-2 rounded-full bg-orange-50 border border-[#e6e3dc] text-orange-600 font-semibold text-sm hover:bg-orange-100 transition cursor-pointer"
           >
             {open ? "Read Less" : "Read More"}
             <ChevronDown

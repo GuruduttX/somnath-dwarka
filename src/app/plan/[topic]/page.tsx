@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { PATH_REDIRECTS } from "@/src/config/structure";
 import { buildMetadata, webPageSchema } from "@/src/lib/seo";
 import PageShell from "@/src/components/shared/PageShell";
 import AnswerFirst from "@/src/components/shared/AnswerFirst";
@@ -23,11 +24,13 @@ type Params = { params: Promise<{ topic: string }> };
 
 /* Prerenders the code guides; ones added through the CMS render on first visit. */
 export function generateStaticParams() {
-  return SEED_JOURNEYS.map((j) => ({ topic: j.slug }));
+  // /plan/ stubs of a guide or package 301 on request (src/config/structure.ts); they are not prerendered.
+  return SEED_JOURNEYS.filter((j) => !PATH_REDIRECTS[`/plan/${j.slug}/`]).map((j) => ({ topic: j.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { topic } = await params;
+  if (PATH_REDIRECTS[`/plan/${topic}/`]) return {};
   const j = await getDatasetItem(PLAN_GUIDES_DATASET, topic);
   if (!j) return {};
   return buildMetadata({ title: j.title, description: j.direct_answer, path: `/plan/${topic}/` });
@@ -35,6 +38,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function JourneyPage({ params }: Params) {
   const { topic } = await params;
+  const moved = PATH_REDIRECTS[`/plan/${topic}/`];
+  if (moved) permanentRedirect(moved);
   const [all, c] = await Promise.all([getDataset(PLAN_GUIDES_DATASET), getPageContent(PLAN_GUIDE_TEMPLATE_PAGE)]);
   const j = all.find((x) => x.slug === topic);
   if (!j) notFound();
@@ -44,7 +49,7 @@ export default async function JourneyPage({ params }: Params) {
     hub: true,
     pillar: { target: "/plan/", anchor: c.pillarAnchor },
     money: "packages",
-    siblings: all.filter((x) => x.slug !== topic).map((x) => ({
+    siblings: all.filter((x) => x.slug !== topic && !PATH_REDIRECTS[`/plan/${x.slug}/`]).map((x) => ({
       target: `/plan/${x.slug}/`,
       anchor: x.question,
       type: "sibling" as const,
@@ -59,8 +64,8 @@ export default async function JourneyPage({ params }: Params) {
 
   return (
     <PageShell crumbs={crumbs}>
-      <div className="max-w-4xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{j.h1}</h1>
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6 [&>*]:max-w-[880px]">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{j.h1}</h1>
         <div className="speakable">
           <AnswerFirst>{j.direct_answer}</AnswerFirst>
         </div>

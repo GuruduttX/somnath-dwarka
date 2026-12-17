@@ -48,14 +48,14 @@ export default function RelatedBlogs() {
           <h3 className="text-3xl md:text-4xl font-bold text-gray-900">
             Related Articles
           </h3>
-          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-amber-500 to-orange-400"></div>
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-[#ff5b00]"></div>
         </div>
 
         {/* Blog Grid */}
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {relatedBlogs.map((blog) => (
             <Link key={blog.id} href={`/blogs/${blog.slug}`}>
-              <div className="group cursor-pointer overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg">
+              <div className="group cursor-pointer overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg">
 
                 {/* Image */}
                 <div className="overflow-hidden">

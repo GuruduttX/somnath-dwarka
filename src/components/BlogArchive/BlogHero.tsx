@@ -60,7 +60,7 @@ export default function BlogArchiveHero() {
 
         /* Shimmer on search focus */
         .search-luxury:focus-within {
-          box-shadow: 0 0 0 2px #d97706, 0 8px 24px rgba(180,120,30,0.12);
+          box-shadow: 0 0 0 2px #ff5b00, 0 8px 24px rgba(180,120,30,0.12);
         }
 
         @keyframes driftUp {
@@ -79,7 +79,7 @@ export default function BlogArchiveHero() {
           .drift { animation: none; opacity: 1; }
         }
       `}</style>
-      {/* bg-[#FDFAF5] */}
+      {/* bg-[#ffffff] */}
 
  <section id="blog-hero" className="hero-editorial relative overflow-hidden py-14">
 
@@ -88,8 +88,8 @@ export default function BlogArchiveHero() {
 
     <nav
       className="
-        flex w-fit items-center gap-2
-        rounded-2xl
+ flex w-fit items-center gap-2
+        rounded-xl
         border border-white/[0.08]
         bg-white/[0.04]
         px-1 py-0.5
@@ -99,14 +99,14 @@ export default function BlogArchiveHero() {
       <Link
         href="/"
         className="
-          flex items-center gap-2
+ flex items-center gap-2
           rounded-xl
           px-3 py-2
           text-sm font-medium
           text-white/60
           transition-all duration-200
           hover:bg-white/[0.06]
-          hover:text-[#FFD2A4]
+          hover:text-[#ffd0b0]
         "
       >
         <Home size={14} />
@@ -117,11 +117,11 @@ export default function BlogArchiveHero() {
 
       <div
         className="
-          rounded-xl
+ rounded-xl
           bg-[rgba(255,140,40,0.12)]
           px-4 py-2
           text-sm font-semibold
-          text-[#FFD2A4]
+          text-[#ffd0b0]
         "
       >
         Blog
@@ -142,9 +142,9 @@ export default function BlogArchiveHero() {
           radial-gradient(circle at 50% 50%, rgba(255,140,40,.06), transparent 45%),
           linear-gradient(
             135deg,
-            #6b2408 0%,
-            #4a1502 28%,
-            #241006 58%,
+            #1a2b49 0%,
+            #1a2b49 28%,
+            #1a2b49 58%,
             #0b1020 100%
           )
         `,
@@ -155,10 +155,10 @@ export default function BlogArchiveHero() {
     <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,transparent_28%,transparent_60%,rgba(0,0,0,0.72)_100%)]" />
 
     {/* orange glow */}
-    <div className="pointer-events-none absolute -left-[10%] -top-[12%] h-[420px] w-[420px] rounded-full bg-[#ff7a1a]/10 blur-[120px]" />
+    <div className="pointer-events-none absolute -left-[10%] -top-[12%] h-[420px] w-[420px] rounded-full bg-[#ff5b00]/10 hidden" />
 
     {/* blue glow */}
-    <div className="pointer-events-none absolute bottom-[-12%] right-[-6%] h-[380px] w-[380px] rounded-full bg-[#244cff]/10 blur-[120px]" />
+    <div className="pointer-events-none absolute bottom-[-12%] right-[-6%] h-[380px] w-[380px] rounded-full bg-[#244cff]/10 hidden" />
 
     {/* subtle dots */}
     <div
@@ -172,7 +172,7 @@ export default function BlogArchiveHero() {
   </div>
 
   {/* ───────────────── MAIN CONTENT ───────────────── */}
-  <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5  sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:pb-20 lg:pt-16 xl:px-24">
+  <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:pb-20 lg:pt-16 xl:px-24">
 
     {/* ═════════════ LEFT SIDE ═════════════ */}
     <div className="flex flex-col">
@@ -180,17 +180,7 @@ export default function BlogArchiveHero() {
       {/* badge */}
       <div className="opacity-0 drift drift-1 mb-6">
         <span
-          className="
-            inline-flex items-center gap-2
-            rounded-full
-            border border-[rgba(255,180,120,0.14)]
-            bg-[rgba(255,120,20,0.08)]
-            px-4 py-2
-            text-[10.5px]
-            font-semibold uppercase tracking-[0.18em]
-            text-[#FFD5A8]
-            backdrop-blur-md
-          "
+          className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]"
         >
           <BookOpen size={10} strokeWidth={2} />
           Sacred Travel Journal
@@ -201,7 +191,7 @@ export default function BlogArchiveHero() {
       <div className="opacity-0 drift drift-2 mb-5">
         <h1
           className="
-            font-display
+ font-display
             text-[clamp(40px,2vw,68px)]
             font-semibold
             leading-[1.02]
@@ -211,7 +201,7 @@ export default function BlogArchiveHero() {
         >
           Stories, Pilgrimages
           <br />
-          <span className="italic text-[#FF9A45]">
+          <span className="italic text-[#ff8f4d]">
             & Sacred Gujarat
           </span>
         </h1>
@@ -219,11 +209,11 @@ export default function BlogArchiveHero() {
 
       {/* divider */}
       <div className="opacity-0 drift drift-2 mb-6 flex items-center gap-3">
-        <div className="h-px w-10 bg-[#FF9A45]/60" />
-        <span className="font-serif text-base text-[#FFB067] opacity-80">
+        <div className="h-px w-10 bg-[#ff8f4d]/60" />
+        <span className="font-serif text-base text-[#ffb07f] opacity-80">
           ॐ
         </span>
-        <div className="h-px w-10 bg-[#FF9A45]/60" />
+        <div className="h-px w-10 bg-[#ff8f4d]/60" />
       </div>
 
       {/* description */}
@@ -232,11 +222,11 @@ export default function BlogArchiveHero() {
           Immerse yourself in curated travel narratives,
           temple guides, and spiritual experiences from the sacred
           shores of{" "}
-          <span className="font-medium text-[#FFD2A4]">
+          <span className="font-medium text-[#ffd0b0]">
             Dwarka
           </span>{" "}
           and the timeless sanctum of{" "}
-          <span className="font-medium text-[#FFD2A4]">
+          <span className="font-medium text-[#ffd0b0]">
             Somnath
           </span>{" "}
           — written for pilgrims, seekers, and travelers exploring
@@ -251,7 +241,7 @@ export default function BlogArchiveHero() {
             key={label}
             href={href}
             className="
-              rounded-full
+ rounded-full
               border border-white/[0.08]
               bg-white/[0.04]
               px-4 py-2
@@ -260,9 +250,9 @@ export default function BlogArchiveHero() {
               text-white/55
               backdrop-blur-md
               transition-all duration-200
-              hover:border-[#FF9A45]/30
-              hover:bg-[#FF9A45]/10
-              hover:text-[#FFD2A4]
+              hover:border-[#ff8f4d]/30
+              hover:bg-[#ff8f4d]/10
+              hover:text-[#ffd0b0]
             "
           >
             {label}
@@ -276,9 +266,9 @@ export default function BlogArchiveHero() {
         <Link
           href="/blog"
           className="
-            group inline-flex items-center gap-2.5
-            rounded-2xl
-            bg-[linear-gradient(135deg,#FF6B1A,#FF9A45)]
+ group inline-flex items-center gap-2.5
+            rounded-xl
+            bg-[#ff5b00]
             px-7 py-3.5
             text-[13.5px]
             font-medium
@@ -300,8 +290,8 @@ export default function BlogArchiveHero() {
         <Link
           href="/blog/category/pilgrimage-tips"
           className="
-            inline-flex items-center gap-2
-            rounded-2xl
+ inline-flex items-center gap-2
+            rounded-xl
             border border-white/[0.08]
             bg-white/[0.04]
             px-6 py-3.5
@@ -311,7 +301,7 @@ export default function BlogArchiveHero() {
             backdrop-blur-md
             transition-all duration-200
             hover:bg-white/[0.07]
-            hover:text-[#FFD2A4]
+            hover:text-[#ffd0b0]
           "
         >
           <Compass size={13} strokeWidth={1.8} />
@@ -323,7 +313,7 @@ export default function BlogArchiveHero() {
     {/* ═════════════ RIGHT SIDE ═════════════ */}
     <div
       className={`relative flex justify-center lg:justify-end transition-all duration-1000 delay-200 ease-out ${
-        visible
+ visible
           ? "opacity-100 translate-x-0"
           : "opacity-0 translate-x-8"
       }`}
@@ -332,11 +322,11 @@ export default function BlogArchiveHero() {
       {/* main card */}
       <div
         className="
-          relative w-full max-w-sm overflow-hidden
-          rounded-[30px]
+ relative w-full max-w-sm overflow-hidden
+          rounded-xl
           border border-white/[0.08]
           bg-[rgba(255,255,255,0.04)]
-          shadow-[0_20px_70px_rgba(0,0,0,0.28)]
+         
           backdrop-blur-xl
           lg:w-[440px]
         "
@@ -358,17 +348,7 @@ export default function BlogArchiveHero() {
           {/* tag */}
           <div className="absolute left-4 top-4">
             <span
-              className="
-                inline-flex items-center gap-1.5
-                rounded-full
-                border border-white/[0.08]
-                bg-[rgba(255,255,255,0.14)]
-                px-3 py-1.5
-                text-[10px]
-                font-semibold uppercase tracking-[0.16em]
-                text-[#FFE0BC]
-                backdrop-blur-md
-              "
+              className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]"
             >
               <MapPin size={9} />
               {FEATURED.category}
@@ -397,7 +377,7 @@ export default function BlogArchiveHero() {
           {/* title */}
           <h2
             className="
-              font-display mb-3
+ font-display mb-3
               text-[24px]
               font-semibold
               leading-[1.2]
@@ -419,12 +399,12 @@ export default function BlogArchiveHero() {
             <Link
               href="/blog/dwarkadhish-krishna-city"
               className="
-                group inline-flex items-center gap-2
+ group inline-flex items-center gap-2
                 text-[12.5px]
                 font-semibold
-                text-[#FFB067]
+                text-[#ffb07f]
                 transition-colors duration-150
-                hover:text-[#FFD2A4]
+                hover:text-[#ffd0b0]
               "
             >
               Read Full Story
@@ -445,14 +425,14 @@ export default function BlogArchiveHero() {
       {/* floating pill */}
       <div
         className="
-          absolute -bottom-4 left-0 right-0 mx-auto
+ absolute -bottom-4 left-0 right-0 mx-auto
           flex w-fit items-center gap-2
-          rounded-2xl
+          rounded-xl
           border border-white/[0.08]
           bg-[rgba(255,255,255,0.06)]
           px-5 py-3
           backdrop-blur-xl
-          shadow-[0_12px_35px_rgba(0,0,0,0.22)]
+         
           lg:left-auto lg:right-6
         "
       >
@@ -460,17 +440,17 @@ export default function BlogArchiveHero() {
           {[
             "bg-amber-400",
             "bg-orange-400",
-            "bg-[#FF9A45]",
+            "bg-[#ff8f4d]",
           ].map((c, i) => (
             <div
               key={i}
-              className={`h-5 w-5 rounded-full border-2 border-[#1A0A04] ${c}`}
+              className={`h-5 w-5 rounded-full border-2 border-[#1a2b49] ${c}`}
             />
           ))}
         </div>
 
         <span className="text-[11.5px] font-medium text-white/60">
-          <span className="font-semibold text-[#FFD2A4]">
+          <span className="font-semibold text-[#ffd0b0]">
             2,400+ pilgrims
           </span>{" "}
           read our guides

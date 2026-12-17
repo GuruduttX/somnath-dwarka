@@ -27,15 +27,15 @@ export default async function ContactPage() {
   const c = await getPageContent(CONTACT_PAGE);
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Contact Us", path: PATH }]}>
-      <div className="max-w-5xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{c.h1}</h1>
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{c.h1}</h1>
         <AnswerFirst>{c.answerFirst}</AnswerFirst>
 
         {/* Quick Contact Cards */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <a
             href={telLink(contact)}
-            className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border border-orange-100 bg-white hover:border-[#E87722] hover:shadow-md transition group"
+            className="flex flex-col items-center justify-center text-center p-5 rounded-xl border border-[#e6e3dc] bg-white hover:border-[#ff5b00] hover:shadow-md transition group"
           >
             <span className="grid h-12 w-12 place-items-center rounded-full bg-orange-100 text-orange-600 mb-3 group-hover:scale-110 transition">
               <PhoneCall size={22} />
@@ -49,7 +49,7 @@ export default async function ContactPage() {
             href={waLink(contact, c.whatsappCard.message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border border-green-200 bg-green-50/50 hover:border-green-500 hover:shadow-md transition group"
+            className="flex flex-col items-center justify-center text-center p-5 rounded-xl border border-green-200 bg-green-50/50 hover:border-green-500 hover:shadow-md transition group"
           >
             <span className="grid h-12 w-12 place-items-center rounded-full bg-green-100 text-green-700 mb-3 group-hover:scale-110 transition">
               <MessageSquare size={22} />
@@ -61,7 +61,7 @@ export default async function ContactPage() {
 
           <a
             href={`mailto:${contact.email}`}
-            className="flex flex-col items-center justify-center text-center p-5 rounded-2xl border border-orange-100 bg-white hover:border-[#E87722] hover:shadow-md transition group"
+            className="flex flex-col items-center justify-center text-center p-5 rounded-xl border border-[#e6e3dc] bg-white hover:border-[#ff5b00] hover:shadow-md transition group"
           >
             <span className="grid h-12 w-12 place-items-center rounded-full bg-orange-100 text-orange-600 mb-3 group-hover:scale-110 transition">
               <Mail size={22} />
@@ -76,14 +76,14 @@ export default async function ContactPage() {
       {/* Enquiry Form Section */}
       <Section id="enquiry" title={c.enquiry.heading}>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-sm">
             <h3 className="text-lg font-bold text-gray-900 mb-2">{c.enquiry.formTitle}</h3>
             <p className="text-sm text-gray-600 mb-6 leading-relaxed">{c.enquiry.formText}</p>
             <EnquiryForm context="Contact page comprehensive enquiry" />
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-orange-100 bg-orange-50/40 p-5">
+            <div className="rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-5">
               <div className="flex items-center gap-2 text-orange-600 font-bold mb-2">
                 <Clock size={18} />
                 <span>{c.timingsTitle}</span>
@@ -97,7 +97,7 @@ export default async function ContactPage() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-sm">
               <div className="flex items-center gap-2 text-orange-600 font-bold mb-2">
                 <MapPin size={18} />
                 <span>{c.networkTitle}</span>

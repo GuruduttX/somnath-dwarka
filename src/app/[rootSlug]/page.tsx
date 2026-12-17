@@ -17,15 +17,25 @@ import {
   HubVariants,
   InclusionsExclusions,
   PillarFacts,
+  SpokeList,
   TopPlaces,
   TrustSections,
 } from "@/src/components/templates/cms/blocks";
-import { buildRelatedLinks } from "@/src/lib/links";
+import { buildRelatedLinks, canonicalPath } from "@/src/lib/links";
 import DestinationHubTemplate, { type DestinationVariant as HubVariant } from "@/src/components/templates/destination/DestinationHubTemplate";
 import InterestHubTemplate, { type InterestEntry } from "@/src/components/templates/interest/InterestHubTemplate";
 import GirPillar from "@/src/components/templates/GirPillar";
+import PillarGuides from "@/src/components/templates/PillarGuides";
+import { GUJARAT_HUB, HUB_DESTINATION } from "@/src/config/structure";
 import JunagadhGirnarPillar from "@/src/components/templates/JunagadhGirnarPillar";
-import { getDestinationGuidePath, getHubSpokesFor, getRootSlugs, resolveRootSlug } from "@/src/lib/content";
+import {
+  getDestinationGuidePath,
+  getHubSpokesFor,
+  getPillarSpokesFor,
+  getPublishedDataPages,
+  getRootSlugs,
+  resolveRootSlug,
+} from "@/src/lib/content";
 import CustomPageView from "@/src/components/CustomPage/CustomPageView";
 import { getPublishedCustomPage } from "@/src/lib/customPageLookup";
 import { customPageMovedTo, customPagePath } from "@/src/lib/customPages";
@@ -187,6 +197,8 @@ function HubBody({
         path={`/${slug}/`}
         crumbs={[
           { name: "Home", path: "/" },
+          // Destination package hubs sit under the Gujarat umbrella hub.
+          ...(HUB_DESTINATION[slug] ? [GUJARAT_HUB] : []),
           { name: s(d, "title"), path: `/${slug}/` },
         ]}
         answerFirst={s(d, "answer_first") || undefined}
@@ -217,8 +229,21 @@ function HubBody({
       extraSchema={isMoney ? tripSchema : null}
     >
       <HubVariants hub={slug} variants={list(d, "variants")} />
+      {kind === "data" ? <DataPagesList /> : null}
       <InclusionsExclusions inclusions={list(d, "inclusions")} exclusions={list(d, "exclusions")} />
     </CmsPage>
+  );
+}
+
+/** The research pages under /data/, listed on the /data/ hub. */
+async function DataPagesList() {
+  const pages = (await getPublishedDataPages()).filter((x) => !x.noindex);
+  return (
+    <SpokeList
+      id="research"
+      title="Our data pages"
+      items={pages.map((x) => ({ name: h1Of(x), path: `/data/${String(x.slug)}/`, blurb: descOf(x) }))}
+    />
   );
 }
 
@@ -232,7 +257,14 @@ const PILLAR_TEMPLATES: Record<string, (props: { doc: Doc }) => Promise<React.Re
   "junagadh-girnar": JunagadhGirnarPillar,
 };
 
-function PillarBody({ slug, d }: { slug: string; d: Doc }) {
+async function PillarBody({ slug, d }: { slug: string; d: Doc }) {
+  // The pillar's own guides (/{pillar}/{spoke}/) are listed on it, so none sits
+  // without a link from the page above it.
+  const spokes = (await getPillarSpokesFor(slug)).map((x) => ({
+    name: h1Of(x),
+    path: `/${slug}/${String(x.slug)}/`,
+    blurb: descOf(x),
+  }));
   const related = buildRelatedLinks({
     self: `/${slug}/`,
     money: "packages",
@@ -259,6 +291,8 @@ function PillarBody({ slug, d }: { slug: string; d: Doc }) {
         distances={list(d, "key_distances")}
       />
       <TopPlaces parent={slug} places={list(d, "top_places")} />
+      <SpokeList id="guides" title={`${s(d, "destination") || s(d, "title")} guides`} items={spokes} />
+      <PillarGuides destination={slug} name={s(d, "destination") || s(d, "title")} />
     </CmsPage>
   );
 }
@@ -299,6 +333,10 @@ export default async function RootSlugPage({ params }: Params) {
     // A custom page whose slug was changed keeps its old URL working.
     const movedTo = await customPageMovedTo(rootSlug);
     if (movedTo) permanentRedirect(customPagePath(movedTo));
+    // Old root URLs the link map knows (lib/links.ts LEGACY_URL_MAP) 301 to
+    // their page instead of a 404. Live pages above always win.
+    const legacy = canonicalPath(`/${rootSlug}/`);
+    if (legacy !== `/${rootSlug}/`) permanentRedirect(legacy);
     notFound();
   }
 

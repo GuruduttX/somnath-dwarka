@@ -5,7 +5,7 @@ import Image from "@/src/components/shared/Img";
 
 export default function BlogStickyCTA() {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-lg border border-orange-100">
+    <div className="overflow-hidden rounded-xl bg-white shadow-lg border border-[#e6e3dc]">
       {/* Top Image */}
       <div className="relative h-44 w-full">
         <Image
@@ -26,7 +26,7 @@ export default function BlogStickyCTA() {
           comfortable taxis, and sacred pooja services — all arranged with care.
         </p>
         <Link href="/contact">
-          <button className="mt-4 w-full rounded-full bg-gradient-to-r from-amber-600 to-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:shadow-md hover:shadow-amber-300/40 hover:opacity-90">
+          <button className="mt-4 w-full rounded-full bg-[#ff5b00] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:shadow-md hover:opacity-90">
             Send Enquiry
           </button>
         </Link>

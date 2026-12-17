@@ -56,17 +56,17 @@ export default async function HtmlSitemap() {
 
   return (
     <main id="main-content">
-      <div className="max-w-5xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">{c.h1}</h1>
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 pb-8 md:px-6">
+        <h1 className="mb-6 text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{c.h1}</h1>
         <div className="grid gap-8 md:grid-cols-2">
           {groups.map((g) =>
             g.items.length ? (
               <section key={g.id} id={g.id} className="scroll-mt-24">
-                <h2 className="text-lg font-semibold text-[#B85C10] mb-3">{g.heading}</h2>
+                <h2 className="text-lg font-semibold text-[#c24400] mb-3">{g.heading}</h2>
                 <ul className="space-y-1">
                   {g.items.map((it) => (
                     <li key={it.path}>
-                      <Link href={it.path} className="text-gray-700 hover:text-[#E87722]">
+                      <Link href={it.path} className="text-gray-700 hover:text-[#ff5b00]">
                         {it.label}
                       </Link>
                     </li>

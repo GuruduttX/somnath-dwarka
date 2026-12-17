@@ -60,6 +60,8 @@ export const STATIC_ROUTES: StaticRoute[] = [
   // Info pillars
   { path: "/somnath/", type: "destinationPillar", label: "Somnath", priority: 0.8 },
   { path: "/dwarka/", type: "destinationPillar", label: "Dwarka", priority: 0.8 },
+  { path: "/somnath/places/", type: "destinationPillar", label: "Places to visit in Somnath", priority: 0.7 },
+  { path: "/dwarka/places/", type: "destinationPillar", label: "Places to visit in Dwarka", priority: 0.7 },
   { path: "/temples/", type: "destinationPillar", label: "Temples", priority: 0.8 },
 
   // Supporting hubs

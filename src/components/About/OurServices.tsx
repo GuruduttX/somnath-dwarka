@@ -40,12 +40,12 @@ export default function OurServices() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16"
+          className="mb-10 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-700">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-amber-700">
             Our Divine Services
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-orange-400 mx-auto mt-4 rounded-full"></div>
+          <div className="w-24 h-1 bg-[#ff5b00] mx-auto mt-4 rounded-full"></div>
         </motion.div>
 
         {/* Cards */}
@@ -61,10 +61,10 @@ export default function OurServices() {
                 transition={{ duration: 0.5, delay: index * 0.15 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -8 }}
-                className="relative min-w-[280px] snap-start group rounded-3xl p-8 backdrop-blur-lg bg-white/60 border border-amber-200 shadow-lg hover:shadow-amber-200/50 transition-all duration-300 sm:min-w-0"
+                className="relative min-w-[280px] snap-start group rounded-xl p-8 backdrop-blur-lg bg-white/60 border border-[#e6e3dc] shadow-lg transition-all duration-300 sm:min-w-0"
               >
                 {/* Icon */}
-                <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white mb-6 shadow-md">
+                <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-[#ff5b00] text-white mb-6 shadow-md">
                   <Icon size={28} />
                 </div>
 
@@ -79,7 +79,7 @@ export default function OurServices() {
                 </p>
 
                 {/* Hover Glow Effect */}
-                <div className="absolute inset-0 rounded-3xl border border-transparent group-hover:border-amber-300 transition-all duration-300"></div>
+                <div className="absolute inset-0 rounded-xl border border-transparent group-hover:border-amber-300 transition-all duration-300"></div>
               </motion.div>
             );
           })}

@@ -40,13 +40,13 @@ export default function TestimonialsPreview() {
     <section id="testimonials" className="relative bg-amber-50 py-16 md:py-24 overflow-hidden">
       
       {/* Background Blur Shapes */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-amber-300/30 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-rose-300/30 rounded-full blur-3xl -z-10" />
+      <div className="absolute top-0 left-0 w-72 h-72 bg-amber-300/30 rounded-full hidden -z-10" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-rose-300/30 rounded-full hidden -z-10" />
 
-      <div className="max-w-4xl mx-auto px-6 text-center">
+      <div className="max-w-4xl px-6">
 
         {/* Heading */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-700">
+        <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-amber-700">
           What Our Travelers Say
         </h2>
 
@@ -65,7 +65,7 @@ export default function TestimonialsPreview() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -40 }}
               transition={{ duration: 0.6 }}
-              className="bg-white shadow-xl shadow-amber-200/40 rounded-3xl p-6 sm:p-10"
+              className="bg-white shadow-xl rounded-xl p-6 sm:p-10"
             >
               {/* Stars */}
               <div className="flex justify-center mb-6">
@@ -102,7 +102,7 @@ export default function TestimonialsPreview() {
                 key={i}
                 onClick={() => setIndex(i)}
                 className={`h-3 w-3 rounded-full transition-all duration-300 ${
-                  index === i
+ index === i
                     ? "bg-amber-600 w-6"
                     : "bg-amber-300"
                 }`}

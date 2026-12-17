@@ -38,8 +38,8 @@ export default async function CompareHubPage() {
   const [c, comparisons] = await Promise.all([getPageContent(COMPARE_PAGE), getDataset(COMPARISONS_DATASET)]);
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Compare Tour Packages", path: PATH }]}>
-      <div className="max-w-5xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">
           {c.h1}
         </h1>
         <AnswerFirst>
@@ -51,7 +51,7 @@ export default async function CompareHubPage() {
           {c.summaryCards.map((card, i) => {
             const Icon = SUMMARY_ICONS[i % SUMMARY_ICONS.length];
             return (
-              <div key={card.title} className="rounded-2xl border border-orange-100 bg-orange-50/50 p-5 shadow-sm">
+              <div key={card.title} className="rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-orange-600 font-semibold mb-2">
                   <Icon size={18} />
                   <span>{card.title}</span>
@@ -75,18 +75,18 @@ export default async function CompareHubPage() {
         <p className="text-gray-600 mb-4 leading-relaxed">
           {c.durationTable.intro}
         </p>
-        <div className="overflow-x-auto rounded-xl border border-orange-200 shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-[#e6e3dc] shadow-sm">
           <table className="w-full text-left text-sm text-gray-700 border-collapse">
             <thead className="bg-orange-100 text-gray-900 font-semibold">
               <tr>
                 {c.durationTable.columns.map((col) => (
-                  <th key={col} className="p-3.5 border-b border-orange-200">{col}</th>
+                  <th key={col} className="p-3.5 border-b border-[#e6e3dc]">{col}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-orange-100 bg-white">
+            <tbody className="divide-y divide-[#eeece8] bg-white">
               {c.durationTable.rows.map((row) => (
-                <tr key={row.factor} className="hover:bg-orange-50/30">
+                <tr key={row.factor} className="hover:bg-[#f8f7f4]">
                   <td className="p-3.5 font-medium text-gray-900">{row.factor}</td>
                   {row.cells.map((cell, j) => (
                     <td key={j} className="p-3.5">{cell}</td>
@@ -134,7 +134,7 @@ export default async function CompareHubPage() {
             <li key={cmp.slug}>
               <Link
                 href={`/compare/${cmp.slug}/`}
-                className="block h-full p-4 rounded-xl border border-orange-100 bg-white hover:border-[#E87722] hover:shadow-sm transition"
+                className="block h-full p-4 rounded-xl border border-[#e6e3dc] bg-white hover:border-[#ff5b00] hover:shadow-sm transition"
               >
                 <span className="block font-semibold text-gray-900">{cmp.h1}</span>
                 <p className="mt-1 text-xs text-gray-500 line-clamp-2">{cmp.answer_first}</p>

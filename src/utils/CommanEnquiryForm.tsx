@@ -147,24 +147,24 @@ export default function CommonEnquiryForm({
         {/* Header */}
         <div className="ceq-header" style={{ position: "relative" }}>
           <button className="ceq-close" onClick={onClose} aria-label="Close">
-            <X size={16} color="#7A5C3A" />
+            <X size={16} color="#63687a" />
           </button>
 
           {success ? (
             <div style={{ paddingRight: 40 }}>
-              <div style={{ fontSize: 13, color: "#A0836A", fontWeight: 600, letterSpacing: ".5px", textTransform: "uppercase", marginBottom: 4 }}>
+              <div style={{ fontSize: 13, color: "#63687a", fontWeight: 600, letterSpacing: ".5px", textTransform: "uppercase", marginBottom: 4 }}>
                 All Done
               </div>
-              <div style={{ fontSize: 18, fontWeight: 700, color: "#2D1A0E" }}>Enquiry Submitted</div>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#1a2b49" }}>Enquiry Submitted</div>
             </div>
           ) : (
             <>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12, paddingRight: 40 }}>
                 <div>
-                  <div style={{ fontSize: 12, color: "#A0836A", fontWeight: 600, letterSpacing: ".6px", textTransform: "uppercase", marginBottom: 3 }}>
+                  <div style={{ fontSize: 12, color: "#63687a", fontWeight: 600, letterSpacing: ".6px", textTransform: "uppercase", marginBottom: 3 }}>
                     Step {step} of {TOTAL_STEPS}
                   </div>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: "#2D1A0E" }}>
+                  <div style={{ fontSize: 18, fontWeight: 700, color: "#1a2b49" }}>
                     {step === 1 && "Your Details"}
                     {step === 2 && "Travel Companion"}
                     {step === 3 && "When to Book?"}
@@ -299,16 +299,16 @@ function Step2({ form, setForm, onNext, onBack }: any) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
         <div className="ceq-step-badge"><Check size={14} /></div>
         <div>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#2D1A0E" }}>
-            Awesome <span style={{ color: "#E87722" }}>{form.name || "Traveler"}!</span>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#1a2b49" }}>
+            Awesome <span style={{ color: "#ff5b00" }}>{form.name || "Traveler"}!</span>
           </div>
-          <div style={{ fontSize: 13, color: "#A0836A" }}>
+          <div style={{ fontSize: 13, color: "#63687a" }}>
             A couple more details for a personalised quote.
           </div>
         </div>
       </div>
 
-      <div style={{ fontSize: 15, fontWeight: 700, color: "#2D1A0E", marginBottom: 4 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, color: "#1a2b49", marginBottom: 4 }}>
         Who are you planning this vacation with?
       </div>
 
@@ -348,13 +348,13 @@ function Step3({ form, setForm, handleSubmit, loading, onBack }: any) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
         <div className="ceq-step-badge"><Check size={14} /></div>
         <div>
-          <div style={{ fontSize: 15, fontWeight: 700, color: "#2D1A0E" }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: "#1a2b49" }}>
             Almost there,{" "}
-            <span style={{ color: "#E87722" }}>{form.name || "Traveler"}</span>!
+            <span style={{ color: "#ff5b00" }}>{form.name || "Traveler"}</span>!
           </div>
-          <div style={{ fontSize: 13, color: "#A0836A" }}>
+          <div style={{ fontSize: 13, color: "#63687a" }}>
             Travelling{" "}
-            <strong style={{ color: "#5A3010" }}>
+            <strong style={{ color: "#1a2b49" }}>
               {form.travelWith ? `with ${form.travelWith}` : ""}
             </strong>
             {" "}— when are you looking to book?
@@ -380,7 +380,7 @@ function Step3({ form, setForm, handleSubmit, loading, onBack }: any) {
             </div>
             <span className="ceq-timing-label">{opt}</span>
             {loading && selected && (
-              <div style={{ marginLeft: "auto", fontSize: 12, color: "#A0836A" }}>
+              <div style={{ marginLeft: "auto", fontSize: 12, color: "#63687a" }}>
                 Sending…
               </div>
             )}
@@ -403,7 +403,7 @@ function Success({ form, setOpen }: any) {
         position: "relative",
         overflow: "hidden",
         borderRadius: 20,
-        background: "#F5EFE4",
+        background: "#f8f7f4",
         padding: "40px 24px 36px",
         textAlign: "center",
         animation: "fadeIn 0.5s cubic-bezier(.22,.68,0,1.1) both",
@@ -420,7 +420,7 @@ function Success({ form, setOpen }: any) {
         {/* Icon */}
         <div style={{
           width:76, height:76, borderRadius:"50%",
-          background:"linear-gradient(145deg,#E87722,#C55A0A)",
+          background:"linear-gradient(145deg,#ff5b00,#c24400)",
           boxShadow:"0 6px 28px rgba(200,90,10,0.38)",
           display:"flex", alignItems:"center", justifyContent:"center",
           marginBottom:22, color:"#fff",
@@ -429,22 +429,22 @@ function Success({ form, setOpen }: any) {
           <CheckCircle2 size={32} />
         </div>
 
-        <h2 style={{ fontSize:30, fontWeight:800, color:"#3A1F0D", margin:"0 0 6px", lineHeight:1.1 }}>
+        <h2 style={{ fontSize:30, fontWeight:800, color:"#1a2b49", margin:"0 0 6px", lineHeight:1.1 }}>
           Jai Shri Krishna!
         </h2>
-        <p style={{ fontSize:17, fontWeight:600, color:"#7A4820", margin:"0 0 8px" }}>
+        <p style={{ fontSize:17, fontWeight:600, color:"#63687a", margin:"0 0 8px" }}>
           We'll Call You Shortly
         </p>
 
         {/* Summary pills */}
         <div style={{ display:"flex", flexWrap:"wrap", gap:8, justifyContent:"center", marginBottom:16 }}>
           {form.travelWith && (
-            <span style={{ fontSize:12, background:"#FDE8D0", color:"#7A4820", borderRadius:99, padding:"4px 12px", fontWeight:600 }}>
+            <span style={{ fontSize:12, background:"#ffeadb", color:"#63687a", borderRadius:99, padding:"4px 12px", fontWeight:600 }}>
               ✦ {form.travelWith}
             </span>
           )}
           {form.enquiryTiming && (
-            <span style={{ fontSize:12, background:"#FDE8D0", color:"#7A4820", borderRadius:99, padding:"4px 12px", fontWeight:600 }}>
+            <span style={{ fontSize:12, background:"#ffeadb", color:"#63687a", borderRadius:99, padding:"4px 12px", fontWeight:600 }}>
               ⏱ {form.enquiryTiming}
             </span>
           )}
@@ -452,11 +452,11 @@ function Success({ form, setOpen }: any) {
 
         {/* Divider */}
         <div style={{ width:32, height:2, borderRadius:99, margin:"0 auto 16px",
-          background:"linear-gradient(90deg,transparent,#C8700A,transparent)" }} />
+          background:"linear-gradient(90deg,transparent,#c24400,transparent)" }} />
 
-        <p style={{ fontSize:14, lineHeight:1.8, color:"#8A6040", marginBottom:28, maxWidth:260 }}>
+        <p style={{ fontSize:14, lineHeight:1.8, color:"#63687a", marginBottom:28, maxWidth:260 }}>
           Our pilgrimage expert will WhatsApp you within{" "}
-          <strong style={{ color:"#4A2710", fontWeight:600 }}>30 minutes</strong>{" "}
+          <strong style={{ color:"#1a2b49", fontWeight:600 }}>30 minutes</strong>{" "}
           with your personalised itinerary and package details.
         </p>
 
@@ -491,11 +491,11 @@ function Success({ form, setOpen }: any) {
           onClick={() => setOpen(false)}
           style={{
             marginTop:18, background:"none", border:"none", cursor:"pointer",
-            fontSize:13, color:"#9A7055", letterSpacing:".3px",
+            fontSize:13, color:"#63687a", letterSpacing:".3px",
             transition:"color .15s",
           }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#3A1F0D"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#9A7055"; }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#1a2b49"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#63687a"; }}
         >
           Continue browsing →
         </button>
@@ -513,12 +513,12 @@ function BackButton({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       style={{
         background:"none", border:"none", cursor:"pointer",
-        fontSize:13, color:"#A0836A", padding:"4px 0",
+        fontSize:13, color:"#63687a", padding:"4px 0",
         display:"inline-flex", alignItems:"center", gap:4,
         transition:"color .15s",
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#3A1F0D"; }}
-      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#A0836A"; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#1a2b49"; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#63687a"; }}
     >
       ← Back
     </button>

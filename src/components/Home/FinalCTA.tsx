@@ -67,7 +67,7 @@ export default function FinalCTA() {
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(234,88,12,0.08) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(255,91,0,0.08) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
@@ -78,14 +78,14 @@ export default function FinalCTA() {
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full opacity-20"
         style={{
           background:
-            "radial-gradient(ellipse at center, #EA580C 0%, transparent 70%)",
+            "radial-gradient(ellipse at center, #ff5b00 0%, transparent 70%)",
         }}
       />
 
-      <div className="relative w-full px-4 sm:px-8 lg:px-16 xl:px-24">
+      <div className="relative mx-auto w-full max-w-[1280px] px-4 md:px-6">
 
         {/* Main card */}
-        <div className="relative rounded-3xl bg-white border border-orange-100 shadow-[0_8px_48px_rgba(234,88,12,0.08)] overflow-hidden">
+        <div className="relative rounded-xl bg-white border border-[#e6e3dc] overflow-hidden">
 
           {/* Orange top stripe */}
           <div className="h-1 w-full bg-orange-500" />
@@ -97,14 +97,14 @@ export default function FinalCTA() {
 
               {/* Left: text */}
               <div className="flex-1">
-                <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-orange-700 mb-4">
+                <div className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse inline-block" />
                   Limited Seats This Season
                 </div>
 
-                <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-3">
+                <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-3">
                   Begin Your Sacred{" "}
-                  <span className="text-orange-500">Dwarka &amp; Somnath</span>{" "}
+                  <span className="text-[#63687a]">Dwarka &amp; Somnath</span>{" "}
                   Yatra
                 </h2>
 
@@ -118,7 +118,7 @@ export default function FinalCTA() {
               <div className="flex flex-col gap-3 flex-shrink-0">
                 <button
                   onClick={() => setOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 hover:bg-orange-600 text-white px-7 py-3.5 text-[14px] font-bold transition-all duration-300 hover:-translate-y-0.5 shadow-[0_6px_24px_rgba(234,88,12,0.28)] hover:shadow-[0_10px_32px_rgba(234,88,12,0.38)] whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 hover:bg-orange-600 text-white px-7 py-3.5 text-[14px] font-bold transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
                 >
                   <Flame size={16} />
                   Book Your Yatra
@@ -184,7 +184,7 @@ export default function FinalCTA() {
                     href={href}
                     className="flex items-center gap-2.5 group"
                   >
-                    <div className="w-8 h-8 rounded-full bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-100 transition-colors duration-200">
+                    <div className="w-8 h-8 rounded-full bg-orange-50 border border-[#e6e3dc] flex items-center justify-center flex-shrink-0 group-hover:bg-orange-100 transition-colors duration-200">
                       <Icon size={13} className="text-orange-600" />
                     </div>
                     <div>

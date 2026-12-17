@@ -32,17 +32,17 @@ function GuideImage({ src, fallback, alt, sizes }: { src?: string; fallback: str
 export function GuidesGrid({ guides, copy }: { guides: GuideItem[]; copy: GuidesGridCopy }) {
   if (guides.length === 0) {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-orange-200 bg-orange-50/40 p-10 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-orange-500 ring-1 ring-orange-100">
+      <div className="mx-auto max-w-xl rounded-xl border border-dashed border-[#e6e3dc] bg-[#f8f7f4] p-10 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-white text-orange-500 ring-1 ring-[#e6e3dc]">
           <BookOpen size={24} />
         </span>
-        <h3 className="mt-4 text-xl font-black text-[#3a2416]">{copy.emptyTitle}</h3>
-        <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-[#6b4c38]">
+        <h3 className="mt-4 text-xl font-black text-[#1a2b49]">{copy.emptyTitle}</h3>
+        <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-[#63687a]">
           {rich(copy.emptyText, EmptyLink)}
         </p>
         <Link
           href={copy.emptyCta.href}
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#EA580C,#FB923C)] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_26px_rgba(234,88,12,0.3)] transition hover:-translate-y-0.5"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#ff5b00] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"
         >
           <Compass size={15} />
           {copy.emptyCta.label}
@@ -64,7 +64,7 @@ export function GuidesGrid({ guides, copy }: { guides: GuideItem[]; copy: Guides
         >
           <Link
             href={`/guides/${g.slug}/`}
-            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_24px_55px_rgba(234,88,12,0.15)]"
+            className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 "
           >
             <div className="relative h-48 overflow-hidden">
               <GuideImage src={g.image} fallback={copy.fallbackImage} alt={g.alt || g.title} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" />
@@ -73,13 +73,13 @@ export function GuidesGrid({ guides, copy }: { guides: GuideItem[]; copy: Guides
               </span>
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <h3 className="text-[16px] font-black leading-snug text-[#3a2416] transition-colors group-hover:text-[#E87722] line-clamp-2">
+              <h3 className="text-[16px] font-black leading-snug text-[#1a2b49] transition-colors group-hover:text-[#ff5b00] line-clamp-2">
                 {g.title}
               </h3>
               {g.subContent && (
-                <p className="mt-2 line-clamp-2 flex-1 text-[13px] leading-relaxed text-[#6b4c38]">{g.subContent}</p>
+                <p className="mt-2 line-clamp-2 flex-1 text-[13px] leading-relaxed text-[#63687a]">{g.subContent}</p>
               )}
-              <div className="mt-4 flex items-center gap-1.5 border-t border-orange-50 pt-3 text-[12.5px] font-bold text-orange-700">
+              <div className="mt-4 flex items-center gap-1.5 border-t border-[#e6e3dc] pt-3 text-[12.5px] font-bold text-orange-700">
                 {copy.readMore}
 
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />

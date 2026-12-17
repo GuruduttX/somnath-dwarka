@@ -263,81 +263,66 @@ Please confirm availability and final pricing.`;
         .glow-dot { animation: pulseGlow 2.4s infinite ease-in-out; transform-origin: center; transform-box: fill-box; }
       `}</style>
 
-      <section id="taxi-hero" className="font-dm relative -mt-28 flex w-full flex-col overflow-hidden bg-gradient-to-br from-orange-50/20 via-amber-50/15 to-orange-50/10 pt-10">
-        
-        {/* Background Gradients */}
-        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute inset-0 bg-gradient-to-b from-orange-100/50 via-amber-50/40 to-orange-50/30" />
-          {/* Glowing blobs */}
-          <div className="absolute left-1/4 top-1/4 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-orange-200/35 blur-[100px]" />
-          <div className="absolute right-1/4 bottom-1/4 h-[350px] w-[350px] translate-x-1/2 rounded-full bg-amber-200/35 blur-[90px]" />
-          {/* Subtle grid pattern */}
-          <div 
-            className="absolute inset-0 opacity-[0.03]" 
-            style={{ backgroundImage: "radial-gradient(#ea580c 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" }} 
-          />
-        </div>
-
+      <section id="taxi-hero" className="relative w-full">
         {/* Hero Container */}
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-10 px-4 pt-32 pb-8 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-8 lg:pt-36 lg:pb-12 xl:px-12">
+        <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-4 pt-3 pb-4 md:px-6 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-10">
           
           {/* LEFT COLUMN: Header & Info */}
           <div className="flex flex-col">
             {/* Tag Badge */}
             {badge ? (
-              <div className="taxi-up t-d0 inline-flex w-fit items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-800 shadow-xs backdrop-blur-xs">
-                <Sparkles size={11} className="text-orange-500 animate-pulse" />
-                {badge}
+              <div className="items-center gap-1.5 inline-flex w-fit text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
+                                {badge}
               </div>
             ) : null}
 
             {/* Main H1 Title */}
-            <h1 className="taxi-up t-d1 mt-4 text-3.5xl font-black leading-[1.15] tracking-tight bg-gradient-to-r from-[#2d1b10] via-orange-600 to-amber-600 bg-clip-text text-transparent sm:text-4.5xl lg:text-[3.25rem] xl:text-[3.5rem] pb-1">
+            <h1 className="mt-1 text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">
               {title}
             </h1>
 
             {/* Description Paragraph */}
-            <p className="taxi-up t-d2 mt-4 max-w-xl text-[15px] leading-relaxed text-[#5F4535] sm:text-base">
+            <p className="mt-4 text-[16px] leading-[26px] text-[#3f4451]">
               {description}
             </p>
 
             {/* Dynamic context Stats (if visible and no custom parameters are selected yet) */}
             {hasStats && (
-              <div className="taxi-up t-d3 mt-6 grid max-w-lg grid-cols-2 gap-[1px] overflow-hidden rounded-xl border border-orange-100 bg-orange-100/50 shadow-sm">
+              <div className="mt-5 grid max-w-lg grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#e6e3dc] bg-[#e6e3dc]">
                 {distance && (
-                  <div className="flex flex-col gap-0.5 bg-white/90 p-3.5 backdrop-blur-xs">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700/70">Segment Distance</span>
-                    <span className="text-lg font-extrabold text-[#2d1b10]">{distance}</span>
+                  <div className="flex flex-col gap-0.5 bg-white p-3.5">
+                    <span className="text-[12px] font-semibold text-[#63687a]">Segment Distance</span>
+                    <span className="text-lg font-extrabold text-[#1a1a1a]">{distance}</span>
                   </div>
                 )}
                 {duration && (
-                  <div className="flex flex-col gap-0.5 bg-white/90 p-3.5 backdrop-blur-xs">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700/70">Estimated Time</span>
-                    <span className="text-lg font-extrabold text-[#EA580C]">{duration}</span>
+                  <div className="flex flex-col gap-0.5 bg-white p-3.5">
+                    <span className="text-[12px] font-semibold text-[#63687a]">Estimated Time</span>
+                    <span className="text-lg font-extrabold text-[#1a1a1a]">{duration}</span>
                   </div>
                 )}
                 {vehicleName && (
-                  <div className="flex flex-col gap-0.5 bg-white/90 p-3.5 backdrop-blur-xs">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700/70">Vehicle Offered</span>
-                    <span className="text-lg font-extrabold text-[#2d1b10]">{vehicleName}</span>
+                  <div className="flex flex-col gap-0.5 bg-white p-3.5">
+                    <span className="text-[12px] font-semibold text-[#63687a]">Vehicle Offered</span>
+                    <span className="text-lg font-extrabold text-[#1a1a1a]">{vehicleName}</span>
                   </div>
                 )}
                 {seats && (
-                  <div className="flex flex-col gap-0.5 bg-white/90 p-3.5 backdrop-blur-xs">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700/70">Seating Capacity</span>
-                    <span className="text-lg font-extrabold text-[#EA580C]">{seats} Seater</span>
+                  <div className="flex flex-col gap-0.5 bg-white p-3.5">
+                    <span className="text-[12px] font-semibold text-[#63687a]">Seating Capacity</span>
+                    <span className="text-lg font-extrabold text-[#1a1a1a]">{seats} Seater</span>
                   </div>
                 )}
                 {airportName && (
-                  <div className="col-span-2 flex flex-col gap-0.5 bg-white/90 p-3.5 backdrop-blur-xs sm:col-span-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700/70">Terminal Service</span>
-                    <span className="truncate text-base font-extrabold text-[#2d1b10]">{airportName}</span>
+                  <div className="col-span-2 flex flex-col gap-0.5 bg-white p-3.5 sm:col-span-1">
+                    <span className="text-[12px] font-semibold text-[#63687a]">Terminal Service</span>
+                    <span className="truncate text-base font-extrabold text-[#1a1a1a]">{airportName}</span>
                   </div>
                 )}
                 {serves && (
-                  <div className="col-span-2 flex flex-col gap-0.5 bg-white/90 p-3.5 backdrop-blur-xs sm:col-span-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700/70">Serving Region</span>
-                    <span className="truncate text-base font-extrabold text-[#2d1b10]">{serves}</span>
+                  <div className="col-span-2 flex flex-col gap-0.5 bg-white p-3.5 sm:col-span-1">
+                    <span className="text-[12px] font-semibold text-[#63687a]">Serving Region</span>
+                    <span className="truncate text-base font-extrabold text-[#1a1a1a]">{serves}</span>
                   </div>
                 )}
               </div>
@@ -351,7 +336,7 @@ Please confirm availability and final pricing.`;
                   Verified Fleet & Fares
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/70 px-3 py-1 font-medium text-amber-800">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-[#f8f7f4] px-3 py-1 font-medium text-amber-800">
                   <AlertCircle size={13} className="text-amber-500" />
                   Prices are dynamic & include driver allowance
                 </span>
@@ -362,7 +347,7 @@ Please confirm availability and final pricing.`;
             <div className="taxi-up t-d4 mt-6 flex flex-wrap gap-3">
               <button
                 onClick={() => setIsOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-600 to-amber-500 px-6 py-3 text-sm font-bold text-white shadow-md hover:shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer font-dm"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#ff5b00] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#eb5200]"
               >
                 <Navigation size={14} className="rotate-45" />
                 Book Pilgrim Cab
@@ -371,44 +356,27 @@ Please confirm availability and final pricing.`;
                 href={waLink(contact, `Hi, I am looking to book a taxi service: ${ctaContext}`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-6 py-3 text-sm font-semibold text-orange-700 shadow-xs hover:border-orange-300 hover:bg-orange-50/10 transition-transform hover:-translate-y-0.5 font-dm"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#dcdfe4] bg-white px-6 text-[15px] font-bold text-[#1a1a1a] transition-colors hover:bg-[#f5f3ef]"
               >
                 <MessageSquare size={14} />
                 WhatsApp Details
               </a>
             </div>
 
-            {/* Trust rating footer */}
-            <div className="taxi-up t-d5 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-orange-200/50 pt-5">
-              <div className="flex items-center gap-2">
-                <div className="flex gap-[1px]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={12} className="fill-amber-500 text-amber-500" />
-                  ))}
-                </div>
-                <span className="text-sm font-bold text-[#2d1b10]">4.9 / 5</span>
-                <span className="text-xs text-[#8c674e]">(2,400+ trips completed)</span>
-              </div>
-              <div className="hidden h-4 w-px bg-orange-200/60 sm:block" />
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5f4535]">
-                <Clock size={13} className="text-orange-500" />
-                Airport pick-up guarantee
-              </div>
-            </div>
-          </div>
+                      </div>
 
           {/* RIGHT COLUMN: Interactive Dashboard Widget */}
           <div className="taxi-up t-d2 relative w-full lg:min-h-[500px] flex flex-col">
-            <div className="w-full h-[515px] rounded-2xl border border-white/60 bg-white/70 shadow-[0_20px_50px_rgba(234,88,12,0.12)] backdrop-blur-lg flex flex-col overflow-hidden">
+            <div className="flex h-[515px] w-full flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white">
               
               {/* Tab Navigation Headers */}
-              <div className="flex border-b border-orange-100 bg-orange-50/50">
+              <div className="flex border-b border-[#e6e3dc] bg-[#f8f7f4]">
                 <button
                   onClick={() => setActiveTab("calc")}
                   className={`flex-1 py-3.5 px-3 flex items-center justify-center gap-2 text-xs font-bold transition-all border-b-2 cursor-pointer ${
-                    activeTab === "calc" 
-                      ? "border-orange-500 text-orange-950 bg-white" 
-                      : "border-transparent text-gray-500 hover:text-orange-800"
+ activeTab === "calc" 
+                      ? "border-[#ff5b00] text-[#1a1a1a] bg-white" 
+                      : "border-transparent text-[#63687a] hover:text-[#1a1a1a]"
                   }`}
                 >
                   <Calculator size={14} />
@@ -417,9 +385,9 @@ Please confirm availability and final pricing.`;
                 <button
                   onClick={() => setActiveTab("map")}
                   className={`flex-1 py-3.5 px-3 flex items-center justify-center gap-2 text-xs font-bold transition-all border-b-2 cursor-pointer ${
-                    activeTab === "map" 
-                      ? "border-orange-500 text-orange-950 bg-white" 
-                      : "border-transparent text-gray-500 hover:text-orange-800"
+ activeTab === "map" 
+                      ? "border-[#ff5b00] text-[#1a1a1a] bg-white" 
+                      : "border-transparent text-[#63687a] hover:text-[#1a1a1a]"
                   }`}
                 >
                   <Map size={14} />
@@ -428,9 +396,9 @@ Please confirm availability and final pricing.`;
                 <button
                   onClick={() => setActiveTab("fleet")}
                   className={`flex-1 py-3.5 px-3 flex items-center justify-center gap-2 text-xs font-bold transition-all border-b-2 cursor-pointer ${
-                    activeTab === "fleet" 
-                      ? "border-orange-500 text-orange-950 bg-white" 
-                      : "border-transparent text-gray-500 hover:text-orange-800"
+ activeTab === "fleet" 
+                      ? "border-[#ff5b00] text-[#1a1a1a] bg-white" 
+                      : "border-transparent text-[#63687a] hover:text-[#1a1a1a]"
                   }`}
                 >
                   <Car size={14} />
@@ -459,7 +427,7 @@ Please confirm availability and final pricing.`;
                             <select
                               value={origin}
                               onChange={(e) => setOrigin(e.target.value)}
-                              className="w-full bg-white border border-orange-100 rounded-lg p-2.5 text-xs font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400 appearance-none shadow-xs"
+                              className="w-full bg-white border border-[#e6e3dc] rounded-lg p-2.5 text-xs font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400 appearance-none shadow-xs"
                             >
                               {CITY_OPTIONS.map(c => (
                                 <option key={c.value} value={c.value}>{c.label}</option>
@@ -476,7 +444,7 @@ Please confirm availability and final pricing.`;
                             <select
                               value={destination}
                               onChange={(e) => setDestination(e.target.value)}
-                              className="w-full bg-white border border-orange-100 rounded-lg p-2.5 text-xs font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400 appearance-none shadow-xs"
+                              className="w-full bg-white border border-[#e6e3dc] rounded-lg p-2.5 text-xs font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400 appearance-none shadow-xs"
                             >
                               {CITY_OPTIONS.map(c => (
                                 <option key={c.value} value={c.value}>{c.label}</option>
@@ -493,7 +461,7 @@ Please confirm availability and final pricing.`;
                             <select
                               value={selectedVehicle}
                               onChange={(e) => setSelectedVehicle(e.target.value)}
-                              className="w-full bg-white border border-orange-100 rounded-lg p-2.5 text-xs font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400 appearance-none shadow-xs"
+                              className="w-full bg-white border border-[#e6e3dc] rounded-lg p-2.5 text-xs font-semibold text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400 appearance-none shadow-xs"
                             >
                               {VEHICLE_OPTIONS.map(v => (
                                 <option key={v.value} value={v.value}>{v.label} — Max {v.seats} seats</option>
@@ -505,14 +473,14 @@ Please confirm availability and final pricing.`;
                       </div>
 
                       {/* Journey Type Toggle */}
-                      <div className="flex items-center justify-between bg-orange-50/50 p-2.5 rounded-lg border border-orange-100/50 mt-1">
+                      <div className="flex items-center justify-between bg-[#f8f7f4] p-2.5 rounded-lg border border-[#e6e3dc] mt-1">
                         <span className="text-xs font-bold text-orange-950">Journey Booking Type</span>
-                        <div className="flex items-center bg-white border border-orange-100 rounded-md p-0.5 shadow-inner">
+                        <div className="flex items-center bg-white border border-[#e6e3dc] rounded-md p-0.5 shadow-inner">
                           <button
                             type="button"
                             onClick={() => setIsRoundTrip(false)}
                             className={`px-3 py-1 text-[11px] font-bold rounded transition-colors cursor-pointer ${
-                              !isRoundTrip ? "bg-orange-500 text-white" : "text-gray-600 hover:text-orange-800"
+ !isRoundTrip ? "bg-orange-500 text-white" : "text-gray-600 hover:text-orange-800"
                             }`}
                           >
                             One Way
@@ -521,7 +489,7 @@ Please confirm availability and final pricing.`;
                             type="button"
                             onClick={() => setIsRoundTrip(true)}
                             className={`px-3 py-1 text-[11px] font-bold rounded transition-colors cursor-pointer ${
-                              isRoundTrip ? "bg-orange-500 text-white" : "text-gray-600 hover:text-orange-800"
+ isRoundTrip ? "bg-orange-500 text-white" : "text-gray-600 hover:text-orange-800"
                             }`}
                           >
                             Round Trip
@@ -530,12 +498,12 @@ Please confirm availability and final pricing.`;
                       </div>
 
                       {/* Estimates Output Panel */}
-                      <div className="mt-3.5 bg-gradient-to-br from-orange-50/65 to-amber-50/60 rounded-xl p-4 border border-orange-100/70 shadow-inner flex flex-col justify-center h-[115px]">
+                      <div className="mt-3.5 bg-[#f8f7f4] rounded-xl p-4 border border-[#e6e3dc] shadow-inner flex flex-col justify-center h-[115px]">
                         <div className="flex justify-between items-baseline mb-2">
-                          <span className="text-[11px] font-bold text-[#8c674e] uppercase tracking-wider">Estimated Base Fare</span>
+                          <span className="text-[11px] font-bold text-[#63687a] uppercase tracking-wider">Estimated Base Fare</span>
                           <span className="text-2xl font-black text-orange-600">₹{calcResult.fare.toLocaleString()}</span>
                         </div>
-                        <div className="flex items-center gap-3.5 text-xs text-[#5f4535] font-semibold border-t border-orange-200/40 pt-2 mb-1.5">
+                        <div className="flex items-center gap-3.5 text-xs text-[#1a2b49] font-semibold border-t border-[#e6e3dc] pt-2 mb-1.5">
                           <div className="flex items-center gap-1">
                             <Navigation size={13} className="text-orange-500 rotate-45" />
                             <span>{calcResult.distance}</span>
@@ -563,7 +531,7 @@ Please confirm availability and final pricing.`;
                         </a>
                         <button
                           onClick={() => setIsOpen(true)}
-                          className="flex-1 py-3 px-3 text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:shadow-md rounded-xl flex items-center justify-center gap-1 cursor-pointer shadow-xs transition-transform hover:-translate-y-0.5 font-dm"
+                          className="flex-1 py-3 px-3 text-xs font-bold text-white bg-[#ff5b00] hover:shadow-md rounded-xl flex items-center justify-center gap-1 cursor-pointer shadow-xs transition-transform hover:-translate-y-0.5 font-dm"
                         >
                           <span>Request Callback</span>
                           <ChevronRight size={13} />
@@ -582,12 +550,12 @@ Please confirm availability and final pricing.`;
                       className="flex-1 flex flex-col justify-between animate-fade-in"
                     >
                       {/* Animated Map Panel */}
-                      <div className="relative w-full h-[260px] bg-slate-50 border border-orange-100 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
+                      <div className="relative w-full h-[260px] bg-slate-50 border border-[#e6e3dc] rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
                         <svg className="h-full w-full" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
                           <defs>
                             <linearGradient id="mapRoadGrad" x1="0" y1="0" x2="1" y2="0">
-                              <stop offset="0" stopColor="#EA580C" />
-                              <stop offset="1" stopColor="#F59E0B" />
+                              <stop offset="0" stopColor="#ff5b00" />
+                              <stop offset="1" stopColor="#ff8f4d" />
                             </linearGradient>
                           </defs>
 
@@ -601,7 +569,7 @@ Please confirm availability and final pricing.`;
                           {/* Road shadow */}
                           <path
                             d="M 55,235 C 130,290 230,285 320,205 S 470,80 545,110"
-                            stroke="#ffeada" strokeWidth="12" strokeLinecap="round" fill="none"
+                            stroke="#ffeadb" strokeWidth="12" strokeLinecap="round" fill="none"
                           />
                           {/* Road base */}
                           <path
@@ -621,9 +589,9 @@ Please confirm availability and final pricing.`;
                             onMouseLeave={() => setHoveredLocation(null)}
                             className="cursor-pointer"
                           >
-                            <circle cx="55" cy="235" r="18" fill="#EA580C" fillOpacity="0.1" className="glow-dot" />
-                            <circle cx="55" cy="235" r="7" fill="#EA580C" stroke="#fff" strokeWidth="1.5" />
-                            <text x="55" y="213" fill="#2d1b10" fontSize="13" fontWeight="900" textAnchor="middle" fontFamily="system-ui">Somnath</text>
+                            <circle cx="55" cy="235" r="18" fill="#ff5b00" fillOpacity="0.1" className="glow-dot" />
+                            <circle cx="55" cy="235" r="7" fill="#ff5b00" stroke="#fff" strokeWidth="1.5" />
+                            <text x="55" y="213" fill="#1a2b49" fontSize="13" fontWeight="900" textAnchor="middle" fontFamily="system-ui">Somnath</text>
                           </g>
 
                           {/* Porbandar Hotspot */}
@@ -632,9 +600,9 @@ Please confirm availability and final pricing.`;
                             onMouseLeave={() => setHoveredLocation(null)}
                             className="cursor-pointer"
                           >
-                            <circle cx="320" cy="205" r="16" fill="#f59e0b" fillOpacity="0.1" className="glow-dot" style={{ animationDelay: "-0.8s" }} />
-                            <circle cx="320" cy="205" r="6" fill="#f59e0b" stroke="#fff" strokeWidth="1.5" />
-                            <text x="320" y="228" fill="#7a5238" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui">Porbandar</text>
+                            <circle cx="320" cy="205" r="16" fill="#ff8f4d" fillOpacity="0.1" className="glow-dot" style={{ animationDelay: "-0.8s" }} />
+                            <circle cx="320" cy="205" r="6" fill="#ff8f4d" stroke="#fff" strokeWidth="1.5" />
+                            <text x="320" y="228" fill="#63687a" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui">Porbandar</text>
                           </g>
 
                           {/* Dwarka Hotspot */}
@@ -643,9 +611,9 @@ Please confirm availability and final pricing.`;
                             onMouseLeave={() => setHoveredLocation(null)}
                             className="cursor-pointer"
                           >
-                            <circle cx="545" cy="110" r="18" fill="#EA580C" fillOpacity="0.1" className="glow-dot" style={{ animationDelay: "-1.6s" }} />
-                            <circle cx="545" cy="110" r="7" fill="#EA580C" stroke="#fff" strokeWidth="1.5" />
-                            <text x="545" y="88" fill="#2d1b10" fontSize="13" fontWeight="900" textAnchor="middle" fontFamily="system-ui">Dwarka</text>
+                            <circle cx="545" cy="110" r="18" fill="#ff5b00" fillOpacity="0.1" className="glow-dot" style={{ animationDelay: "-1.6s" }} />
+                            <circle cx="545" cy="110" r="7" fill="#ff5b00" stroke="#fff" strokeWidth="1.5" />
+                            <text x="545" y="88" fill="#1a2b49" fontSize="13" fontWeight="900" textAnchor="middle" fontFamily="system-ui">Dwarka</text>
                           </g>
 
                           {/* Animated Cab */}
@@ -653,56 +621,56 @@ Please confirm availability and final pricing.`;
                             <g transform="scale(1.5)">
                               <circle cx="-5" cy="3" r="2.2" fill="#1e293b" />
                               <circle cx="5" cy="3" r="2.2" fill="#1e293b" />
-                              <path d="M -9,1 C -9,-1 -7,-2 -5,-2 H 3 C 5,-2 7,-1 8,1 H 9 V 3 H -9 Z" fill="#EA580C" />
-                              <path d="M -6,-2 C -6,-5 -4,-5.5 -2,-5.5 H 1 C 3,-5.5 4,-5 4,-2 Z" fill="#fb923c" />
+                              <path d="M -9,1 C -9,-1 -7,-2 -5,-2 H 3 C 5,-2 7,-1 8,1 H 9 V 3 H -9 Z" fill="#ff5b00" />
+                              <path d="M -6,-2 C -6,-5 -4,-5.5 -2,-5.5 H 1 C 3,-5.5 4,-5 4,-2 Z" fill="#ff5b00" />
                               <path d="M -4,-3 H -1 V -4.5 C -2.5,-4.5 -4,-4 -4,-3 Z" fill="#f8fafc" />
                               <path d="M 0.5,-3 H 2.5 C 2.5,-4 1.5,-4.5 0.5,-4.5 Z" fill="#f8fafc" />
-                              <rect x="-1" y="-7.5" width="2" height="1.5" fill="#f59e0b" rx="0.3" />
+                              <rect x="-1" y="-7.5" width="2" height="1.5" fill="#ff8f4d" rx="0.3" />
                             </g>
                           </g>
                         </svg>
 
                         {/* Quick guidance floating tooltip */}
-                        <div className="absolute top-2 right-2 text-[9px] font-bold text-orange-900 bg-orange-100/90 border border-orange-200 px-2 py-0.5 rounded shadow-sm">
+                        <div className="absolute top-2 right-2 text-[9px] font-bold text-orange-900 bg-orange-100/90 border border-[#e6e3dc] px-2 py-0.5 rounded shadow-sm">
                           Hover points for details
                         </div>
                       </div>
 
                       {/* Tooltip Description Panel */}
-                      <div className="mt-3 bg-orange-50/50 border border-orange-100 rounded-xl p-3 flex-1 flex flex-col justify-center h-[130px]">
+                      <div className="mt-3 bg-[#f8f7f4] border border-[#e6e3dc] rounded-xl p-3 flex-1 flex flex-col justify-center h-[130px]">
                         {hoveredLocation === "somnath" && (
                           <div>
-                            <h4 className="text-xs font-extrabold text-[#2d1b10] flex items-center gap-1.5">
+                            <h4 className="text-xs font-extrabold text-[#1a2b49] flex items-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span> Somnath Pilgrim Center
                             </h4>
-                            <p className="text-[11px] text-[#5f4535] mt-1 leading-relaxed">
+                            <p className="text-[11px] text-[#1a2b49] mt-1 leading-relaxed">
                               Famous for the first of twelve Jyotirlinga temples. Anchors the southern end of the Saurashtra coastal pilgrimage corridor.
                             </p>
                           </div>
                         )}
                         {hoveredLocation === "porbandar" && (
                           <div>
-                            <h4 className="text-xs font-extrabold text-[#2d1b10] flex items-center gap-1.5">
+                            <h4 className="text-xs font-extrabold text-[#1a2b49] flex items-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Porbandar (Midway Stop)
                             </h4>
-                            <p className="text-[11px] text-[#5f4535] mt-1 leading-relaxed">
+                            <p className="text-[11px] text-[#1a2b49] mt-1 leading-relaxed">
                               Perfect rest-stop located midway (130km from Somnath, 105km to Dwarka). Tour highlights include Sudama Mandir and Kirti Mandir.
                             </p>
                           </div>
                         )}
                         {hoveredLocation === "dwarka" && (
                           <div>
-                            <h4 className="text-xs font-extrabold text-[#2d1b10] flex items-center gap-1.5">
+                            <h4 className="text-xs font-extrabold text-[#1a2b49] flex items-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span> Dwarka Devbhumi
                             </h4>
-                            <p className="text-[11px] text-[#5f4535] mt-1 leading-relaxed">
+                            <p className="text-[11px] text-[#1a2b49] mt-1 leading-relaxed">
                               Kingdom of Lord Krishna, home to the sacred Dwarkadhish Temple. Gateway to Bet Dwarka island, Nageshwar, and Rukmini Devi temple.
                             </p>
                           </div>
                         )}
                         {!hoveredLocation && (
                           <div className="text-center py-2">
-                            <h4 className="text-xs font-extrabold text-[#8c674e] flex items-center justify-center gap-1">
+                            <h4 className="text-xs font-extrabold text-[#63687a] flex items-center justify-center gap-1">
                               <Info size={13} className="text-orange-400" />
                               Saurashtra Highway Corridor
                             </h4>
@@ -734,7 +702,7 @@ Please confirm availability and final pricing.`;
                               setActiveTab("calc");
                             }}
                             className={`flex border rounded-xl overflow-hidden hover:border-orange-400 transition-colors cursor-pointer bg-white ${
-                              selectedVehicle === veh.value ? "border-orange-400 shadow-xs" : "border-orange-100"
+ selectedVehicle === veh.value ? "border-orange-400 shadow-xs" : "border-[#e6e3dc]"
                             }`}
                           >
                             {/* Photo Thumbnail */}
@@ -772,12 +740,12 @@ Please confirm availability and final pricing.`;
                       </div>
 
                       {/* Small trust band */}
-                      <div className="mt-4 bg-orange-50/50 border border-orange-100/50 rounded-xl p-3 flex items-center gap-3.5">
+                      <div className="mt-4 bg-[#f8f7f4] border border-[#e6e3dc] rounded-xl p-3 flex items-center gap-3.5">
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
                           <ShieldCheck size={14} />
                         </span>
                         <div className="leading-tight">
-                          <p className="text-[11px] font-bold text-[#2d1b10]">All-inclusive Pilgrimage Circuit Rates</p>
+                          <p className="text-[11px] font-bold text-[#1a2b49]">All-inclusive Pilgrimage Circuit Rates</p>
                           <p className="text-[9.5px] text-gray-500">Chauffeur allowance & driver food costs are fully covered.</p>
                         </div>
                       </div>
@@ -787,12 +755,12 @@ Please confirm availability and final pricing.`;
               </div>
 
               {/* Bottom features strip */}
-              <div className="bg-orange-50/40 border-t border-orange-100 p-3.5 grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-[#8c674e] uppercase tracking-wider">
+              <div className="bg-[#f8f7f4] border-t border-[#e6e3dc] p-3.5 grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-[#63687a] uppercase tracking-wider">
                 <div className="flex items-center justify-center gap-1">
                   <ShieldCheck size={12} className="text-orange-500" />
                   <span>GPS Tracking</span>
                 </div>
-                <div className="flex items-center justify-center gap-1 border-x border-orange-100">
+                <div className="flex items-center justify-center gap-1 border-x border-[#e6e3dc]">
                   <UserCheck size={12} className="text-orange-500" />
                   <span>AC Comfort</span>
                 </div>
@@ -805,15 +773,6 @@ Please confirm availability and final pricing.`;
             </div>
           </div>
 
-        </div>
-
-        {/* Wavy transition divider to white page body */}
-        <div className="relative z-10 -mb-px w-full pointer-events-none select-none" aria-hidden="true">
-          <svg viewBox="0 0 1440 110" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="block h-[50px] w-full sm:h-[70px] lg:h-[90px]">
-            <path d="M0,25 C180,85 360,5 540,45 C720,85 900,15 1080,55 C1200,80 1340,35 1440,50 L1440,110 L0,110 Z" fill="rgba(234,88,12,0.04)" />
-            <path d="M0,50 C120,15 300,75 480,53 C660,31 840,77 1020,57 C1160,41 1320,70 1440,60 L1440,110 L0,110 Z" fill="rgba(251,146,60,0.06)" />
-            <path d="M0,70 C200,35 380,93 560,73 C740,53 920,90 1100,75 C1240,63 1360,80 1440,73 L1440,110 L0,110 Z" fill="white" />
-          </svg>
         </div>
 
       </section>

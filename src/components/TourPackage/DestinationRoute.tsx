@@ -35,7 +35,7 @@ export default function DestinationRoute({
   return (
     // w-full — matches the itinerary bar and trip highlights above/below
     <div className="w-full px-6">
-      <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-sm">
 
         {/* ── HEADER / TOGGLE ─────────────────────────────────────── */}
         <button
@@ -75,14 +75,14 @@ export default function DestinationRoute({
         {/* ── TIMELINE ──────────────────────────────────────────────── */}
         <div
           className={`overflow-hidden transition-all duration-300 ease-in-out ${
-            open ? "max-h-[600px]" : "max-h-0"
+ open ? "max-h-[600px]" : "max-h-0"
           }`}
         >
-          <div className="border-t border-orange-50 px-5 py-5">
+          <div className="border-t border-[#e6e3dc] px-5 py-5">
             <div className="relative">
 
               {/* Vertical gradient line */}
-              <div className="absolute left-[14px] top-3 bottom-3 w-[2px] rounded-full bg-gradient-to-b from-orange-500 via-orange-300 to-orange-100" />
+              <div className="absolute left-[14px] top-3 bottom-3 w-[2px] rounded-full bg-[#ff5b00]" />
 
               <ol className="space-y-0">
                 {stops.map((stop, idx) => {
@@ -100,9 +100,9 @@ export default function DestinationRoute({
                         {!isMid ? (
                           <div
                             className={`h-[14px] w-[14px] rounded-full border-2 border-white shadow-sm ring-1 ${
-                              isFirst
+ isFirst
                                 ? "bg-orange-500 ring-orange-300"
-                                : "bg-orange-400 ring-orange-200"
+                                : "bg-orange-400 ring-[#e6e3dc]"
                             }`}
                           />
                         ) : (
@@ -119,7 +119,7 @@ export default function DestinationRoute({
                         )}
                         <p
                           className={`truncate text-sm font-medium ${
-                            isFirst
+ isFirst
                               ? "text-gray-900"
                               : isLast
                               ? "text-orange-600"
@@ -143,7 +143,7 @@ export default function DestinationRoute({
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-between border-t border-orange-50 bg-orange-50/50 px-5 py-3">
+          <div className="flex items-center justify-between border-t border-[#e6e3dc] bg-[#f8f7f4] px-5 py-3">
             <p className="text-[11px] text-orange-400">
               {routeData.segments.length} segment{routeData.segments.length !== 1 ? "s" : ""}
             </p>

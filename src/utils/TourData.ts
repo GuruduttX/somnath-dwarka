@@ -74,12 +74,13 @@ export type TourCardData = Pick<
 
 const packagePath = (slug: string) => `/somnath-dwarka-tour-package/${slug}/`;
 
+// Somnath and Dwarka photos only: the old pool mixed in stock shots of
+// other places (the Golden Temple, Mysore Palace).
 const FALLBACK_IMAGES = [
-  "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?w=900&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1588416936097-41850ab3d86d?w=500&q=75&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=75&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&q=75&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=500&q=75&auto=format&fit=crop",
+  "/images/home/SomnathLongImage.webp",
+  "/images/home/DwarikaLongImage.webp",
+  "/images/home/HomeHero.webp",
+  "/images/home/somnath-cta.webp",
 ];
 
 const includedWhenTrue = (pkg: AdminPackageRecord) => [

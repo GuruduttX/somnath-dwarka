@@ -23,11 +23,11 @@ export default function PackageFaqSection({
 
         {/* Header */}
         <div className="mb-8 md:mb-10">
-          <div className="inline-flex items-center gap-1.5 bg-orange-50 border border-orange-200 rounded-full px-3 py-1 text-[11px] font-medium text-orange-700 uppercase tracking-wider mb-4">
+          <div className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             <HelpCircle className="w-3 h-3" />
             Got questions?
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 leading-tight">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
             Frequently asked questions
           </h2>
           <p className="mt-3 text-gray-500 text-sm sm:text-base leading-relaxed max-w-2xl">
@@ -43,10 +43,10 @@ export default function PackageFaqSection({
             return (
               <div
                 key={i}
-                className={`rounded-2xl border overflow-hidden transition-colors duration-200 ${
-                  isOpen
+                className={`rounded-xl border overflow-hidden transition-colors duration-200 ${
+ isOpen
                     ? "border-orange-400 bg-white"
-                    : "border-orange-100 bg-white hover:border-orange-200"
+                    : "border-[#e6e3dc] bg-white hover:border-[#e6e3dc]"
                 }`}
               >
                 {/* Question row */}
@@ -61,14 +61,14 @@ export default function PackageFaqSection({
 
                   <span
                     className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center border transition-all duration-300 ${
-                      isOpen
+ isOpen
                         ? "bg-orange-500 border-orange-500"
-                        : "bg-orange-50 border-orange-200"
+                        : "bg-orange-50 border-[#e6e3dc]"
                     }`}
                   >
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-white" : "text-orange-500"
+ isOpen ? "rotate-180 text-white" : "text-orange-500"
                       }`}
                     />
                   </span>
@@ -77,7 +77,7 @@ export default function PackageFaqSection({
                 {/* Answer panel */}
                 <div
                   className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+ isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
                 >
                   <div className="overflow-hidden">
@@ -85,7 +85,7 @@ export default function PackageFaqSection({
                       <p className="text-[11px] font-medium text-orange-400 tracking-wide mb-2">
                         {String(i + 1).padStart(2, "0")}
                       </p>
-                      <p className="text-gray-600 text-sm sm:text-[15px] leading-relaxed border-l-2 border-orange-200 pl-4">
+                      <p className="text-gray-600 text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#e6e3dc] pl-4">
                         {faq.answer}
                       </p>
                     </div>

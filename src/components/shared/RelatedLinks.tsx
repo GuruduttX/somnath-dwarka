@@ -3,6 +3,7 @@ import Image from "@/src/components/shared/Img";
 import { ArrowUpRight } from "lucide-react";
 import { FLEET_IMAGE } from "@/src/config/fleetImages";
 import { canonicalPath } from "@/src/lib/links";
+import { r2Url } from "@/src/lib/imageHost";
 
 export type RelatedLink = {
   target: string;
@@ -24,15 +25,24 @@ const TYPE_LABEL: Record<NonNullable<RelatedLink["type"]>, string> = {
  * branch points at a file in /public or a fleet photo on R2, so the
  * thumbnails always load (no broken images).
  */
-function linkImage(target: string): string {
+export function linkImage(target: string): string {
   const t = target.toLowerCase();
+  const dest = (name: string) => r2Url(`somnath-dwarka/destinations/${name}.webp`);
+  if (t.includes("kutch") || t.includes("rann")) return dest("kutch");
+  if (t.includes("palitana") || t.includes("jain")) return dest("palitana");
+  if (t.includes("diu")) return dest("diu");
+  if (t.includes("saputara")) return dest("saputara");
+  if (t.includes("porbandar")) return dest("porbandar");
+  if (t.includes("ambaji")) return dest("ambaji");
+  if (t.includes("ahmedabad") || t.includes("heritage")) return dest("ahmedabad");
   if (t.includes("taxi") || t.includes("cab")) return FLEET_IMAGE.ertiga;
   if (t.includes("statue") || t.includes("unity")) return "/images/home/StatueOfUnity.webp";
-  if (t.includes("gir")) return "/images/gir/gir-hero.webp";
+  // Junagadh-Girnar before Gir: "junagadh-girnar" contains "gir".
   if (t.includes("junagadh") || t.includes("girnar")) return "/images/junagadh-girnar/junagadh-girnar-hero.webp";
+  if (t.includes("gir")) return "/images/gir/gir-hero.webp";
   if (t.includes("festival")) return "/images/festivals/festival-hero.webp";
   if (t.includes("hotel")) return "/images/hotels/hero.webp";
-  if (t.includes("somnath") && t.includes("dwarka")) return "/images/CTA.webp";
+  if (t.includes("somnath") && t.includes("dwarka")) return "/images/home/HomeHero.webp";
   if (t.includes("somnath")) return "/images/home/SomnathLongImage.webp";
   if (t.includes("dwarka")) return "/images/home/DwarikaLongImage.webp";
   return "/images/CTA.webp";
@@ -52,51 +62,32 @@ export default function RelatedLinks({
 }) {
   if (!links?.length) return null;
   return (
-    <nav
-      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8"
-      aria-labelledby="related-heading"
-    >
-      <div className="mb-6 flex items-center gap-3">
-        <span className="h-6 w-1.5 rounded-full bg-gradient-to-b from-orange-500 to-amber-400" />
-        <h2 id="related-heading" className="text-2xl font-bold text-gray-900">
-          {heading}
-        </h2>
-      </div>
-
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <nav className="mx-auto w-full max-w-[1280px] px-4 py-10 md:px-6 md:py-12" aria-labelledby="related-heading">
+      <h2 id="related-heading" className="mb-5 text-[20px] font-[860] leading-[26px] tracking-[-0.01em] text-[#1a1a1a] md:text-[24px] md:leading-[30px]">
+        {heading}
+      </h2>
+      {/* EMI "explore more" cards: photo on top, type eyebrow, bold title. */}
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
         {links.map((l) => {
           const label = TYPE_LABEL[l.type ?? "spoke"];
           return (
-            <li key={l.target + l.anchor} className="group">
+            <li key={l.target + l.anchor}>
               <Link
                 href={canonicalPath(l.target)}
-                className="flex h-full items-stretch gap-4 overflow-hidden rounded-2xl border border-orange-100/80 bg-white p-3 shadow-[0_10px_40px_rgba(15,23,42,0.05)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-orange-200 group-hover:shadow-[0_16px_50px_rgba(234,88,12,0.10)]"
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-shadow hover:shadow-[0_10px_28px_rgba(26,43,73,0.12)]"
               >
-                {/* Photo thumbnail */}
-                <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl bg-orange-50">
-                  <Image
-                    src={linkImage(l.target)}
-                    alt=""
-                    fill
-                    sizes="72px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+                <span className="relative block aspect-[16/9] overflow-hidden bg-[#f5f3ef]">
+                  <Image src={linkImage(l.target)} alt="" fill sizes="(max-width: 640px) 50vw, 300px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 </span>
-
-                <span className="flex min-w-0 flex-1 flex-col justify-center py-0.5">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-orange-400">
-                    {label}
-                  </span>
-                  <span className="mt-0.5 block font-semibold capitalize leading-snug text-gray-800">
+                <span className="flex flex-1 flex-col p-3">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#63687a]">{label}</span>
+                  <span className="mt-1 line-clamp-2 text-[15px] font-extrabold leading-[20px] text-[#1a2b49] first-letter:uppercase group-hover:underline">
                     {l.anchor}
                   </span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-2 text-[13px] font-bold text-[#1a1a1a]">
+                    Open <ArrowUpRight size={14} aria-hidden="true" />
+                  </span>
                 </span>
-
-                <ArrowUpRight
-                  size={18}
-                  className="mt-1 shrink-0 self-start text-gray-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-500"
-                />
               </Link>
             </li>
           );

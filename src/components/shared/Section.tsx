@@ -20,8 +20,10 @@ export default function Section({
   full?: boolean;
 }) {
   const width = full
-    ? "w-full px-4 sm:px-8 lg:px-16 xl:px-24"
-    : `${wide ? "max-w-7xl" : "max-w-5xl"} px-4 sm:px-6 lg:px-8`;
+    ? "mx-auto w-full max-w-[1280px] px-4 md:px-6"
+    : "max-w-[1280px] px-4 md:px-6";
+  // EMI grid: every section starts on the same 1280px left edge; prose-width
+  // sections keep a readable ~880px column inside it instead of being centred.
 
   return (
     <section
@@ -30,11 +32,11 @@ export default function Section({
       aria-labelledby={id ? `${id}-h` : undefined}
     >
       {title ? (
-        <h2 id={id ? `${id}-h` : undefined} className="text-2xl font-bold text-gray-900 mb-4">
+        <h2 id={id ? `${id}-h` : undefined} className="mb-4 text-[20px] font-[860] leading-[26px] tracking-[-0.01em] text-[#1a1a1a] md:text-[24px] md:leading-[30px]">
           {title}
         </h2>
       ) : null}
-      {children}
+      {full || wide ? children : <div className="max-w-[880px]">{children}</div>}
     </section>
   );
 }

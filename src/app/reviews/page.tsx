@@ -28,8 +28,8 @@ export default async function ReviewsPage() {
   const [c, reviews] = await Promise.all([getPageContent(REVIEWS_PAGE), getDataset(REVIEWS_DATASET)]);
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Reviews & Testimonials", path: PATH }]}>
-      <div className="max-w-5xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">
           {c.h1}
         </h1>
         <AnswerFirst>
@@ -41,7 +41,7 @@ export default async function ReviewsPage() {
           {c.badges.map((badge, i) => {
             const Icon = BADGE_ICONS[i % BADGE_ICONS.length];
             return (
-              <div key={badge.title} className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/50 p-4">
+              <div key={badge.title} className="flex items-center gap-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-4">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-orange-600 shrink-0">
                   <Icon size={20} />
                 </span>
@@ -61,7 +61,7 @@ export default async function ReviewsPage() {
           {reviews.map((r) => (
             <div
               key={r.slug}
-              className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm hover:shadow-md transition relative overflow-hidden"
+              className="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-sm hover:shadow-md transition relative overflow-hidden"
             >
               <div className="absolute top-4 right-4 text-orange-200">
                 <Quote size={36} />
@@ -80,7 +80,7 @@ export default async function ReviewsPage() {
                   <h4 className="font-bold text-gray-900 text-sm">{r.name}</h4>
                   <p className="text-xs text-gray-500">{r.location}</p>
                 </div>
-                <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-700 border border-orange-100">
+                <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-700 border border-[#e6e3dc]">
                   {r.trip}
                 </span>
               </div>

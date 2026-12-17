@@ -15,11 +15,11 @@ export default function FAQSection({faqs} : {faqs : IFAQ[]}) {
       <div className="max-w-4xl mx-auto">
 
         {/* Heading */}
-        <div className="text-center mb-5 md:mb-12">
-          <h2 className="text-2xl -mt-4 md:text-4xl font-bold text-gray-900">
+        <div className="mb-5 md:mb-12">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] -mt-4">
             Frequently Asked Questions
           </h2>
-          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-amber-500 to-orange-400"></div>
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-[#ff5b00]"></div>
         </div>
 
         {/* FAQ List */}
@@ -31,8 +31,8 @@ export default function FAQSection({faqs} : {faqs : IFAQ[]}) {
               <div
                 key={index}
                 className={`border rounded-xl transition-all duration-300 ${
-                  isActive
-                    ? "border-amber-500 shadow-md shadow-amber-100"
+ isActive
+                    ? "border-orange-500 shadow-md "
                     : "border-gray-200"
                 }`}
               >
@@ -48,7 +48,7 @@ export default function FAQSection({faqs} : {faqs : IFAQ[]}) {
                   {/* Plus Icon */}
                   <span
                     className={`text-amber-600 text-xl font-bold transition-transform duration-300 ${
-                      isActive ? "rotate-45" : ""
+ isActive ? "rotate-45" : ""
                     }`}
                   >
                     +
@@ -58,7 +58,7 @@ export default function FAQSection({faqs} : {faqs : IFAQ[]}) {
                 {/* Answer */}
                 <div
                   className={`grid transition-all duration-300 ease-in-out ${
-                    isActive
+ isActive
                       ? "grid-rows-[1fr] opacity-100"
                       : "grid-rows-[0fr] opacity-0"
                   }`}

@@ -41,19 +41,19 @@ export default async function HotelHubPage() {
 
       {/* ── Quick answer ── */}
       <div className="bg-white">
-        <div className="mx-auto max-w-4xl px-4 pt-12 text-center sm:pt-14">
-          <p className="text-[15px] leading-[1.8] text-[#6b4c38] sm:text-base">{C.quickAnswer}</p>
+        <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto pt-12 sm:pt-14">
+          <p className="text-[15px] leading-[1.8] text-[#63687a] sm:text-base">{C.quickAnswer}</p>
         </div>
       </div>
 
       {/* ── At a glance ── */}
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
-        <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
+        <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 sm:p-8">
           <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {C.atAGlance.map((f) => (
               <div
                 key={f.label}
-                className="rounded-xl border border-orange-100/60 bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
+                className="rounded-xl border border-[#e6e3dc] bg-gradient-to-r from-orange-50/30 via-white to-transparent p-4"
               >
                 <dt className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{f.label}</dt>
                 <dd className="mt-1.5 text-sm font-semibold text-slate-800 leading-snug">{f.value}</dd>
@@ -67,18 +67,18 @@ export default async function HotelHubPage() {
       {/* ── CITY CARDS ── */}
       <div className="relative overflow-hidden bg-gradient-to-b from-orange-50/60 via-white to-amber-50/40">
         {/* soft decorative glow behind glass cards */}
-        <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-orange-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-amber-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-orange-200/40 hidden" />
+        <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-amber-200/40 hidden" />
         <div className="relative mx-auto max-w-[1600px] px-4 pt-14 sm:px-6 sm:pt-16 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-orange-700">
+          <div className="max-w-2xl">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Sparkles size={14} />
               {C.citySection.badge}
             </span>
-            <h2 className="mt-5 text-3xl font-black leading-[1.1] tracking-[-0.02em] text-[#111827] sm:text-4xl">
-              {C.citySection.headingStart} <span className="text-orange-500">{C.citySection.headingHighlight}</span>
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-5">
+              {C.citySection.headingStart} <span className="text-[#63687a]">{C.citySection.headingHighlight}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500 sm:text-base">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500 sm:text-base">
               {C.citySection.intro}
             </p>
           </div>

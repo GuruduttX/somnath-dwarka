@@ -30,7 +30,7 @@ export default function PackageHero({ PackageData }: any) {
           {/* MOBILE mosaic */}
           <div className="lg:hidden flex flex-col gap-2">
             {/* Hero */}
-            <div className="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden">
+            <div className="relative w-full h-[260px] sm:h-[320px] rounded-xl overflow-hidden">
               <Image
                 src={PackageData.heroImage?.image}
                 alt={PackageData.heroImage?.alt}
@@ -76,7 +76,7 @@ export default function PackageHero({ PackageData }: any) {
           <div className="hidden lg:grid grid-cols-5 gap-3" style={{ gridTemplateRows: "240px 220px" }}>
 
             {/* Hero — spans 3 cols & 2 rows */}
-            <div className="relative col-span-3 row-span-2 rounded-2xl overflow-hidden group">
+            <div className="relative col-span-3 row-span-2 rounded-xl overflow-hidden group">
               <Image
                 src={PackageData.heroImage?.image}
                 alt={PackageData.heroImage?.alt}
@@ -105,7 +105,7 @@ export default function PackageHero({ PackageData }: any) {
             </div>
 
             {/* child 1 — top col 4 */}
-            <div className="relative rounded-2xl overflow-hidden group">
+            <div className="relative rounded-xl overflow-hidden group">
               <Image
                 src={PackageData.childImages?.[0]?.image}
                 alt={PackageData.childImages?.[0]?.alt}
@@ -119,7 +119,7 @@ export default function PackageHero({ PackageData }: any) {
             </div>
 
             {/* child 2 — top col 5 */}
-            <div className="relative rounded-2xl overflow-hidden group">
+            <div className="relative rounded-xl overflow-hidden group">
               <Image
                 src={PackageData.childImages?.[1]?.image}
                 alt={PackageData.childImages?.[1]?.alt}
@@ -133,7 +133,7 @@ export default function PackageHero({ PackageData }: any) {
             </div>
 
             {/* child 3 — bottom col 4 */}
-            <div className="relative rounded-2xl overflow-hidden group">
+            <div className="relative rounded-xl overflow-hidden group">
               <Image
                 src={PackageData.childImages?.[2]?.image}
                 alt={PackageData.childImages?.[2]?.alt}
@@ -144,7 +144,7 @@ export default function PackageHero({ PackageData }: any) {
             </div>
 
             {/* child 4 — bottom col 5 */}
-            <div className="relative rounded-2xl overflow-hidden group">
+            <div className="relative rounded-xl overflow-hidden group">
               <Image
                 src={PackageData.childImages?.[3]?.image}
                 alt={PackageData.childImages?.[3]?.alt}
@@ -157,7 +157,7 @@ export default function PackageHero({ PackageData }: any) {
           </div>
 
           {/* ── Quick Fact Strip ── */}
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 divide-x divide-orange-100 border border-orange-100 rounded-2xl overflow-hidden bg-white">
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#eeece8] border border-[#e6e3dc] rounded-xl overflow-hidden bg-white">
             {[
               { icon: <Clock size={16} />, label: "Duration", value: PackageData.duration },
               { icon: <span className="text-base">✦</span>, label: "Category", value: PackageData.category },
@@ -183,12 +183,12 @@ export default function PackageHero({ PackageData }: any) {
           </div>
 
           {/* ── Info Card ── */}
-          <div className="mt-4 bg-white rounded-3xl shadow-sm border border-orange-100 overflow-hidden">
+          <div className="mt-4 bg-white rounded-xl shadow-sm border border-[#e6e3dc] overflow-hidden">
 
             {/* Title block */}
-            <div className="p-5 sm:p-7 border-b border-orange-50">
+            <div className="p-5 sm:p-7 border-b border-[#e6e3dc]">
               {/* Category pill */}
-              <div className="inline-flex items-center gap-1.5 bg-orange-50 border border-orange-100 text-orange-700 text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              <div className="items-center gap-1.5 inline-flex mb-3 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
                 <span>✦</span> {PackageData.category}
               </div>
 
@@ -199,7 +199,7 @@ export default function PackageHero({ PackageData }: any) {
             </div>
 
             {/* Itinerary pills */}
-            <div className="px-5 sm:px-7 py-4 border-b border-orange-50">
+            <div className="px-5 sm:px-7 py-4 border-b border-[#e6e3dc]">
               <p className="text-[10px] uppercase tracking-widest text-orange-700 font-medium mb-3">Journey overview</p>
               <div className="flex gap-2 flex-wrap">
                 {PackageData.itinerary?.map((day: any) => (
@@ -217,7 +217,7 @@ export default function PackageHero({ PackageData }: any) {
             </div>
 
             {/* CTA block */}
-            <div className="p-4 sm:p-7 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white relative overflow-hidden">
+            <div className="p-4 sm:p-7 bg-[#ff5b00] text-white relative overflow-hidden">
               {/* Grid texture */}
               <div
                 className="absolute inset-0 pointer-events-none opacity-10"
@@ -227,8 +227,8 @@ export default function PackageHero({ PackageData }: any) {
                   backgroundSize: "32px 32px",
                 }}
               />
-              <div className="absolute -top-8 -left-8 w-32 h-32 bg-amber-400/30 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-orange-400/30 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-8 -left-8 w-32 h-32 bg-amber-400/30 rounded-full hidden pointer-events-none" />
+              <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-orange-400/30 rounded-full hidden pointer-events-none" />
 
               <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 

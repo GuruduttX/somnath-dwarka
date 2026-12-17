@@ -14,6 +14,7 @@ import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { PLAN_GUIDES_DATASET } from "@/src/lib/cms-groups/destinations";
 import { PLAN_PAGE } from "./content";
 import { rich } from "@/src/lib/pages/rich";
+import { PATH_REDIRECTS } from "@/src/config/structure";
 
 const PATH = "/plan/";
 /* Copy lives in ./content.ts and the guide cards in site_plan_guides; both are editable through the CMS. */
@@ -25,7 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PlanHubPage() {
-  const [c, journeys] = await Promise.all([getPageContent(PLAN_PAGE), getDataset(PLAN_GUIDES_DATASET)]);
+  const [c, allJourneys] = await Promise.all([getPageContent(PLAN_PAGE), getDataset(PLAN_GUIDES_DATASET)]);
+  // Plan pages folded into a guide or package (PATH_REDIRECTS) are not listed.
+  const journeys = allJourneys.filter((j) => !PATH_REDIRECTS[`/plan/${j.slug}/`]);
   return (
     <PageShell crumbs={[{ name: "Home", path: "/" }, { name: "Plan your trip", path: PATH }]} flushHero>
       <PlanHero copy={c.hero} />
@@ -33,15 +36,15 @@ export default async function PlanHubPage() {
       {/* ── Planning guides ── */}
       <div className="bg-white">
         <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-orange-700">
+          <div className="max-w-2xl">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Sparkles size={14} />
               {c.guides.eyebrow}
             </span>
-            <h2 className="mt-5 text-3xl font-black leading-[1.1] tracking-[-0.02em] text-[#111827] sm:text-4xl">
-              {c.guides.heading.before} <span className="text-orange-500">{c.guides.heading.highlight}</span>
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-5">
+              {c.guides.heading.before} <span className="text-[#63687a]">{c.guides.heading.highlight}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-500">
               {rich(c.guides.intro)}
             </p>
           </div>
@@ -60,8 +63,8 @@ export default async function PlanHubPage() {
       <CtaBand context={c.ctaContext} />
 
       {/* ── Related guides & services (Below CTA) ── */}
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <div className="border-t border-orange-100/60 pt-8">
+      <div className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-12">
+        <div className="border-t border-[#e6e3dc] pt-8">
           <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-4 flex items-center gap-1.5">
             <Sparkles size={11} className="text-orange-500" />
             <span>{c.relatedHeading}</span>
@@ -91,7 +94,7 @@ export default async function PlanHubPage() {
                 <li key={l.target + l.anchor}>
                   <Link
                     href={l.target}
-                    className="group flex h-full items-center gap-3 rounded-2xl border border-orange-100 bg-white p-4 shadow-[0_4px_20px_rgba(234,88,12,0.03)] transition-all duration-250 hover:-translate-y-0.5 hover:border-orange-250 hover:shadow-[0_12px_36px_rgba(234,88,12,0.08)]"
+                    className="group flex h-full items-center gap-3 rounded-xl border border-[#e6e3dc] bg-white p-4 transition-all duration-250 hover:-translate-y-0.5 hover:border-orange-250 "
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">
                       <Icon size={18} />
@@ -100,7 +103,7 @@ export default async function PlanHubPage() {
                       <span className="block text-[9.5px] font-bold uppercase tracking-wider text-orange-400">
                         {label}
                       </span>
-                      <span className="mt-1 block text-xs sm:text-sm font-extrabold text-[#2a1a10] capitalize line-clamp-2">
+                      <span className="mt-1 block text-xs sm:text-sm font-extrabold text-[#1a2b49] capitalize line-clamp-2">
                         {l.anchor}
                       </span>
                     </span>

@@ -20,7 +20,7 @@ export function HubVariants({ hub, variants }: { hub: string; variants?: Variant
           <li key={v.slug}>
             <Link
               href={`/${hub}/${v.slug}/`}
-              className="block h-full rounded-xl border border-orange-100 bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"
+              className="block h-full rounded-xl border border-[#e6e3dc] bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"
             >
               <span className="block font-semibold text-gray-900">{v.label}</span>
               {v.blurb ? (
@@ -162,7 +162,7 @@ export function ItineraryDays({
           .slice()
           .sort((a, b) => a.day - b.day)
           .map((d) => (
-            <li key={d.day} className="rounded-xl border border-orange-100 bg-white p-4">
+            <li key={d.day} className="rounded-xl border border-[#e6e3dc] bg-white p-4">
               <span className="text-xs font-semibold uppercase tracking-wide text-orange-600">
                 Day {d.day}
               </span>
@@ -228,10 +228,53 @@ export function TopPlaces({
           <li key={p.slug}>
             <Link
               href={`/${parent}/places/${p.slug}/`}
-              className="block h-full rounded-xl border border-orange-100 bg-white p-4 transition hover:border-orange-300"
+              className="block h-full rounded-xl border border-[#e6e3dc] bg-white p-4 transition hover:border-orange-300"
             >
               <span className="block font-semibold text-gray-900">{p.name}</span>
               {p.blurb ? <span className="mt-1 block text-sm text-gray-600">{p.blurb}</span> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {/* Up to the places hub: every place, grouped by area, with a route. */}
+      <Link
+        href={`/${parent}/places/`}
+        className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-[#dcdfe4] bg-white px-5 text-[14px] font-bold text-[#1a1a1a] transition-colors hover:bg-[#f5f3ef]"
+      >
+        All places to visit &rarr;
+      </Link>
+    </Section>
+  );
+}
+
+/**
+ * The hub's list of its own spokes, so every spoke is one click from the page
+ * above it (hub & spoke). Used where a hub has no designed card grid.
+ */
+export function SpokeList({
+  id = "spokes",
+  title,
+  items,
+  cta = "Read more",
+}: {
+  id?: string;
+  title: string;
+  items: { name: string; path: string; blurb?: string }[];
+  cta?: string;
+}) {
+  if (!items.length) return null;
+  return (
+    <Section id={id} title={title} wide>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((it) => (
+          <li key={it.path}>
+            <Link
+              href={it.path}
+              className="block h-full rounded-xl border border-[#e6e3dc] bg-white p-4 transition-colors hover:border-[#c6cad2] hover:bg-[#f8f7f4]"
+            >
+              <span className="block text-[16px] font-extrabold leading-[21px] text-[#1a2b49]">{it.name}</span>
+              {it.blurb ? <span className="mt-1.5 block text-[14px] leading-[21px] text-[#63687a]">{it.blurb}</span> : null}
+              <span className="mt-2 inline-block text-[13px] font-bold text-[#1a1a1a]">{cta} &rarr;</span>
             </Link>
           </li>
         ))}

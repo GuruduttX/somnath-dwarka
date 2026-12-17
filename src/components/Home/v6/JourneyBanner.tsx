@@ -23,7 +23,7 @@ export default function JourneyBanner() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Enquire about a Somnath &amp; Dwarka journey"
-          className="group block w-full cursor-pointer overflow-hidden rounded-xl shadow-sm ring-1 ring-orange-100 transition-all duration-300 hover:shadow-lg hover:ring-orange-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:rounded-2xl"
+          className="group block w-full cursor-pointer overflow-hidden rounded-xl shadow-sm ring-1 ring-[#e6e3dc] transition-all duration-300 hover:shadow-lg hover:ring-[#e6e3dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:rounded-xl"
         >
           {/* Reduced height: a shallow, wide crop keeps the banner compact on
               every viewport while still showing the artwork's focal centre. */}

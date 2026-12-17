@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import Image from "@/src/components/shared/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Clock, MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
-import InclusionsExclusions from "@/src/components/TourPackage/InclusionsExclusions";
-import { buildMetadata, touristTripSchema, webPageSchema } from "@/src/lib/seo";
-import PageShell from "@/src/components/shared/PageShell";
-import Section from "@/src/components/shared/Section";
-import ItineraryAccordion from "@/src/components/shared/ItineraryAccordion";
-import Faq from "@/src/components/shared/Faq";
-import CtaBand from "@/src/components/shared/CtaBand";
-import RelatedLinks from "@/src/components/shared/RelatedLinks";
-import JsonLd from "@/src/components/seo/JsonLd";
+import { buildMetadata } from "@/src/lib/seo";
+import PackageDetailTemplate from "@/src/components/TourPackage/PackageDetailTemplate";
 import { getPackageBySlug, packagePath } from "@/src/lib/content";
 import { SEED_PACKAGES } from "@/src/lib/seed/packages";
 import { buildRelatedLinks } from "@/src/lib/links";
@@ -20,16 +11,7 @@ import { SD_PACKAGES_DATASET } from "@/src/lib/cms-groups/packages";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { rich, type RichLink } from "@/src/lib/pages/rich";
 import { PACKAGE_VARIANT_PAGE } from "./content";
-import SideForm from "@/src/components/TourPackage/SideForm";
 import SpokeContent, { DecisionBlock, ProseSections, PriceMatrixTable } from "@/src/components/TourPackage/SpokeContent";
-import PackageDurationStrip from "@/src/components/TourPackage/PackageDurationStrip";
-import PackageInclusionsStrip from "@/src/components/TourPackage/PackageInclusionsStrip";
-import PackageVisualHeader from "@/src/components/TourPackage/PackageVisualHeader";
-import ItineraryRouteMap from "@/src/components/TourPackage/ItineraryRouteMap";
-import ProductRatings from "@/src/components/TourPackage/ProductRatings";
-import PackageTestimonials from "@/src/components/TourPackage/PackageTestimonials";
-import TrustBuildingSection from "@/src/utils/TrustBuildingSection";
-import Policies from "@/src/components/TourPackage/Policies";
 import { breakdownOf } from "@/src/utils/durationBreakdown";
 
 export const revalidate = 3600;
@@ -61,7 +43,7 @@ const FALLBACK_GALLERY: PackageImage[] = [
 ];
 
 const HeadTermLink: RichLink = ({ href, children }) => (
-  <Link href={href} className="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-2 hover:text-orange-800">
+  <Link href={href} className="font-bold text-[#1a1a1a] underline underline-offset-4">
     {children}
   </Link>
 );
@@ -269,251 +251,84 @@ export default async function PackageVariantPage({ params }: Params) {
       .map((s) => ({ target: packagePath(s.slug), anchor: s.h1, type: "sibling" as const })),
   });
 
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Tour packages", path: "/somnath-dwarka-tour-package/" },
+    { name: pkg.h1, path: packagePath(slug) },
+  ];
+
+  // Same EMI tour-page layout as every other package (PackageDetailTemplate);
+  // this route adds its long-form docx sections through the template's slots.
   return (
-    <PageShell
-      crumbs={[
-        { name: "Home", path: "/" },
-        { name: "Tour packages", path: "/somnath-dwarka-tour-package/" },
-        { name: pkg.h1, path: packagePath(slug) },
-      ]}
-    >
-      <PackageVisualHeader pkg={pkg} />
-
-      <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        {/* Row 1: Overview & Price Card (Equal Height) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-8">
-          {/* Left Column - Overview (8 cols) */}
-          <div className="lg:col-span-8 flex">
-            <div className="w-full h-full overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_18px_60px_rgba(15,23,42,0.08)] p-5 sm:p-6 relative flex flex-col justify-center">
-              <div className="absolute inset-y-4 left-0 w-1.5 rounded-r-lg bg-gradient-to-b from-orange-500 to-amber-500" />
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-orange-700">
-                {labels.overviewEyebrow}
-              </p>
-              <h2 id="package-overview-h" className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl leading-snug">
-                {flagship.overviewHeading}
-              </h2>
-              {pkg.answer_first ? (
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base mb-0">
-                  {pkg.answer_first}
-                </p>
-              ) : null}
-              {/* In-body up-link to the head-term hub (see HEAD_TERM_HUB). */}
-              {flagship.headTermLine ? (
-                <p className="mt-3 text-[13px] leading-relaxed text-slate-500 mb-0">
-                  {rich(flagship.headTermLine, HeadTermLink)}
-                </p>
-              ) : null}
-            </div>
-          </div>
-
-          {/* Right Column - Price Card (4 cols) */}
-          <div className="lg:col-span-4 flex">
-            <div className="w-full h-full overflow-hidden rounded-2xl border border-orange-100 bg-gradient-to-br from-orange-50/50 via-white to-amber-50/50 p-5 sm:p-6 shadow-[0_18px_60px_rgba(15,23,42,0.08)] relative flex flex-col justify-center">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-amber-400" />
-              <p className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{labels.priceLabel}</p>
-              {pkg.price_from ? (
-                <p className="mt-1 text-2xl font-black tracking-tight text-[#B85C10] sm:text-3xl">
-                  ₹{pkg.price_from.toLocaleString("en-IN")}
-                </p>
-              ) : (
-                <p className="mt-1 text-2xl font-black tracking-tight text-[#B85C10]">{labels.priceOnRequest}</p>
-              )}
-              <div className="mt-4 space-y-2.5 text-[13px] font-semibold text-slate-700">
-                <div className="flex items-center gap-2.5">
-                  <span className="p-1.5 rounded-md bg-orange-100/40 text-orange-600">
-                    <Clock size={15} />
-                  </span>
-                  <span>{pkg.duration}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="p-1.5 rounded-md bg-orange-100/40 text-orange-600">
-                    <Star size={15} className="fill-orange-400 text-orange-400" />
-                  </span>
-                  <span>{labels.includedLine}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="p-1.5 rounded-md bg-orange-100/40 text-orange-600">
-                    <ShieldCheck size={15} />
-                  </span>
-                  <span>{flagship.assurance}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Row 2: Content (left) vs Sticky Enquiry Form (right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column - Details (8 cols) */}
-          <div className="lg:col-span-8 space-y-8">
-            {/* Stops & Duration Strip */}
-            <PackageDurationStrip duration={pkg.duration} breakdown={breakdown} />
-
-            {/* Quick Inclusions Strip */}
-            <PackageInclusionsStrip packageData={pkg} />
-
-            {/* Trip Highlights */}
-            {pkg.highlights?.length ? (
-              <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white p-4 sm:p-6 lg:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
-                <h3 className="mb-3 flex items-start gap-2 text-lg font-bold text-slate-950 sm:mb-5 sm:text-xl">
-                  <span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-orange-500 inline-block sm:mt-1.5 sm:h-6" />
-                  {labels.highlightsHeading}
-                </h3>
-                {/* Flat rows: a bordered card per highlight wrapped two lines of
-                    copy in its own box, which reads as noise on a phone. */}
-                <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-3">
-                  {pkg.highlights.map((h, i) => (
-                    <li key={i} className="flex gap-2.5">
-                      <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-orange-100">
-                        <Sparkles size={10} className="fill-orange-300 text-orange-500" />
-                      </span>
-                      <span className="text-[13px] font-medium leading-relaxed text-slate-700 sm:text-sm">{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {/* Decision block (where the night goes / the fork / Gir or Diu) */}
+    <PackageDetailTemplate
+      pkg={{ ...pkg, body: "", routePlaces: undefined, location: "Dwarka, Somnath · Gujarat" }}
+      path={packagePath(slug)}
+      crumbs={crumbs}
+      related={related}
+      breakdown={breakdown}
+      overviewHeading={flagship.overviewHeading}
+      assurance={flagship.assurance}
+      labels={labels}
+      intro={flagship.headTermLine ? <p>{rich(flagship.headTermLine, HeadTermLink)}</p> : null}
+      beforeItinerary={
+        pkg.extras.decision || pkg.extras.sections.length ? (
+          <>
             {pkg.extras.decision ? <DecisionBlock decision={pkg.extras.decision} /> : null}
-
-            {/* Origin-page argument sections (the 02:57 problem, the road, etc.) */}
             <ProseSections sections={pkg.extras.sections} />
-
-            {/* Day-wise Itinerary */}
-            {pkg.itinerary?.length ? (
-              <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white p-3 sm:p-6 lg:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
-                <h3 className="mb-3 flex items-center gap-2 px-1 text-lg font-bold text-slate-950 sm:mb-5 sm:px-0 sm:text-xl">
-                  <span className="h-5 w-1 shrink-0 rounded-full bg-orange-500 inline-block sm:h-6" />
-                  {labels.itineraryHeading}
-                </h3>
-                <ItineraryAccordion days={pkg.itinerary} />
-              </div>
-            ) : null}
-
-            {/* Pricing: full tier-by-nights matrix where the page has one, else tier cards */}
-            {pkg.extras.priceMatrix ? <PriceMatrixTable matrix={pkg.extras.priceMatrix} /> : null}
-
-            {!pkg.extras.priceMatrix && pkg.priceTiers?.length ? (
-              <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
-                <h3 className="text-xl font-bold text-slate-950 mb-2 flex items-center gap-2">
-                  <span className="h-6 w-1 rounded-full bg-orange-500 inline-block" />
-                  {flagship.priceTiersHeading}
-                </h3>
-                <p className="mb-5 text-sm text-slate-500">
-                  {flagship.priceTiersNote}
-                </p>
-                <div className="hide-scrollbar overflow-x-auto rounded-xl border border-orange-100">
-                  <table className="w-full min-w-[520px] text-left text-sm">
-                    <thead className="bg-orange-50 text-[#7a4a2b]">
-                      <tr>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide">Tier</th>
-                        <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Per person, per night</th>
-                        <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Total per person</th>
-                        <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Hotels</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-orange-50">
-                      {pkg.priceTiers.map((t, i) => (
-                        <tr key={i} className="align-top hover:bg-orange-50/40">
-                          <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">{t.tier}</td>
-                          <td className="px-4 py-3 text-slate-700">
-                            {t.perNight ? `₹${t.perNight.toLocaleString("en-IN")}` : "—"}
-                          </td>
-                          <td className="px-4 py-3 font-bold text-[#B85C10]">
-                            {t.total ? `₹${t.total.toLocaleString("en-IN")}` : "—"}
-                          </td>
-                          <td className="px-4 py-3 text-slate-600">{t.hotel || "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            ) : null}
-
-            <InclusionsExclusions
-              inclusions={pkg.inclusions}
-              exclusions={pkg.exclusions}
-            />
-          </div>
-
-          {/* Right Column - Sticky Enquiry Form (4 cols) */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <SideForm />
-          </div>
-        </div>
-      </div>
-
-      {/* Day-wise route map. This route builds its own layout rather than using
-          PackageDetailTemplate, so the map has to be mounted here too. */}
-      <ItineraryRouteMap
-        title={pkg.h1}
-        days={pkg.itinerary.map((d) => ({
-          day: d.day,
-          title: d.title,
-          description: d.description,
-          stops: d.stops ?? [],
-          // Seed packages carry no hour-by-hour steps; CMS ones do.
-          steps: "steps" in d ? d.steps ?? [] : [],
-        }))}
-        fallbackPlaces={breakdown.map((b) => b.place)}
-        places={breakdown.map((b) => b.place)}
-      />
-
-      {/* Long-form docx sections: why-choose, honest fit, price notes */}
-      <SpokeContent extras={pkg.extras} />
-
-      {pkg.extras.finalCta ? (
-        <div className="mx-auto max-w-3xl px-4 pb-4 text-center">
-          <p className="text-base leading-relaxed text-slate-600">{pkg.extras.finalCta}</p>
-        </div>
-      ) : null}
-
-      <CtaBand context={pkg.h1} />
-      <ProductRatings items={copy.ratings} />
-      <PackageTestimonials PackageData={pkg} />
-      <TrustBuildingSection />
-      <Faq items={pkg.faq} heading={labels.faqHeading} />
-      <RelatedLinks links={related} />
-      <Policies PackageData={pkg} />
-
-      <JsonLd
-        data={[
-          webPageSchema({
-            name: pkg.h1,
-            description: pkg.meta_description || pkg.answer_first,
-            path: packagePath(slug),
-            crumbs: [
-              { name: "Home", path: "/" },
-              { name: "Tour packages", path: "/somnath-dwarka-tour-package/" },
-              { name: pkg.h1, path: packagePath(slug) },
-            ],
-            primaryImage: pkg.heroImage?.image,
-            mainEntityId: `${packagePath(slug)}#trip`,
-          }),
-          touristTripSchema({
-            name: pkg.h1,
-            description: pkg.meta_description || pkg.answer_first,
-            path: packagePath(slug),
-            price: pkg.price_verified ? pkg.price_from : undefined,
-            images: [pkg.heroImage?.image, ...pkg.childImages.map((c) => c.image)].filter(
-              (src): src is string => Boolean(src)
-            ),
-            itinerary: pkg.itinerary.map((d) => ({ name: `Day ${d.day}: ${d.title}`, description: d.description })),
-            duration: pkg.itinerary.length ? `P${pkg.itinerary.length}D` : undefined,
-            touristType: "Pilgrims",
-            sku: `SDTP-${slug}`,
-            // The testimonials <PackageTestimonials> shows; reviewProps drops any
-            // without a 1–5 rating, so only rated guest reviews are marked up.
-            reviews: (pkg.testimonials ?? []).map((t) => ({
-              author: t.name,
-              rating: Number(t.rating),
-              body: t.description,
-            })),
-          }),
-        ]}
-      />
-    </PageShell>
+          </>
+        ) : null
+      }
+      pricing={
+        pkg.extras.priceMatrix ? (
+          <PriceMatrixTable matrix={pkg.extras.priceMatrix} />
+        ) : pkg.priceTiers?.length ? (
+          <section aria-labelledby="price-tiers-h">
+            <h2 id="price-tiers-h" className="text-[20px] font-[860] leading-[26px] text-[#1a1a1a] md:text-[22px]">
+              {flagship.priceTiersHeading}
+            </h2>
+            <p className="mt-1 text-[14px] text-[#63687a]">{flagship.priceTiersNote}</p>
+            <div className="hide-scrollbar mt-4 overflow-x-auto rounded-xl border border-[#e6e3dc]">
+              <table className="w-full min-w-[520px] text-left text-[14px]">
+                <thead className="bg-[#f5f3ef] text-[#1a1a1a]">
+                  <tr>
+                    <th className="whitespace-nowrap px-4 py-3 font-bold">Tier</th>
+                    <th className="px-4 py-3 font-bold">Per person, per night</th>
+                    <th className="px-4 py-3 font-bold">Total per person</th>
+                    <th className="px-4 py-3 font-bold">Hotels</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e6e3dc]">
+                  {pkg.priceTiers.map((t, i) => (
+                    <tr key={i} className="align-top">
+                      <td className="whitespace-nowrap px-4 py-3 font-bold text-[#1a1a1a]">{t.tier}</td>
+                      <td className="px-4 py-3 text-[#3f4451]">{t.perNight ? `₹${t.perNight.toLocaleString("en-IN")}` : "—"}</td>
+                      <td className="px-4 py-3 font-bold text-[#1a1a1a]">{t.total ? `₹${t.total.toLocaleString("en-IN")}` : "—"}</td>
+                      <td className="px-4 py-3 text-[#3f4451]">{t.hotel || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ) : null
+      }
+      afterMain={
+        <>
+          <SpokeContent extras={pkg.extras} />
+          {pkg.extras.finalCta ? (
+            <div className="mx-auto max-w-[1280px] px-4 pb-4 md:px-6">
+              <p className="max-w-[880px] text-[16px] leading-[26px] text-[#3f4451]">{pkg.extras.finalCta}</p>
+            </div>
+          ) : null}
+        </>
+      }
+      mapPlaces={breakdown.map((b) => b.place)}
+      touristType="Pilgrims"
+      reviews={(pkg.testimonials ?? []).map((t) => ({
+        author: t.name,
+        rating: Number(t.rating),
+        body: t.description,
+      }))}
+    />
   );
 }

@@ -49,7 +49,7 @@ export default function DestinationSlider({
           >
             <Link
               href={slide.href}
-              className="group relative block h-[250px] overflow-hidden rounded-2xl bg-orange-100 transition-transform duration-500 ease-out hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 sm:h-[320px] lg:h-[380px]"
+              className="group relative block h-[250px] overflow-hidden rounded-xl bg-orange-100 transition-transform duration-500 ease-out hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 sm:h-[320px] lg:h-[380px]"
             >
               {slide.image ? (
                 <Image

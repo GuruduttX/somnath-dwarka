@@ -17,7 +17,7 @@ export default function KnowBeforeYouGo({
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-orange-50 border border-orange-200 flex-shrink-0">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-orange-50 border border-[#e6e3dc] flex-shrink-0">
             <Info className="w-5 h-5 text-orange-500" />
           </div>
           <div>
@@ -35,13 +35,13 @@ export default function KnowBeforeYouGo({
           {PackageData?.map((item, index) => (
             <div
               key={index}
-              className="relative flex gap-4 items-start bg-white border border-orange-100 rounded-2xl px-5 py-4 overflow-hidden"
+              className="relative flex gap-4 items-start bg-white border border-[#e6e3dc] rounded-xl px-5 py-4 overflow-hidden"
             >
               {/* Left accent bar */}
-              <div className="absolute top-0 left-0 w-[3px] h-full bg-orange-400 rounded-l-2xl" />
+              <div className="absolute top-0 left-0 w-[3px] h-full bg-orange-400 rounded-l-xl" />
 
               {/* Number badge */}
-              <div className="flex-shrink-0 w-7 h-7 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-xs font-medium text-orange-700">
+              <div className="flex-shrink-0 w-7 h-7 rounded-full bg-orange-50 border border-[#e6e3dc] flex items-center justify-center text-xs font-medium text-orange-700">
                 {index + 1}
               </div>
 

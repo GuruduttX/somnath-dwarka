@@ -53,12 +53,12 @@ export default function PackageTestimonials({ PackageData }: any) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* LEFT – SUMMARY */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-14">
-          <div className="space-y-4 text-center lg:text-left">
+          <div className="space-y-4 lg:text-left">
             <p className="text-sm font-semibold text-orange-600 tracking-wide">
               Guest Reviews
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900">
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
               Trusted by Hundreds of Devotees
             </h2>
 
@@ -95,7 +95,7 @@ export default function PackageTestimonials({ PackageData }: any) {
                 {testimonials.map((t: any, index: number) => (
                   <div
                     key={index}
-                    className="min-w-[260px] sm:min-w-[300px] max-w-[260px] sm:max-w-[300px] bg-white border border-orange-100/80 rounded-3xl p-5 shadow-sm shadow-orange-100/60 hover:shadow-md hover:shadow-orange-200/50 transition shrink-0"
+                    className="min-w-[260px] sm:min-w-[300px] max-w-[260px] sm:max-w-[300px] bg-white border border-[#e6e3dc] rounded-xl p-5 shadow-sm hover:shadow-md  transition shrink-0"
                   >
                     {/* Header */}
                     <div className="flex items-center gap-3 mb-4">
@@ -138,7 +138,7 @@ export default function PackageTestimonials({ PackageData }: any) {
             </div>
 
             {/* Gradient Fade Edges */}
-            <div className="pointer-events-none absolute top-0 left-0 h-full w-10 sm:w-16 bg-gradient-to-r from-orange-50 to-transparent" />
+            <div className="pointer-events-none absolute top-0 left-0 h-full w-10 sm:w-16 bg-[#f8f7f4]" />
             <div className="pointer-events-none absolute top-0 right-0 h-full w-10 sm:w-16 bg-gradient-to-l from-white to-transparent" />
           </div>
         </div>

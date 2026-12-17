@@ -122,16 +122,16 @@ export default function ServicesCards({
       <div className="max-w-6xl mx-auto">
 
         {/* ── Section header ── */}
-        <div className="text-center mb-10 md:mb-14">
-          <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-full px-4 py-1.5 text-[12px] font-medium text-orange-800 mb-4">
+        <div className="mb-10 md:mb-14">
+          <div className="inline-flex items-center gap-2 bg-orange-50 border border-[#e6e3dc] rounded-full px-4 py-1.5 text-[12px] font-medium text-orange-800 mb-4">
             <Sparkles className="w-3 h-3" />
             Our services
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 leading-tight">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
             {title}{" "}
-            <span className="text-orange-500">{highlight}</span>
+            <span className="text-[#63687a]">{highlight}</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-gray-500 leading-relaxed max-w-xl mx-auto">
+          <p className="mt-3 text-sm sm:text-base text-gray-500 leading-relaxed max-w-xl">
             {subtitle}
           </p>
         </div>
@@ -157,14 +157,14 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
     <Link href={svc.href} className="group block">
 
       {/* ── DESKTOP card — vertical layout ── */}
-      <div className="hidden sm:flex flex-col gap-4 h-full bg-white border border-orange-100 rounded-2xl p-5 relative overflow-hidden hover:border-orange-300 transition-colors duration-200">
+      <div className="hidden sm:flex flex-col gap-4 h-full bg-white border border-[#e6e3dc] rounded-xl p-5 relative overflow-hidden hover:border-orange-300 transition-colors duration-200">
 
         {/* Top accent bar */}
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-orange-400 rounded-t-2xl" />
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-orange-400 rounded-t-xl" />
 
         {/* Header row */}
         <div className="flex items-start justify-between pt-1">
-          <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-orange-50 border border-[#e6e3dc] flex items-center justify-center flex-shrink-0">
             <Icon className="w-5 h-5 text-orange-500" />
           </div>
           <span className="text-[11px] font-medium text-orange-200 tracking-wider">{svc.number}</span>
@@ -187,7 +187,7 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
         </ul>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-orange-50 pt-3 mt-auto">
+        <div className="flex items-center justify-between border-t border-[#e6e3dc] pt-3 mt-auto">
           <span className="text-[11px] bg-orange-50 text-orange-800 rounded-full px-3 py-1 font-medium">
             {svc.tag}
           </span>
@@ -198,14 +198,14 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
       </div>
 
       {/* ── MOBILE card — horizontal layout ── */}
-      <div className="flex sm:hidden items-start gap-0 bg-white border border-orange-100 rounded-2xl overflow-hidden hover:border-orange-300 transition-colors duration-200">
+      <div className="flex sm:hidden items-start gap-0 bg-white border border-[#e6e3dc] rounded-xl overflow-hidden hover:border-orange-300 transition-colors duration-200">
 
         {/* Left orange accent bar */}
         <div className="w-[3px] bg-orange-400 self-stretch flex-shrink-0" />
 
         <div className="flex items-start gap-3 p-4 flex-1 min-w-0">
           {/* Icon */}
-          <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <div className="w-10 h-10 rounded-xl bg-orange-50 border border-[#e6e3dc] flex items-center justify-center flex-shrink-0 mt-0.5">
             <Icon className="w-4.5 h-4.5 text-orange-500" style={{ width: 18, height: 18 }} />
           </div>
 
@@ -213,7 +213,7 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2 mb-1">
               <p className="text-[15px] font-semibold text-gray-900 leading-tight">{svc.title}</p>
-              <span className="text-[10px] bg-orange-50 text-orange-700 rounded-full px-2.5 py-0.5 font-medium flex-shrink-0 border border-orange-100">
+              <span className="text-[10px] bg-orange-50 text-orange-700 rounded-full px-2.5 py-0.5 font-medium flex-shrink-0 border border-[#e6e3dc]">
                 {svc.tag}
               </span>
             </div>

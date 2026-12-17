@@ -49,22 +49,22 @@ export function PriceMatrixTable({ matrix }: { matrix: PriceMatrix }) {
       <p className="mb-5 text-sm text-slate-500">
         Per person. Hotel, breakfast and your vehicle with a driver are inside every number.
       </p>
-      <div className="overflow-x-auto rounded-xl border border-orange-100">
+      <div className="overflow-x-auto rounded-xl border border-[#e6e3dc]">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="bg-orange-50 text-[#7a4a2b]">
+          <thead className="bg-orange-50 text-[#63687a]">
             <tr>
               {matrix.headers.map((h, i) => (
                 <th key={i} className="px-4 py-3 text-xs font-bold uppercase tracking-wide">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-orange-50">
+          <tbody className="divide-y divide-[#eeece8]">
             {matrix.rows.map((r, i) => (
-              <tr key={i} className="align-top hover:bg-orange-50/40">
+              <tr key={i} className="align-top hover:bg-[#f8f7f4]">
                 {r.map((c, j) => (
                   <td
                     key={j}
-                    className={`px-4 py-3 ${j === 0 ? "font-bold text-slate-900" : j === r.length - 1 ? "text-slate-600" : "font-semibold text-[#B85C10]"}`}
+                    className={`px-4 py-3 ${j === 0 ? "font-bold text-slate-900" : j === r.length - 1 ? "text-slate-600" : "font-semibold text-[#c24400]"}`}
                   >
                     {c}
                   </td>
@@ -78,11 +78,11 @@ export function PriceMatrixTable({ matrix }: { matrix: PriceMatrix }) {
   );
 }
 
-const card = "overflow-hidden rounded-2xl border border-orange-100 bg-white p-4 sm:p-6 lg:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]";
+const card = "overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-4 sm:p-6 lg:p-8";
 // items-start, not items-center: the accent bar has to sit against the first
 // line of a heading that wraps to two or three lines on a phone.
 const h3 = "text-lg sm:text-xl font-bold text-slate-950 mb-3 sm:mb-4 flex items-start gap-2";
-const bar = <span className="mt-1 h-5 w-1 shrink-0 rounded-full bg-orange-500 inline-block sm:mt-1.5 sm:h-6" />;
+const bar = null;
 
 /** The "decision" block — renders above the itinerary. */
 export function DecisionBlock({ decision }: { decision: Decision }) {
@@ -91,10 +91,10 @@ export function DecisionBlock({ decision }: { decision: Decision }) {
       <h3 className={h3}>{bar}{decision.title}</h3>
       {decision.intro ? <p className="text-slate-600 leading-relaxed mb-4">{decision.intro}</p> : null}
       {decision.rows.length ? (
-        <div className="overflow-x-auto rounded-xl border border-orange-100">
+        <div className="overflow-x-auto rounded-xl border border-[#e6e3dc]">
           <table className="w-full min-w-[520px] text-left text-sm">
             {decision.headers.length ? (
-              <thead className="bg-orange-50 text-[#7a4a2b]">
+              <thead className="bg-orange-50 text-[#63687a]">
                 <tr>
                   {decision.headers.map((h, i) => (
                     <th key={i} className="px-4 py-3 text-xs font-bold uppercase tracking-wide">{h}</th>
@@ -102,9 +102,9 @@ export function DecisionBlock({ decision }: { decision: Decision }) {
                 </tr>
               </thead>
             ) : null}
-            <tbody className="divide-y divide-orange-50">
+            <tbody className="divide-y divide-[#eeece8]">
               {decision.rows.map((r, i) => (
-                <tr key={i} className="align-top hover:bg-orange-50/40">
+                <tr key={i} className="align-top hover:bg-[#f8f7f4]">
                   {r.map((c, j) => (
                     <td key={j} className={`px-4 py-3 ${j === 0 ? "font-semibold text-slate-900" : "text-slate-600"}`}>{c}</td>
                   ))}
@@ -144,7 +144,7 @@ export default function SpokeContent({ extras }: { extras: SpokeExtras }) {
           <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-3">
             {whyChoose.points.map((p, i) => (
               <li key={i} className="flex gap-2.5">
-                <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-orange-100">
+                <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-[#e6e3dc]">
                   <Check size={11} strokeWidth={3.2} />
                 </span>
                 <span className="text-[13px] font-medium leading-relaxed text-slate-700 sm:text-sm">{p}</span>

@@ -4,13 +4,13 @@ import Link from "next/link";
 
 export default function BlogCTA() {
   return (
-    <div className="relative mt-16 rounded-[20px] border border-orange-200 bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 p-8 md:p-12 overflow-hidden text-center">
+    <div className="relative mt-16 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-8 md:p-12 overflow-hidden text-center">
 
       {/* Dot pattern overlay */}
       <div
         className="absolute inset-0 opacity-[0.15] pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(circle, #fb923c 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle, #ff5b00 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
@@ -22,7 +22,7 @@ export default function BlogCTA() {
       <div className="relative">
 
         {/* Badge */}
-        <div className="inline-flex items-center gap-1.5 bg-white border border-orange-200 rounded-full px-4 py-1.5 text-xs font-medium text-orange-700 tracking-wide uppercase mb-4">
+        <div className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
           <span className="text-base">🏛</span> Sacred Pilgrimage Packages
         </div>
 
@@ -43,7 +43,7 @@ export default function BlogCTA() {
           {["🛕 Temple Darshan", "🏨 Handpicked Hotels", "🚗 Taxi Services", "✨ Pooja Bookings"].map((item) => (
             <span
               key={item}
-              className="bg-white/70 border border-orange-200 rounded-full px-4 py-1.5 text-xs text-orange-800"
+              className="bg-white/70 border border-[#e6e3dc] rounded-full px-4 py-1.5 text-xs text-orange-800"
             >
               {item}
             </span>
@@ -52,7 +52,7 @@ export default function BlogCTA() {
 
         {/* Button */}
         <Link href="/somnath-dwarka-tour-package/">
-          <button className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-600 to-orange-700 px-8 py-3.5 text-white text-[15px] font-medium transition-all duration-300 hover:shadow-lg hover:shadow-orange-300 hover:-translate-y-0.5">
+          <button className="inline-flex items-center gap-2 rounded-full bg-[#ff5b00] px-8 py-3.5 text-white text-[15px] font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
             🧭 Explore Tour Packages →
           </button>
         </Link>

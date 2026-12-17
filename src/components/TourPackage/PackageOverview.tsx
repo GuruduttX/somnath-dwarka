@@ -29,16 +29,16 @@ export default function PackageOverview({ overview }: PackageOverviewProps) {
         </div>
 
         {/* ── Card ── */}
-        <div className="relative rounded-2xl border border-orange-100 bg-white overflow-hidden">
+        <div className="relative rounded-xl border border-[#e6e3dc] bg-white overflow-hidden">
 
           {/* Top orange accent line */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300" />
+          <div className="h-[3px] w-full bg-[#ff5b00]" />
 
           {/* Subtle dot-grid watermark */}
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.025]"
             style={{
-              backgroundImage: "radial-gradient(circle, #f97316 1px, transparent 1px)",
+              backgroundImage: "radial-gradient(circle, #ff5b00 1px, transparent 1px)",
               backgroundSize: "22px 22px",
             }}
           />
@@ -58,7 +58,7 @@ export default function PackageOverview({ overview }: PackageOverviewProps) {
           </div>
 
           {/* ── Footer note ── */}
-          <div className="relative px-6 sm:px-10 pb-6 pt-2 border-t border-orange-50">
+          <div className="relative px-6 sm:px-10 pb-6 pt-2 border-t border-[#e6e3dc]">
             <p className="flex items-center gap-2 text-[12px] text-orange-500">
               <span className="h-1.5 w-1.5 rounded-full bg-orange-400 flex-shrink-0" />
               Details are subject to availability &amp; seasonal adjustments

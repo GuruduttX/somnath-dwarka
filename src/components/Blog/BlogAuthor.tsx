@@ -19,13 +19,13 @@ export default function BlogAuthor({
   return (
     <section id="blog-author" className="px-6 lg:px-20 py-16 bg-white">
       <div className="mx-auto max-w-3xl">
-        <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-sm">
 
           {/* Top gradient banner */}
           <div
             className="relative px-6 pb-10 pt-5 overflow-hidden"
             style={{
-              background: "linear-gradient(135deg, #7d3310 0%, #c2410c 60%, #ea580c 100%)",
+              background: "linear-gradient(135deg, #1a2b49 0%, #c24400 60%, #ff5b00 100%)",
             }}
           >
             {/* Decorative circles */}
@@ -62,7 +62,7 @@ export default function BlogAuthor({
               </div>
 
               {articleCount > 0 && (
-                <div className="flex items-center gap-1.5 rounded-full border border-orange-100 bg-orange-50 px-3 py-1.5 text-[11.5px] font-bold text-amber-800 self-end mb-1">
+                <div className="flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-orange-50 px-3 py-1.5 text-[11.5px] font-bold text-amber-800 self-end mb-1">
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
@@ -87,7 +87,7 @@ export default function BlogAuthor({
                 <Link
                   key={s.label}
                   href="#"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-orange-100 bg-orange-50 px-3.5 py-1.5 text-[11.5px] font-semibold text-orange-700 transition hover:bg-orange-100"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-orange-50 px-3.5 py-1.5 text-[11.5px] font-semibold text-orange-700 transition hover:bg-orange-100"
                 >
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d={s.icon} />

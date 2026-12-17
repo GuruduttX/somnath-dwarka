@@ -1,17 +1,19 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Navigation, Sparkles, BookOpen } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, BookOpen } from "lucide-react";
+import PageHeader, { primaryBtn, secondaryBtn } from "@/src/components/emi/PageHeader";
 import PageShell from "@/src/components/shared/PageShell";
 import Faq from "@/src/components/shared/Faq";
 import CtaBand from "@/src/components/shared/CtaBand";
-import RelatedLinks, { type RelatedLink } from "@/src/components/shared/RelatedLinks";
+import RelatedLinks, { linkImage, type RelatedLink } from "@/src/components/shared/RelatedLinks";
 import JsonLd from "@/src/components/seo/JsonLd";
 import PackageExplorer from "@/src/components/TourArchive/PackageExplorer";
-import HangingDiyas from "@/src/components/TourArchive/HangingDiyas";
 import CustomPackageCTA from "@/src/components/shared/CustomPackageCTA";
 import { webPageSchema, type Crumb } from "@/src/lib/seo";
 import type { TourPackage } from "@/src/utils/TourData";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { DESTINATION_HUB_TEMPLATE_PAGE } from "./content";
+import HubGuides from "@/src/components/templates/HubGuides";
+import { HUB_DESTINATION } from "@/src/config/structure";
 import { getDestinationTheme } from "./themes";
 import { fillVars } from "../copy";
 import { waLink } from "@/src/lib/contact";
@@ -19,14 +21,6 @@ import { getContact } from "@/src/lib/pages/siteSettings";
 
 export type DestinationVariant = { label: string; slug: string; blurb?: string };
 
-/** Generic travel imagery, matching the fallback pool the CMS cards already use. */
-const FALLBACK_IMAGES = [
-  "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?w=900&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1588416936097-41850ab3d86d?w=500&q=75&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=75&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&q=75&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=500&q=75&auto=format&fit=crop",
-];
 
 /**
  * Split "Gir Tour Packages — Lion Safari, Sasan Stay & Devalia" into the title
@@ -49,17 +43,7 @@ function splitHeadline(h1: string): { title: string; chips: string[] } {
 function highlightHeadline(text: string) {
   return text.split(/(tour packages?)/i).map((part, i) =>
     /^tour packages?$/i.test(part) ? (
-      <span
-        key={i}
-        className="inline-block pr-[0.12em] pb-[0.06em] italic"
-        style={{
-          backgroundImage:
-            "linear-gradient(100deg,#EA580C 0%,#F97316 30%,#F59E0B 55%,#EA580C 80%)",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
-        }}
-      >
+      <span key={i} className="text-[#63687a]">
         {part}
       </span>
     ) : (
@@ -118,10 +102,10 @@ function toTourPackage(
   labels: { flexibleDuration: string; mostAskedBadge: string },
 ): TourPackage {
   const days = Number(v.slug.match(/^(\d+)-day/)?.[1] ?? 0);
-  const rotated = [
-    ...FALLBACK_IMAGES.slice(index % FALLBACK_IMAGES.length),
-    ...FALLBACK_IMAGES.slice(0, index % FALLBACK_IMAGES.length),
-  ];
+  // A photo of this region (or the closest regional match) stands in for a
+  // missing package photo. The old pool rotated stock shots of other places
+  // (the Golden Temple, Mysore Palace) onto Gujarat packages.
+  const regional = linkImage(`/${hub}/`);
   return {
     id: v.slug,
     slug: v.slug,
@@ -136,7 +120,7 @@ function toTourPackage(
     price: 0,
     originalPrice: 0,
     inclusions: [],
-    images: photo ? [photo, ...rotated].slice(0, 5) : rotated.slice(0, 5),
+    images: photo && photo !== regional ? [photo, regional] : [photo || regional],
     href: `/${hub}/${v.slug}/`,
     badge: index === 0 ? labels.mostAskedBadge : undefined,
     popular: index === 0,
@@ -220,141 +204,58 @@ export default async function DestinationHubTemplate({
     : c.groups;
 
   // Stable per-slug pick, so the hero image does not change between builds.
-  const placeholderImage =
-    FALLBACK_IMAGES[
-      [...slug].reduce((total, ch) => total + ch.charCodeAt(0), 0) % FALLBACK_IMAGES.length
-    ];
+  const placeholderImage = linkImage(`/${slug}/`);
   const inGroup = (g: Group) => cards.filter((c) => groupOf(c.slug) === g);
 
   return (
     <PageShell crumbs={crumbs} flushHero>
-      {/* ── HERO — photo-led, on the site's warm light palette ── */}
-      <section className="relative -mt-28 overflow-hidden pt-40 pb-10 sm:pt-42 lg:pt-44 lg:pb-4">
-        {/* Warm wash, matching the rest of the site */}
-        <div className="absolute inset-0 z-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFF9F2_0%,#FFF4E8_50%,#FFFFFF_100%)]" />
-          <div className="absolute left-[8%] top-[10%] h-[55%] w-[45%] bg-[radial-gradient(ellipse_at_center,rgba(251,146,60,0.18)_0%,transparent_65%)]" />
-          <div className="absolute -right-[8%] bottom-[10%] h-[50%] w-[40%] bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.16)_0%,transparent_65%)]" />
-          <div
-            className="absolute inset-0 opacity-[0.045]"
-            style={{
-              backgroundImage: "radial-gradient(circle,#EA580C 1px,transparent 1px)",
-              backgroundSize: "26px 26px",
-            }}
-          />
-        </div>
-
-        <div className="relative z-[2] mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-12">
-          {/* ══ LEFT ══ */}
-          <div className="text-center lg:text-left">
-            <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700 backdrop-blur-sm">
-              <MapPin size={12} /> {c.eyebrow}
-            </p>
-
-            <h1 className="font-playfair mt-7 text-4xl font-black leading-[1.08] tracking-[-0.03em] text-[#3a2416] sm:text-5xl lg:text-[3.4rem]">
-              {highlightHeadline(title)}
-            </h1>
-
-            {heroChips.length ? (
-              <ul className="mt-7 flex flex-wrap justify-center gap-2.5 lg:justify-start">
-                {heroChips.map((c) => (
-                  <li
-                    key={c}
-                    className="rounded-full border border-orange-200/70 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#7a4a2b] shadow-sm"
-                  >
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-
-            {(answerFirst || theme.standfirst) && (
-              <p className="mx-auto mt-7 max-w-[600px] text-[13px] leading-[1.7] text-[#6b4c38] sm:text-sm sm:leading-[1.75] lg:mx-0">
-                {answerFirst || theme.standfirst}
-              </p>
-            )}
-
-            {/* CTAs — same shapes as the other package hubs */}
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <a
-                href="#packages"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#EA580C_0%,#F97316_50%,#FB923C_100%)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(234,88,12,0.35)] transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <Sparkles size={15} />
-                {fillVars(c.packagesCta, v)}
-                <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-              </a>
-              <a
-                href={waLink(contact, fillVars(c.whatsappMessage, v))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-orange-700 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-400 hover:bg-white"
-              >
-                <Navigation size={15} />
-                {c.whatsappCta}
-              </a>
-            </div>
-
-            {pillarPath ? (
-              <Link
-                href={pillarPath}
-                className="mt-7 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8c5e40] underline-offset-4 transition-colors hover:text-orange-700 hover:underline"
-              >
-                <BookOpen size={14} /> {fillVars(c.guideLink, v)}
-              </Link>
-            ) : null}
-          </div>
-
-          {/* ══ RIGHT — the place itself, in an arched light frame ══ */}
-          <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[320px] lg:mx-0 lg:max-w-[380px]">
-            <div className="relative">
-              {/* Offset accent outline behind the frame */}
-              <div
-                className="absolute -bottom-4 -right-4 h-full w-full rounded-t-full rounded-b-[40px] border-2 border-orange-200/70"
-                aria-hidden="true"
-              />
-              <div className="relative aspect-4/5 overflow-hidden rounded-t-full rounded-b-[40px] border-4 border-white bg-orange-50 shadow-[0_24px_60px_rgba(234,88,12,0.20)]">
-                {theme.photo ? (
-                  <>
-                    <img src={theme.photo} alt={theme.name} className="h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-center text-white">
-                      <p className="font-playfair text-2xl font-bold">{theme.name}</p>
-                      <p className="mt-1 flex items-center justify-center gap-1.5 text-[11px] text-white/85">
-                        <MapPin size={11} /> {c.photoCaption}
-                      </p>
-                    </div>
-                  </>
-                ) : (
-                  /* No photograph of this place in the repo yet, so a generic
-                     scene from the shared fallback pool stands in. It carries
-                     no caption on purpose: labelling stock scenery with the
-                     destination's name would tell a traveller they are looking
-                     at a place they are not. Add a real photo to
-                     config/destinations.ts and it takes over here, captioned. */
-                  <img
-                    src={placeholderImage}
-                    alt=""
-                    aria-hidden="true"
-                    className="h-full w-full object-cover"
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── HERO — EMI hub header: H1 with "Tour Packages" in grey, chips,
+          the answer, two actions, and the place's photo beside it. ── */}
+      <PageHeader
+        id="hero"
+        eyebrow={
+          <span className="inline-flex items-center gap-1">
+            <MapPin size={13} aria-hidden="true" /> {c.eyebrow}
+          </span>
+        }
+        title={highlightHeadline(title)}
+        chips={heroChips}
+        lead={answerFirst || theme.standfirst}
+        actions={
+          <>
+            <a href="#packages" className={primaryBtn}>
+              {fillVars(c.packagesCta, v)} <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a href={waLink(contact, fillVars(c.whatsappMessage, v))} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
+              <MessageCircle size={17} className="text-[#25a85a]" aria-hidden="true" /> {c.whatsappCta}
+            </a>
+          </>
+        }
+        image={
+          theme.photo
+            ? { src: theme.photo, alt: theme.name, caption: theme.name, sub: c.photoCaption }
+            : /* No photograph in the destination theme: the regional photo
+                 from the image host stands in. */
+              { src: placeholderImage, alt: theme.name, caption: theme.name, sub: c.photoCaption }
+        }
+      >
+        {pillarPath ? (
+          <Link
+            href={pillarPath}
+            className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold text-[#1a1a1a] underline underline-offset-4"
+          >
+            <BookOpen size={15} aria-hidden="true" /> {fillVars(c.guideLink, v)}
+          </Link>
+        ) : null}
+      </PageHeader>
 
       {/* ── PACKAGES — the same cards and filters as every other hub ── */}
-      <div id="packages" className="relative bg-white">
-        <HangingDiyas />
-
-        <div className="relative z-20 mx-auto max-w-3xl px-4 pt-14 text-center sm:pt-16">
-          <h2 className="font-playfair mt-20 text-4xl font-black leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            <span className="text-orange-500">{theme.name}</span>
-            <span className="mt-1 block text-[#111827]">{c.packagesHeading}</span>
+      <div id="packages" className="relative scroll-mt-20 bg-white">
+        <div className="mx-auto w-full max-w-[1280px] px-4 pt-12 md:px-6">
+          <h2 className="text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px]">
+            {theme.name} <span className="text-[#63687a]">{c.packagesHeading}</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-500 sm:text-lg">
+          <p className="mt-3 max-w-[880px] text-[16px] leading-[26px] text-[#3f4451]">
             {fillVars(c.packagesIntro, v)}
           </p>
         </div>
@@ -368,7 +269,7 @@ export default async function DestinationHubTemplate({
             groupCopy={groupCopy}
           />
         ) : (
-          <p className="mx-auto max-w-3xl px-4 pb-16 text-center text-sm text-gray-500">
+          <p className="mx-auto w-full max-w-[1280px] px-4 py-8 text-[15px] text-[#63687a] md:px-6">
             {fillVars(c.emptyText, v)}
           </p>
         )}
@@ -377,19 +278,23 @@ export default async function DestinationHubTemplate({
       {/* ── Editor prose, where the CMS doc carries any ── */}
       {paragraphs.length ? (
         <section className="bg-white pb-4">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
+            <div className="max-w-[880px]">
             <div className="space-y-4">
               {paragraphs.map((p, i) => (
-                <p key={i} className="text-[15px] leading-7 text-gray-700">
+                <p key={i} className="text-[16px] leading-[26px] text-[#3f4451]">
                   {p}
                 </p>
               ))}
+            </div>
             </div>
           </div>
         </section>
       ) : null}
 
       <CustomPackageCTA />
+
+      {HUB_DESTINATION[slug] ? <HubGuides destinations={[HUB_DESTINATION[slug]]} /> : null}
 
       {/* FAQ sits above the CTA band, as on the other package pages. */}
       <Faq

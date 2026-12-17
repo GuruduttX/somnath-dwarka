@@ -82,8 +82,8 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
 
       {/* MODAL */}
       <div
-        className={`relative bg-white w-full max-w-4xl mx-4 rounded-3xl shadow-2xl
-        transform transition duration-500
+        className={`relative bg-white w-full max-w-4xl mx-4 rounded-xl shadow-2xl
+ transform transition duration-500
         ${animate ? "translate-y-10 opacity-100" : "-translate-y-40 opacity-0"}`}
       >
 
@@ -116,7 +116,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               placeholder="Full Name"
               onChange={handleChange}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
               required
             />
           </div>
@@ -129,7 +129,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               placeholder="Phone Number"
               onChange={handleChange}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
               required
             />
           </div>
@@ -143,7 +143,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               placeholder="Email Address (for your booking confirmation)"
               onChange={handleChange}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
               required
             />
           </div>
@@ -156,7 +156,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               placeholder="Pickup Location"
               onChange={handleChange}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
             />
           </div>
 
@@ -168,7 +168,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               placeholder="Drop Location"
               onChange={handleChange}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
             />
           </div>
 
@@ -180,7 +180,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               name="date"
               onChange={handleChange}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
             />
           </div>
 
@@ -191,7 +191,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
               placeholder="Trip details or special request..."
               onChange={handleChange}
               className="w-full px-4 py-3 rounded-xl border border-gray-200
-              focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none
+ focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none
               transition resize-none h-28"
             />
           </div>
@@ -199,7 +199,7 @@ export default function TaxiEnquiryPopup({ open, onClose }: Props) {
           {/* SUBMIT */}
           <button
             className="md:col-span-2 bg-gradient-to-r from-pink-600 to-pink-500
-            hover:from-pink-700 hover:to-pink-600 text-white py-3 rounded-xl
+ hover:from-pink-700 hover:to-pink-600 text-white py-3 rounded-xl
             font-semibold shadow-lg transition"
           >
             {loading ? "Sending..." : "Send Taxi Enquiry"}

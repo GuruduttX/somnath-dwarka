@@ -239,7 +239,7 @@ function PackageCard({
   return (
     <Link href={pkg.href}>
       <article
-        className="group relative shrink-0 rounded-[20px] overflow-hidden cursor-pointer ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1"
+        className="group relative shrink-0 rounded-xl overflow-hidden cursor-pointer ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1"
         style={{
           width,
           height,

@@ -5,6 +5,7 @@ import { CAB_ROUTES_DATASET, TAXI_VEHICLES_DATASET, TOOLS_DATASET } from "@/src/
 import { PLAN_GUIDES_DATASET, TEMPLE_TOPICS_DATASET } from "@/src/lib/cms-groups/destinations";
 import { COMPARISONS_DATASET, FESTIVALS_DATASET, HOTELS_DATASET } from "@/src/lib/cms-groups/catalog";
 import { getContact } from "@/src/lib/pages/siteSettings";
+import { isRedirectedPath } from "@/src/lib/links";
 
 /**
  * llms.txt at root (SOP §11): the curated index an answer engine reads to learn
@@ -21,8 +22,10 @@ import { getContact } from "@/src/lib/pages/siteSettings";
  */
 export const revalidate = 3600;
 
+// A URL that 301s (merged twin) is left out; its line is dropped below.
+const DROP = "\u0000";
 const line = (path: string, label: string, note?: string) =>
-  `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
+  isRedirectedPath(path) ? DROP : `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
 
 /** First sentence, for the one-line descriptions llms.txt expects. */
 const firstSentence = (s: string, max = 160) => {
@@ -160,7 +163,7 @@ ${line("/sitemap/", "HTML sitemap", "every indexable page in one list")}
 - Extended version of this file: ${SITE_URL}/llms-full.txt
 `;
 
-  return new Response(body, {
+  return new Response(body.split("\n").filter((l) => l !== DROP).join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=86400",

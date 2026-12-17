@@ -109,15 +109,15 @@ export default function EnquiryPopup() {
   return (
     <div
       className="fixed inset-0 z-[999] flex items-center justify-center p-4
-        bg-black/60 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]"
+ bg-black/60 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]"
       onMouseDown={(e) => e.target === e.currentTarget && close()}
       role="dialog"
       aria-modal="true"
       aria-label={copy.dialogLabel}
     >
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl
-          animate-[popIn_0.28s_cubic-bezier(0.16,1,0.3,1)]"
+        className="relative w-full max-w-md overflow-hidden rounded-xl bg-white shadow-2xl
+ animate-[popIn_0.28s_cubic-bezier(0.16,1,0.3,1)]"
       >
         {/* Close */}
         <button
@@ -125,16 +125,16 @@ export default function EnquiryPopup() {
           onClick={close}
           aria-label="Close"
           className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center
-            rounded-full text-white/90
+ rounded-full text-white/90
             hover:bg-white/20 hover:text-white transition"
         >
           <X size={18} />
         </button>
 
         {/* Header band */}
-        <div className="relative bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400 px-6 pt-7 pb-6 text-center">
-          <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/15 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative bg-[#ff5b00] px-6 pt-7 pb-6 text-center">
+          <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/15 hidden" />
+          <div className="pointer-events-none absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-white/10 hidden" />
           <h2 className="relative text-xl font-bold text-white">
             {copy.title}
           </h2>
@@ -184,7 +184,7 @@ export default function EnquiryPopup() {
             <div className="relative">
               <Phone size={16} className={iconCls} />
               <span className="pointer-events-none absolute left-10 top-1/2 -translate-y-1/2
-                border-r border-gray-200 pr-2 text-sm font-medium text-gray-500">
+ border-r border-gray-200 pr-2 text-sm font-medium text-gray-500">
                 +91
               </span>
               <input
@@ -223,8 +223,8 @@ export default function EnquiryPopup() {
               type="submit"
               disabled={status === "sending"}
               className="flex cursor-pointer w-full items-center justify-center gap-2 rounded-xl
-                bg-gradient-to-r from-orange-500 to-amber-500 py-3 text-sm font-semibold text-white
-                shadow-lg shadow-orange-500/25 transition
+ bg-[#ff5b00] py-3 text-sm font-semibold text-white
+                shadow-lg  transition
                 hover:from-orange-600 hover:to-amber-600 disabled:opacity-60"
             >
               {status === "sending" ? (
@@ -251,7 +251,7 @@ export default function EnquiryPopup() {
  */
 const fieldCls =
   "w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-3 text-sm text-gray-800 " +
-  "placeholder-gray-400 transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "placeholder-gray-400 transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-[#e6e3dc]";
 
 const iconCls = "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-orange-400";
 

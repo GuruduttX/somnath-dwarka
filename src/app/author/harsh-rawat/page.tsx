@@ -39,7 +39,7 @@ export default async function AuthorPage() {
       ]}
     >
       {/* Full-bleed hero band */}
-      <section className="w-full bg-gradient-to-br from-orange-50 via-amber-50 to-white border-b border-orange-100">
+      <section className="w-full bg-[#f8f7f4] border-b border-[#e6e3dc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
             {AUTHOR.photo ? (
@@ -56,7 +56,7 @@ export default async function AuthorPage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
                 {AUTHOR.eyebrow}
               </p>
-              <h1 className="mt-1 text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
+              <h1 className="mt-1 text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">
                 {AUTHOR.name}
               </h1>
               <p className="mt-2 text-lg text-gray-600">{AUTHOR.job_title}</p>
@@ -100,7 +100,7 @@ export default async function AuthorPage() {
                   <li key={g.path}>
                     <Link
                       href={g.path}
-                      className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-orange-50/50"
+                      className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-[#f8f7f4]"
                     >
                       <span className="font-medium text-gray-800">{g.title}</span>
                       <span aria-hidden="true" className="text-orange-500">→</span>
@@ -113,7 +113,7 @@ export default async function AuthorPage() {
 
           {/* Sidebar */}
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
                 {AUTHOR.expertiseHeading}
               </h2>

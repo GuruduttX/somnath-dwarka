@@ -104,11 +104,11 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
 
   {/* MODAL */}
   <div
-    className={`relative w-full max-w-md rounded-3xl overflow-hidden
-    transform transition-all duration-500
+    className={`relative w-full max-w-md rounded-xl overflow-hidden
+ transform transition-all duration-500
     ${animate ? "translate-y-0 opacity-100 scale-100" : "-translate-y-8 opacity-0 scale-95"}`}
     style={{
-      background: "#fffaf5",
+      background: "#ffffff",
       boxShadow: "0 24px 80px rgba(160, 60, 0, 0.22), 0 4px 20px rgba(200, 100, 0, 0.12)",
     }}
   >
@@ -130,7 +130,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
     <div
       className="px-7 pt-8 pb-10 relative overflow-hidden"
       style={{
-        background: "linear-gradient(148deg, #7C2D00 0%, #B8420F 50%, #E8781A 100%)",
+        background: "linear-gradient(148deg, #1a2b49 0%, #c24400 50%, #ff5b00 100%)",
       }}
     >
       {/* decorative circles */}
@@ -173,22 +173,22 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
     >
       <path
         d="M0,0 C80,28 160,0 230,16 C300,28 380,4 460,20 L460,0 Z"
-        fill="#E8781A"
+        fill="#ff5b00"
       />
       <path
         d="M0,0 C80,28 160,0 230,16 C300,28 380,4 460,20 L460,28 L0,28 Z"
-        fill="#fffaf5"
+        fill="#ffffff"
       />
     </svg>
 
     {/* FORM BODY */}
-    <form onSubmit={handleSubmit} className="px-7 pb-7 space-y-4" style={{ background: "#fffaf5" }}>
+    <form onSubmit={handleSubmit} className="px-7 pb-7 space-y-4" style={{ background: "#ffffff" }}>
 
       {/* Name */}
       <div>
         <label
           className="block text-xs font-semibold tracking-widest uppercase mb-1.5"
-          style={{ color: "#9C4018" }}
+          style={{ color: "#63687a" }}
         >
           Your Name
         </label>
@@ -196,7 +196,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
           <User
             size={15}
             className="absolute left-3.5 pointer-events-none"
-            style={{ color: "#C96030" }}
+            style={{ color: "#ff5b00" }}
           />
           <input
             name="name"
@@ -206,16 +206,16 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
             className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm outline-none transition-all duration-200"
             style={{
               background: "#fff",
-              border: "1.5px solid #F0C8A0",
-              color: "#3D1A08",
+              border: "1.5px solid #ffb07f",
+              color: "#1a2b49",
               fontFamily: "inherit",
             }}
             onFocus={(e) => {
-              e.target.style.borderColor = "#D96018";
+              e.target.style.borderColor = "#ff5b00";
               e.target.style.boxShadow = "0 0 0 3px rgba(217,96,24,0.14)";
             }}
             onBlur={(e) => {
-              e.target.style.borderColor = "#F0C8A0";
+              e.target.style.borderColor = "#ffb07f";
               e.target.style.boxShadow = "none";
             }}
           />
@@ -226,7 +226,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
       <div>
         <label
           className="block text-xs font-semibold tracking-widest uppercase mb-1.5"
-          style={{ color: "#9C4018" }}
+          style={{ color: "#63687a" }}
         >
           Phone Number
         </label>
@@ -234,7 +234,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
           <Phone
             size={15}
             className="absolute left-3.5 pointer-events-none"
-            style={{ color: "#C96030" }}
+            style={{ color: "#ff5b00" }}
           />
           <input
             name="phone"
@@ -244,16 +244,16 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
             className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm outline-none transition-all duration-200"
             style={{
               background: "#fff",
-              border: "1.5px solid #F0C8A0",
-              color: "#3D1A08",
+              border: "1.5px solid #ffb07f",
+              color: "#1a2b49",
               fontFamily: "inherit",
             }}
             onFocus={(e) => {
-              e.target.style.borderColor = "#D96018";
+              e.target.style.borderColor = "#ff5b00";
               e.target.style.boxShadow = "0 0 0 3px rgba(217,96,24,0.14)";
             }}
             onBlur={(e) => {
-              e.target.style.borderColor = "#F0C8A0";
+              e.target.style.borderColor = "#ffb07f";
               e.target.style.boxShadow = "none";
             }}
           />
@@ -264,7 +264,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
       <div>
         <label
           className="block text-xs font-semibold tracking-widest uppercase mb-1.5"
-          style={{ color: "#9C4018" }}
+          style={{ color: "#63687a" }}
         >
           Email Address
         </label>
@@ -272,7 +272,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
           <Mail
             size={15}
             className="absolute left-3.5 pointer-events-none"
-            style={{ color: "#C96030" }}
+            style={{ color: "#ff5b00" }}
           />
           <input
             name="email"
@@ -282,16 +282,16 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
             className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm outline-none transition-all duration-200"
             style={{
               background: "#fff",
-              border: "1.5px solid #F0C8A0",
-              color: "#3D1A08",
+              border: "1.5px solid #ffb07f",
+              color: "#1a2b49",
               fontFamily: "inherit",
             }}
             onFocus={(e) => {
-              e.target.style.borderColor = "#D96018";
+              e.target.style.borderColor = "#ff5b00";
               e.target.style.boxShadow = "0 0 0 3px rgba(217,96,24,0.14)";
             }}
             onBlur={(e) => {
-              e.target.style.borderColor = "#F0C8A0";
+              e.target.style.borderColor = "#ffb07f";
               e.target.style.boxShadow = "none";
             }}
           />
@@ -302,7 +302,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
       <div
         className="w-full h-px"
         style={{
-          background: "linear-gradient(90deg, transparent, #F0C090, transparent)",
+          background: "linear-gradient(90deg, transparent, #ffb07f, transparent)",
         }}
       />
 
@@ -310,11 +310,11 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-3 rounded-2xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]"
+        className="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]"
         style={{
           background: loading
-            ? "#D0906A"
-            : "linear-gradient(130deg, #A83208, #D96018)",
+            ? "#ff5b00"
+            : "linear-gradient(130deg, #c24400, #ff5b00)",
           boxShadow: loading ? "none" : "0 4px 18px rgba(180, 70, 10, 0.35)",
           cursor: loading ? "not-allowed" : "pointer",
         }}
@@ -345,7 +345,7 @@ export default function TourEnquiryPopup({ open, onClose }: Props) {
 
       <p
         className="text-center text-xs"
-        style={{ color: "#B07850" }}
+        style={{ color: "#63687a" }}
       >
         We'll reach out within 24 hours to confirm.
       </p>

@@ -37,10 +37,10 @@ export default function CTASection() {
 
   return (
     <>
-      <section id="about-cta" className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-orange-500 to-amber-600 py-12 sm:py-16 px-6 lg:px-20 -my-5">
+      <section id="about-cta" className="relative overflow-hidden bg-[#ff5b00] py-12 sm:py-16 px-6 lg:px-20 -my-5">
         {/* Background orbs */}
-        <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-orange-400/30 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-amber-500/30 blur-3xl pointer-events-none" />
+        <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-orange-400/30 hidden pointer-events-none" />
+        <div className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-amber-500/30 hidden pointer-events-none" />
 
         {/* Diagonal shimmer */}
         <div
@@ -60,10 +60,10 @@ export default function CTASection() {
               transition={{ duration: 0.7 }}
               viewport={{ once: true }}
             >
-              <span className="inline-flex items-center gap-2 bg-white/20 border border-white/30 text-white text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-3 mx-auto lg:mx-0">
+              <span className="items-center gap-1.5 inline-flex mb-3 mx-auto lg:mx-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                 ✦ Trusted Spiritual Travel Partner
               </span>
-              <h2 className="text-xl sm:text-3xl md:text-4xl font-bold text-white leading-tight text-center lg:text-left">
+              <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-white text-center lg:text-left">
                 Plan Your Divine Journey
                 <span className="block text-orange-100">
                   to Mathura &amp; Vrindavan
@@ -112,7 +112,7 @@ export default function CTASection() {
               {stats.map(({ icon: Icon, value, label }) => (
                 <div
                   key={label}
-                  className="flex flex-col items-center justify-center gap-1.5 bg-white/15 border border-white/20 rounded-2xl py-4 px-2 text-center"
+                  className="flex flex-col items-center justify-center gap-1.5 bg-white/15 border border-white/20 rounded-xl py-4 px-2 text-center"
                 >
                   <Icon size={16} className="text-orange-100" />
                   <span className="text-lg font-bold text-white leading-none">
@@ -126,7 +126,7 @@ export default function CTASection() {
             </div>
 
             {/* Highlights */}
-            <div className="bg-white/15 border border-white/20 rounded-2xl px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-center sm:text-left">
+            <div className="bg-white/15 border border-white/20 rounded-xl px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-center sm:text-left">
               {highlights.map((item) => (
                 <div
                   key={item}

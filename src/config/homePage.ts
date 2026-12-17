@@ -238,8 +238,8 @@ export const HOME_MONTH_SEASONS: ("best" | "hot" | "monsoon")[] = [
 ];
 
 export const HOME_BEST_TIME_LINKS = [
-  { label: "best time to visit Dwarka", href: "/guides/best-time-to-visit-dwarka/" },
-  { label: "best time to visit Somnath", href: "/guides/best-time-to-visit-somnath/" },
+  { label: "best time to visit Dwarka", href: "/dwarka/best-time-to-visit-dwarka/" },
+  { label: "best time to visit Somnath", href: "/somnath/best-time-to-visit-somnath/" },
 ];
 
 export const HOME_CONCERNS: { q: string; a: string }[] = [

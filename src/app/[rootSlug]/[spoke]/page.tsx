@@ -14,7 +14,11 @@ import {
   ItineraryDays,
   TempleTimings,
 } from "@/src/components/templates/cms/blocks";
-import { buildRelatedLinks } from "@/src/lib/links";
+import { buildRelatedLinks, moneyRelated } from "@/src/lib/links";
+import { getMergedSpokeGuide } from "@/src/lib/placeHubs";
+import { MergedSpokePage, mergedGuideMetadata } from "@/src/components/templates/MergedGuidePage";
+import { linkImage } from "@/src/components/shared/RelatedLinks";
+import { GUIDE_PILLARS, GUJARAT_HUB, HUB_DESTINATION } from "@/src/config/structure";
 import {
   RESERVED_ROOT_SLUGS,
   getDataPageBySlug,
@@ -127,6 +131,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const found = await resolve(rootSlug, spoke);
   if (!found) return {};
   const d = found.doc;
+  const guide = await getMergedSpokeGuide(`/${rootSlug}/${spoke}/`);
+  if (guide) return mergedGuideMetadata(guide, `/${rootSlug}/${spoke}/`, titleOf(d), s(d, "title"));
   return buildMetadata({
     title: titleOf(d),
     description: await spokeDescription(found, rootSlug),
@@ -159,15 +165,35 @@ export default async function SpokePage({ params }: Params) {
 
   const crumbs = [
     { name: "Home", path: "/" },
+    // A package under a destination hub: Home › Gujarat › hub › package.
+    ...(found.kind === "hub-spoke" && HUB_DESTINATION[rootSlug] ? [GUJARAT_HUB] : []),
     { name: parentName, path: parentPath },
     { name: s(d, "title"), path },
   ];
+
+  // The guide written for this topic now lives here (its /guides/ URL 301s).
+  const guide = await getMergedSpokeGuide(path);
+  if (guide) {
+    const area = found.kind === "pillar-spoke" ? parentName : s(d, "title");
+    return (
+      <MergedSpokePage
+        guide={guide}
+        path={path}
+        parent={{ name: parentName, path: parentPath }}
+        topicName={s(d, "title")}
+        areaName={area}
+        destination={rootSlug in GUIDE_PILLARS ? rootSlug : null}
+        image={{ src: linkImage(parentPath), alt: parentName }}
+        extraSchema={found.kind === "temple" ? placeSchema({ name: h1Of(d), description: descOf(d), path }) : null}
+      />
+    );
+  }
 
   const related = buildRelatedLinks({
     self: path,
     pillar: { target: parentPath, anchor: parentName },
     money: found.kind === "hub-spoke" ? "packages" : undefined,
-    extra: relatedOf(d),
+    extra: [...(found.kind === "pillar-spoke" ? moneyRelated(path, rootSlug) : []), ...relatedOf(d)],
   });
 
   const price = verifiedValue(d, "price_from");

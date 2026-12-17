@@ -45,16 +45,16 @@ export default function PackageInclusionsStrip({
         {inclusions.map(({ label, sublabel, Icon, checked }) => (
           <div
             key={label}
-            className={`relative flex items-center gap-3 rounded-2xl border px-4 py-3.5 transition-all sm:flex-col sm:items-center sm:gap-2 sm:px-3 sm:py-4 sm:text-center ${
-              checked
-                ? "border-orange-100 bg-orange-50/50 shadow-[0_10px_35px_rgba(234,88,12,0.05)]"
+            className={`relative flex items-center gap-3 rounded-xl border px-4 py-3.5 transition-all sm:flex-col sm:items-center sm:gap-2 sm:px-3 sm:py-4 sm:text-center ${
+ checked
+                ? "border-[#e6e3dc] bg-[#f8f7f4] "
                 : "border-slate-100 bg-slate-50/50 opacity-50"
             }`}
           >
             {/* Check / X badge — top-right corner */}
             <span
               className={`absolute right-2.5 top-2.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] ${
-                checked
+ checked
                   ? "bg-orange-500 text-white"
                   : "bg-slate-200 text-slate-400"
               }`}
@@ -65,7 +65,7 @@ export default function PackageInclusionsStrip({
             {/* Icon circle */}
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 ${
-                checked ? "bg-orange-100/50" : "bg-slate-100"
+ checked ? "bg-orange-100/50" : "bg-slate-100"
               }`}
             >
               <Icon
@@ -79,14 +79,14 @@ export default function PackageInclusionsStrip({
             <div className="min-w-0 sm:space-y-0.5">
               <p
                 className={`text-[13px] font-semibold leading-tight ${
-                  checked ? "text-slate-800" : "text-slate-300"
+ checked ? "text-slate-800" : "text-slate-300"
                 }`}
               >
                 {label}
               </p>
               <p
                 className={`hidden text-[11px] leading-snug sm:block ${
-                  checked ? "text-orange-500" : "text-slate-300"
+ checked ? "text-orange-500" : "text-slate-300"
                 }`}
               >
                 {sublabel}

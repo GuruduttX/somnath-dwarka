@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/src/utils/Navbar";
 import TemplesPageClient from "./TemplesPageClient";
@@ -75,8 +76,22 @@ export default async function TemplesPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-[#FFFBF7]">
+      <main id="main-content" className="min-h-screen bg-[#ffffff]">
         <TemplesPageClient temples={serializedTemples} hub={serializedHub} copy={copy} details={details} />
+        {/* The live-darshan page is a spoke of this hub but not a temple, so the
+            grid leaves it out; it gets its own link here instead. */}
+        <section className="mx-auto w-full max-w-[1280px] px-4 pb-10 md:px-6">
+          <Link
+            href="/temples/live-darshan-online-aarti/"
+            className="flex flex-col gap-1 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-5 transition-colors hover:border-[#c6cad2] hover:bg-white sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span className="block text-[17px] font-extrabold text-[#1a2b49]">Can&apos;t travel right now? Watch live darshan online</span>
+              <span className="mt-1 block text-[14px] text-[#63687a]">Official live streams and aarti times for the major temples.</span>
+            </span>
+            <span className="text-[14px] font-bold text-[#1a1a1a]">Live darshan &rarr;</span>
+          </Link>
+        </section>
 
       </main>
       {/*

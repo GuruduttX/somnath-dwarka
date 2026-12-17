@@ -18,8 +18,8 @@ export default function PolicyPage({
   const crumbs = [{ name: "Home", path: "/" }, { name: title, path }];
   return (
     <PageShell crumbs={crumbs}>
-      <div className="max-w-3xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{title}</h1>
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6 [&>*]:max-w-[880px]">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{title}</h1>
         <p className="text-gray-600 mt-3">{intro}</p>
       </div>
       {sections.map((s) => (

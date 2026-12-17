@@ -27,7 +27,6 @@ import type { TourPackage } from "@/src/utils/TourData";
 import PackageExplorer from "@/src/components/TourArchive/PackageExplorer";
 import TourArchiveCTA from "@/src/components/TourArchive/TourArchiveCTA";
 import CustomPackageCTA from "@/src/components/shared/CustomPackageCTA";
-import HangingDiyas from "@/src/components/TourArchive/HangingDiyas";
 import PackageHubHero from "@/src/components/TourArchive/PackageHubHero";
 import HubContent from "@/src/components/hub/HubContent";
 import { faqOf, s, bool, verifiedValue, relatedOf, h1Of, titleOf } from "@/src/lib/cms";
@@ -36,6 +35,18 @@ import { rich, type RichBold } from "@/src/lib/pages/rich";
 import { getDataset } from "@/src/lib/datasets/store";
 import { GUJARAT_PACKAGES_DATASET } from "@/src/lib/cms-groups/packages";
 import { GUJARAT_HUB_PAGE, type GujaratHubContent } from "./content";
+import { SpokeList } from "@/src/components/templates/cms/blocks";
+import { GUIDE_PILLARS, HUB_DESTINATION } from "@/src/config/structure";
+
+/** The package hubs under this umbrella (each names this page as its breadcrumb parent). */
+const DESTINATION_HUBS = [
+  { name: "Somnath Dwarka tour packages", path: "/somnath-dwarka-tour-package/" },
+  { name: "Somnath Dwarka Gir tour packages", path: "/somnath-dwarka-gir-tour-package/" },
+  ...Object.entries(HUB_DESTINATION).map(([hub, dest]) => ({
+    name: `${GUIDE_PILLARS[dest] ?? dest} tour packages`,
+    path: `/${hub}/`,
+  })),
+];
 
 const PATH = "/gujarat-tour-packages/";
 
@@ -75,7 +86,7 @@ function highlightHeadline(text: string) {
   const parts = text.split(/(tour packages?)/i);
   return parts.map((part, i) =>
     /^tour packages?$/i.test(part) ? (
-      <span key={i} className="pkg-headline-grad inline-block pr-[0.12em] pb-[0.05em] italic">
+      <span key={i} className="pkg-headline-grad">
         {part}
       </span>
     ) : (
@@ -254,7 +265,7 @@ export default async function GujaratPackagePillarPage() {
           ) : (
             <>
               {c.headline.lead}{" "}
-              <span className="pkg-headline-grad inline-block pr-[0.12em] pb-[0.1em] italic">{c.headline.highlight}</span>
+              <span className="pkg-headline-grad">{c.headline.highlight}</span>
             </>
           )
         }
@@ -280,15 +291,13 @@ export default async function GujaratPackagePillarPage() {
 
       {/* ── PACKAGE GRIDS ── */}
       <div className="relative bg-white">
-        <HangingDiyas />
-
         {/* Section intro */}
-        <div className="relative z-20 mx-auto max-w-3xl px-4 pt-14 text-center sm:pt-16">
-          <h2 className="font-playfair mt-20 text-4xl font-black leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            <span className="text-orange-500">{c.intro.headingHighlight}</span>
-            <span className="mt-1 block text-[#111827]">{c.intro.headingRest}</span>
+        <div className="mx-auto w-full max-w-[1280px] px-4 pt-12 md:px-6">
+          <h2 className="text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px]">
+            {c.intro.headingHighlight}{" "}
+            <span className="text-[#63687a]">{c.intro.headingRest}</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-500 sm:text-lg">
+          <p className="mt-3 max-w-[880px] text-[16px] leading-[26px] text-[#3f4451]">
             {c.intro.text}
           </p>
         </div>
@@ -306,6 +315,8 @@ export default async function GujaratPackagePillarPage() {
       {/* ── Long-form, admin-driven hub content. Renders only the blocks the
           CMS doc carries, so an unfilled hub adds nothing. ── */}
       {hub ? <HubContent hub={hub} /> : null}
+
+      <SpokeList id="destination-packages" title="Tour packages by destination" cta="View packages" items={DESTINATION_HUBS} />
 
       <CustomPackageCTA />
 

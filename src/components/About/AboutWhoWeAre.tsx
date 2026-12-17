@@ -27,18 +27,18 @@ export default function AboutWhoWeAre({ content }: { content: AboutPageContent["
     <section id="who-we-are" className="relative overflow-hidden bg-white py-5 md:py-20">
 
       {/* Decorative blob */}
-      <div className="pointer-events-none absolute top-0 right-0 h-72 w-72 rounded-full bg-orange-50 blur-3xl opacity-70" />
-      <div className="pointer-events-none absolute bottom-10 left-10 h-48 w-48 rounded-full bg-amber-50 blur-3xl opacity-50" />
+      <div className="pointer-events-none absolute top-0 right-0 h-72 w-72 rounded-full bg-orange-50 hidden opacity-70" />
+      <div className="pointer-events-none absolute bottom-10 left-10 h-48 w-48 rounded-full bg-amber-50 hidden opacity-50" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
 
         {/* Header */}
-        <div className="mb-2 text-center">
-          <span data-reveal="scale" className="mb-4 inline-block rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-sm font-semibold text-orange-600">
+        <div className="mb-2">
+          <span data-reveal="scale" className="mb-4 inline-block rounded-full border border-[#e6e3dc] bg-orange-50 px-4 py-1.5 text-sm font-semibold text-orange-600">
             {c.eyebrow}
           </span>
-          <h2 data-reveal="up" data-delay="80" className="text-3xl font-bold text-gray-900 sm:text-4xl md:text-5xl">
-            {c.headingLead} <span className="text-orange-500">{c.headingHighlight}</span>
+          <h2 data-reveal="up" data-delay="80" className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
+            {c.headingLead} <span className="text-[#63687a]">{c.headingHighlight}</span>
           </h2>
         </div>
 
@@ -57,7 +57,7 @@ export default function AboutWhoWeAre({ content }: { content: AboutPageContent["
               <div
                 data-reveal="left"
                 data-delay="340"
-                className="rounded-r-2xl border-l-4 border-orange-500 bg-orange-50 p-5 italic text-gray-800"
+                className="rounded-r-xl border-l-4 border-orange-500 bg-orange-50 p-5 italic text-gray-800"
               >
                 {rich(c.quote, AboutLink, PlainBold)}
               </div>
@@ -71,7 +71,7 @@ export default function AboutWhoWeAre({ content }: { content: AboutPageContent["
                 key={i}
                 data-reveal="right"
                 data-delay={delays[i % delays.length]}
-                className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-md transition-all duration-300 hover:border-orange-200 hover:-translate-y-0.5 hover:shadow-lg"
+                className="flex gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-md transition-all duration-300 hover:border-[#e6e3dc] hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-2xl transition-transform duration-300 hover:scale-110">
                   {item.emoji}

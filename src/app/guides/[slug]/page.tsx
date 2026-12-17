@@ -15,52 +15,37 @@ import { CalendarDays, Clock, Sparkles } from "lucide-react";
 
 /** Legacy guide slugs mapping to their canonical 301 destinations. */
 const LEGACY_GUIDE_REDIRECTS: Record<string, string> = {
-  "how-to-reach": "/guides/how-to-reach-dwarka/",
-  "places-to-visit": "/somnath/",
+  "how-to-reach": "/dwarka/how-to-reach-dwarka/",
+  "places-to-visit": "/somnath/places/",
 };
 
 /**
- * Tailwind-only styling for the CMS HTML body — no dependency on the global
- * `.BlogContent` rules. Arbitrary child selectors target the rendered tags so
- * this page owns its own typography.
+ * Where a guide now lives: a legacy slug, or a guide merged into a place page,
+ * places hub or silo spoke. Followed to its end so the 301 is a single hop.
  */
-const GUIDE_PROSE = [
-  "max-w-none text-[16.5px] leading-8 text-gray-700",
-  "[&>*:first-child]:mt-0",
-  "[&_h2]:mt-11 [&_h2]:mb-3 [&_h2]:border-l-4 [&_h2]:border-orange-400 [&_h2]:pl-4 [&_h2]:text-[26px] [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-gray-900 [&_h2]:scroll-mt-28",
-  "[&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-orange-600",
-  "[&_p]:my-4 [&_p]:leading-8 [&_p]:text-gray-600",
-  "[&_ul]:my-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-1",
-  "[&_ul>li]:relative [&_ul>li]:pl-6 [&_ul>li]:text-gray-700",
-  "[&_ul>li]:before:absolute [&_ul>li]:before:left-1 [&_ul>li]:before:top-[0.72em] [&_ul>li]:before:h-[7px] [&_ul>li]:before:w-[7px] [&_ul>li]:before:rounded-full [&_ul>li]:before:bg-gradient-to-br [&_ul>li]:before:from-orange-500 [&_ul>li]:before:to-amber-400 [&_ul>li]:before:content-['']",
-  "[&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:flex [&_ol]:flex-col [&_ol]:gap-2 [&_ol]:marker:font-semibold [&_ol]:marker:text-orange-500",
-  "[&_a]:font-medium [&_a]:text-orange-600 [&_a]:underline [&_a]:decoration-orange-300 [&_a]:underline-offset-2 hover:[&_a]:text-orange-700",
-  "[&_strong]:font-semibold [&_strong]:text-gray-900",
-  "[&_img]:my-7 [&_img]:w-full [&_img]:rounded-2xl [&_img]:shadow-sm [&_img]:ring-1 [&_img]:ring-orange-100",
-  "[&_blockquote]:my-6 [&_blockquote]:rounded-r-xl [&_blockquote]:border-l-4 [&_blockquote]:border-orange-300 [&_blockquote]:bg-orange-50/60 [&_blockquote]:py-3 [&_blockquote]:pl-5 [&_blockquote]:pr-4 [&_blockquote]:italic [&_blockquote]:text-gray-700",
-  "[&_table]:my-6 [&_table]:w-full [&_table]:table-auto [&_table]:border-separate [&_table]:border-spacing-0 [&_table]:overflow-hidden [&_table]:rounded-xl [&_table]:border [&_table]:border-orange-200 [&_table]:text-sm [&_table]:leading-snug",
-  // Generated tables have no <thead>/<th>; the header is the first row of <tbody>.
-  "[&_td]:border-b [&_td]:border-r [&_td]:border-orange-200 [&_td]:px-4 [&_td]:py-2 [&_td]:align-middle [&_td]:leading-snug [&_td]:text-gray-600 [&_td:last-child]:border-r-0 [&_tr:last-child_td]:border-b-0",
-  // Header row (first row).
-  "[&_tr:first-child_td]:bg-orange-100 [&_tr:first-child_td]:font-semibold [&_tr:first-child_td]:text-gray-900",
-  // Zebra striping on the data rows only (skip the header row).
-  "[&_tr:nth-child(odd)]:bg-orange-50/40",
-  "[&_td>p]:my-0 [&_td>p]:leading-snug",
-].join(" ");
-import { getGuideBySlug, getPublishedGuides, guidePath } from "@/src/lib/content";
-import { buildRelatedLinks, sanitizeHtmlLinks } from "@/src/lib/links";
+const redirectFor = (slug: string) => {
+  const to = LEGACY_GUIDE_REDIRECTS[slug] ?? guideMergeTarget(slug);
+  return to ? canonicalPath(to) : null;
+};
+
+import { GUIDE_PROSE } from "@/src/components/guides/guideProse";
+import { guideMergeTarget } from "@/src/config/placeHubs";
+import { getGuideBySlug, getGuidesFor, getPublishedGuides, guidePath } from "@/src/lib/content";
+import { buildRelatedLinks, canonicalPath, moneyRelated, sanitizeHtmlLinks } from "@/src/lib/links";
+import { GUIDE_PILLARS, guideDestination } from "@/src/config/structure";
 
 export const revalidate = 3600;
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   const guides = (await getPublishedGuides()) as Array<Record<string, unknown>>;
-  return guides.map((g) => ({ slug: String(g.slug) }));
+  // Merged guides answer with a 301 on request; they are not prerendered.
+  return guides.filter((g) => !guideMergeTarget(String(g.slug))).map((g) => ({ slug: String(g.slug) }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  if (LEGACY_GUIDE_REDIRECTS[slug]) return {};
+  if (redirectFor(slug)) return {};
   const g = (await getGuideBySlug(slug)) as Record<string, unknown> | null;
   if (!g) return {};
   const meta = (g.meta as { title?: string; description?: string }) || {};
@@ -81,9 +66,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function GuidePage({ params }: Params) {
   const { slug } = await params;
-  if (LEGACY_GUIDE_REDIRECTS[slug]) {
-    permanentRedirect(LEGACY_GUIDE_REDIRECTS[slug]);
-  }
+  const moved = redirectFor(slug);
+  if (moved) permanentRedirect(moved);
   const g = (await getGuideBySlug(slug)) as Record<string, unknown> | null;
   if (!g) notFound();
 
@@ -94,14 +78,30 @@ export default async function GuidePage({ params }: Params) {
 
   const cmsTestimonials = fromCms(g.testimonials as CmsTestimonial[] | undefined);
 
+  // The guide sits in its destination's silo: the breadcrumb and the up-link
+  // name the pillar, siblings are guides of the same destination, and the
+  // money links go to that destination's own package and hotel pages.
+  const destination = guideDestination(slug);
+  const destinationName = destination ? GUIDE_PILLARS[destination] : null;
+  const siblingGuides = destination
+    ? (await getGuidesFor(destination))
+        .filter((x) => x.slug !== slug)
+        .slice(0, 3)
+        .map((x) => ({ target: guidePath(x.slug), anchor: x.title, type: "sibling" as const }))
+    : [];
+
   const related = buildRelatedLinks({
     self: guidePath(slug),
     hub: true,
-    pillar: { target: "/guides/", anchor: "all travel guides" },
+    pillar: destination
+      ? { target: `/${destination}/`, anchor: `${destinationName} travel guide` }
+      : { target: "/guides/", anchor: "all travel guides" },
     money: "packages",
-    siblings: [
-      { target: "/plan/", anchor: "plan your trip", type: "sibling" },
+    siblings: siblingGuides,
+    extra: [
+      ...moneyRelated(guidePath(slug), destination),
       { target: "/somnath-dwarka-taxi-service/", anchor: "book a cab", type: "money" },
+      { target: "/guides/", anchor: "all travel guides", type: "sibling" },
     ],
   });
 
@@ -110,21 +110,23 @@ export default async function GuidePage({ params }: Params) {
       fullWidthCrumb
       crumbs={[
         { name: "Home", path: "/" },
-        { name: "Guides", path: "/guides/" },
+        destination
+          ? { name: destinationName as string, path: `/${destination}/` }
+          : { name: "Guides", path: "/guides/" },
         { name: String(g.title), path: guidePath(slug) },
       ]}
     >
-      <div className="w-full px-4 pt-3 sm:px-6 lg:px-10 xl:px-16">
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
           {/* ── MAIN COLUMN ── */}
           <article className="min-w-0">
             {/* Header */}
-            <h1 className="text-[1.6rem] font-bold leading-[1.15] tracking-tight text-gray-900 sm:text-3xl md:text-[2.15rem]">
+            <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">
               {String(g.title)}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px] text-gray-500">
               <span className="inline-flex items-center gap-1.5 font-medium text-gray-700">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-[10px] font-bold text-white">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#ff5b00] text-[10px] font-bold text-white">
                   {String(g.author || "Our team").trim().charAt(0).toUpperCase()}
                 </span>
                 {String(g.author || "Our team")}
@@ -146,14 +148,14 @@ export default async function GuidePage({ params }: Params) {
             </div>
 
             {g.image ? (
-              <div className="relative mt-6 aspect-[16/8] max-w-7xl overflow-hidden rounded-2xl shadow-lg shadow-orange-950/5 ring-1 ring-orange-100">
+              <div className="relative mt-6 aspect-[16/8] overflow-hidden rounded-xl bg-[#e6e3dc]">
                 <Image src={String(g.image)} alt={String(g.alt || g.title)} fill className="object-cover" priority sizes="(max-width:1024px) 100vw, 700px" />
               </div>
             ) : null}
 
             {/* Summary callout (Tailwind, modern — replaces the heavy peach box) */}
             {g.subContent ? (
-              <div className="mt-7 flex items-start gap-3.5 rounded-2xl border border-orange-100 bg-gradient-to-br from-orange-50 to-amber-50/40 p-5">
+              <div className="mt-7 flex items-start gap-3.5 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-5">
                 <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-orange-500/10 text-orange-600">
                   <Sparkles size={16} />
                 </span>
@@ -178,11 +180,11 @@ export default async function GuidePage({ params }: Params) {
 
           {/* ── STICKY ENQUIRY SIDEBAR (desktop) ── */}
           <aside className="hidden lg:block">
-            <div className="sticky top-28">
-              <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_16px_50px_rgba(234,88,12,0.10)]">
-                <div className="bg-gradient-to-br from-orange-500 to-amber-500 px-5 py-5 text-white">
-                  <h3 className="text-lg font-bold">Plan this trip with us</h3>
-                  <p className="mt-1 text-[13px] text-orange-50/90">
+            <div className="sticky top-[88px]">
+              <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white ">
+                <div className="border-b border-[#eeece8] px-5 py-5">
+                  <h3 className="text-[18px] font-extrabold text-[#1a1a1a]">Plan this trip with us</h3>
+                  <p className="mt-1 text-[14px] text-[#63687a]">
                     Share your details — we&apos;ll call back with the best plan &amp; price.
                   </p>
                 </div>

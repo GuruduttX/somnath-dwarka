@@ -247,7 +247,7 @@ function MapFrame({ src, title }: { src: string; title: string }) {
         referrerPolicy="no-referrer-when-downgrade"
         onLoad={() => setLoaded(true)}
         className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
-          loaded ? "opacity-100" : "opacity-0"
+ loaded ? "opacity-100" : "opacity-0"
         }`}
         style={{ border: 0, display: "block" }}
       />
@@ -255,9 +255,9 @@ function MapFrame({ src, title }: { src: string; title: string }) {
       {!loaded ? (
         <div
           aria-hidden
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-orange-50/40"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#f8f7f4]"
         >
-          <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-orange-200 border-t-orange-500" />
+          <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#e6e3dc] border-t-orange-500" />
           <span className="text-[12px] font-semibold text-slate-400">Loading map…</span>
         </div>
       ) : null}
@@ -344,15 +344,14 @@ export default function ItineraryRouteMap({
         className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8"
       >
         <div className="mb-6 flex items-center gap-2">
-          <span className="h-6 w-1 rounded-full bg-orange-500" />
           <h2 id="route-map-h" className="text-xl font-bold text-slate-950">
             Where this trip goes
           </h2>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
+        <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white">
           <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr]">
-            <div className="relative min-h-[320px] bg-orange-50/40 lg:min-h-[420px]">
+            <div className="relative min-h-[320px] bg-[#f8f7f4] lg:min-h-[420px]">
               <MapFrame title={`${title} — route`} src={embedSrc(known)} />
             </div>
             <div className="flex flex-col gap-4 p-5 sm:p-6">
@@ -412,18 +411,17 @@ export default function ItineraryRouteMap({
       className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8"
     >
       <div className="mb-6 flex items-center gap-2">
-        <span className="h-6 w-1 rounded-full bg-orange-500" />
         <h2 id="route-map-h" className="text-xl font-bold text-slate-950">
           Your route, day by day
         </h2>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
+      <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white">
         {/* ── Day tabs ── */}
         <div
           role="tablist"
           aria-label="Itinerary days"
-          className="hide-scrollbar flex gap-2 overflow-x-auto border-b border-orange-100 bg-orange-50/40 px-3 py-3 sm:px-4"
+          className="hide-scrollbar flex gap-2 overflow-x-auto border-b border-[#e6e3dc] bg-[#f8f7f4] px-3 py-3 sm:px-4"
         >
           {days.map((d, i) => (
             <button
@@ -436,9 +434,9 @@ export default function ItineraryRouteMap({
                 setStepsOpen(false);
               }}
               className={`shrink-0 rounded-full px-4 py-2 text-[13px] font-bold transition-colors ${
-                i === active
+ i === active
                   ? "bg-slate-900 text-white shadow-sm"
-                  : "border border-orange-100 bg-white text-slate-600 hover:border-orange-300 hover:text-orange-700"
+                  : "border border-[#e6e3dc] bg-white text-slate-600 hover:border-orange-300 hover:text-orange-700"
               }`}
             >
               Day {d.day}
@@ -448,7 +446,7 @@ export default function ItineraryRouteMap({
 
         <div id="route-map-panel" className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr]">
           {/* ── Map ── */}
-          <div className="relative min-h-[320px] bg-orange-50/40 lg:min-h-[460px]">
+          <div className="relative min-h-[320px] bg-[#f8f7f4] lg:min-h-[460px]">
             {src ? (
               <MapFrame key={src} title={`${title} — Day ${day.day} route`} src={src} />
             ) : (
@@ -496,7 +494,7 @@ export default function ItineraryRouteMap({
                   type="button"
                   onClick={() => setStepsOpen((open) => !open)}
                   aria-expanded={stepsOpen}
-                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-orange-100 bg-orange-50/40 px-3.5 py-2.5 text-[13px] font-bold text-slate-800 sm:hidden"
+                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-3.5 py-2.5 text-[13px] font-bold text-slate-800 sm:hidden"
                 >
                   <span className="flex items-center gap-2">
                     <Clock size={14} className="text-orange-500" />

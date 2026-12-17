@@ -29,7 +29,7 @@ function ItineraryPlanner({ copy }: { copy: ToolWidgetCopy["planner"] }) {
     copy.plans[0]
   )?.steps ?? [];
   return (
-    <div className="rounded-2xl border border-orange-100 bg-white p-5">
+    <div className="rounded-xl border border-[#e6e3dc] bg-white p-5">
       <div className="grid sm:grid-cols-2 gap-3 mb-4">
         <label className="block text-sm">
           <span className="text-gray-600">{copy.daysLabel}</span>
@@ -47,7 +47,7 @@ function ItineraryPlanner({ copy }: { copy: ToolWidgetCopy["planner"] }) {
       <ol className="space-y-2">
         {chosen.map((step, i) => (
           <li key={i} className="flex gap-3">
-            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#E87722] text-white text-sm flex items-center justify-center">{i + 1}</span>
+            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#ff5b00] text-white text-sm flex items-center justify-center">{i + 1}</span>
             <span className="text-gray-700">{step}</span>
           </li>
         ))}
@@ -55,7 +55,7 @@ function ItineraryPlanner({ copy }: { copy: ToolWidgetCopy["planner"] }) {
       <a
         href={copy.ctaHref}
         onClick={() => track("tool_use", { tool: "itinerary-planner", days, start })}
-        className="inline-block mt-4 px-5 py-3 rounded-full bg-[#E87722] text-white font-semibold"
+        className="inline-block mt-4 px-5 py-3 rounded-full bg-[#ff5b00] text-white font-semibold"
       >
         {copy.ctaLabel}
       </a>
@@ -84,7 +84,7 @@ function FareCalculator({ copy, routes }: { copy: ToolWidgetCopy["calculator"]; 
   const fare = route.fare || null;
 
   return (
-    <div className="rounded-2xl border border-orange-100 bg-white p-5">
+    <div className="rounded-xl border border-[#e6e3dc] bg-white p-5">
       <label className="block text-sm mb-4">
         <span className="text-gray-600">{copy.routeLabel}</span>
         <select
@@ -101,13 +101,13 @@ function FareCalculator({ copy, routes }: { copy: ToolWidgetCopy["calculator"]; 
       </label>
 
       <div className="grid sm:grid-cols-2 gap-3">
-        <div className="rounded-xl border border-orange-100/60 bg-orange-50/20 p-3.5">
+        <div className="rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-3.5">
           <p className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{copy.distanceLabel}</p>
           <p className="mt-1 text-lg font-bold text-slate-800">{route.distance}</p>
         </div>
-        <div className="rounded-xl border border-orange-100/60 bg-orange-50/20 p-3.5">
+        <div className="rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-3.5">
           <p className="text-[10px] font-bold uppercase tracking-wider text-orange-700">{copy.fareLabel}</p>
-          <p className="mt-1 text-lg font-bold text-[#B85C10]">
+          <p className="mt-1 text-lg font-bold text-[#c24400]">
             {fare ?? copy.noFareLabel}
           </p>
         </div>
@@ -120,7 +120,7 @@ function FareCalculator({ copy, routes }: { copy: ToolWidgetCopy["calculator"]; 
       <a
         href={copy.ctaHref}
         onClick={() => track("tool_use", { tool: "fare-calculator", route: route.slug })}
-        className="inline-block mt-4 px-5 py-3 rounded-full bg-[#E87722] text-white font-semibold"
+        className="inline-block mt-4 px-5 py-3 rounded-full bg-[#ff5b00] text-white font-semibold"
       >
         {copy.ctaLabel}
       </a>

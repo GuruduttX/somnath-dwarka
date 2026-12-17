@@ -73,7 +73,7 @@ export default function TourPackagesHero() {
         <div
           className="pointer-events-none absolute inset-0 z-0 opacity-[0.04]"
           style={{
-            backgroundImage: "radial-gradient(circle, #FF8C38 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(circle, #ff5b00 1px, transparent 1px)",
             backgroundSize: "28px 28px",
           }}
           aria-hidden="true"
@@ -101,7 +101,7 @@ export default function TourPackagesHero() {
 
                     {/* Badge */}
           <div className="a0 mb-4 w-fit">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,160,60,0.4)] bg-[rgba(255,100,20,0.10)] px-4 py-[7px] text-[10px] font-semibold uppercase tracking-[0.12em] text-[rgba(255,200,120,0.9)] backdrop-blur-sm">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Sparkles size={11} />
               Explore Sacred Journeys
             </span>
@@ -116,7 +116,7 @@ export default function TourPackagesHero() {
           <div className="a1">
             <h1 className="font-playfair text-[clamp(2rem,5vw,3.2rem)] font-black leading-[1.08] tracking-[-0.02em] text-orange-100">
               Tour
-              <span className="ml-2 italic text-[#FF8C38]">
+              <span className="ml-2 italic text-[#ff5b00]">
                 Packages
               </span>
             </h1>
@@ -127,7 +127,7 @@ export default function TourPackagesHero() {
           </div>
 
           {/* Rule */}
-          <div className="a2 my-4 h-[2px] w-8 rounded-full bg-[#FF8C38]" />
+          <div className="a2 my-4 h-[2px] w-8 rounded-full bg-[#ff5b00]" />
 
           {/* Description */}
           <p className="a2 mb-5 max-w-[420px] text-[13px] font-light leading-[1.8] text-white/55">
@@ -146,7 +146,7 @@ export default function TourPackagesHero() {
                   key={tag}
                   className="flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.05] px-3 py-[5px] text-[11px] text-white/55"
                 >
-                  <span className="h-[5px] w-[5px] rounded-full bg-[#FF8C38] flex-shrink-0" />
+                  <span className="h-[5px] w-[5px] rounded-full bg-[#ff5b00] flex-shrink-0" />
                   {tag}
                 </span>
               ))}
@@ -156,7 +156,7 @@ export default function TourPackagesHero() {
             <div className="a3 mb-5 flex flex-wrap gap-2.5">
               <button 
                 onClick={() => setOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[12px] bg-[linear-gradient(135deg,#FF6B1A,#FF9A45)] px-6 py-2.5 text-[13px] font-semibold text-white shadow-[0_6px_20px_rgba(255,100,20,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(255,100,20,0.45)] active:translate-y-0 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[12px] bg-[#ff5b00] px-6 py-2.5 text-[13px] font-semibold text-white shadow-[0_6px_20px_rgba(255,100,20,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(255,100,20,0.45)] active:translate-y-0 cursor-pointer"
               >
                 <Star size={13} />
                 Explore Packages
@@ -178,7 +178,7 @@ export default function TourPackagesHero() {
               {STATS.map(({ value, label }, i) => (
                 <div key={label} className="flex items-center gap-3 sm:gap-5">
                   <div>
-                    <p className="font-playfair text-[1.3rem] font-bold leading-none text-[#FF9A45]">
+                    <p className="font-playfair text-[1.3rem] font-bold leading-none text-[#ff8f4d]">
                       {value}
                     </p>
                     <p className="mt-1 text-[9px] uppercase tracking-[0.1em] text-white/30">
@@ -197,7 +197,7 @@ export default function TourPackagesHero() {
           <div className="a2 flex flex-col gap-2 pb-0">
 
             {/* Big main image */}
-            <div className="relative flex-1 overflow-hidden rounded-t-2xl" style={{ minHeight: "220px" }}>
+            <div className="relative flex-1 overflow-hidden rounded-t-xl" style={{ minHeight: "220px" }}>
               <Image
                 src={CARD_SOMNATH}
                 alt="Somnath Temple"
@@ -226,7 +226,7 @@ export default function TourPackagesHero() {
             <div className="grid grid-cols-2 gap-2">
 
               {/* Dwarka image */}
-              <div className="relative overflow-hidden rounded-bl-2xl" style={{ height: "110px" }}>
+              <div className="relative overflow-hidden rounded-bl-xl" style={{ height: "110px" }}>
                 <Image
                   src={CARD_DWARKA}
                   alt="Dwarkadhish Temple"
@@ -243,13 +243,13 @@ export default function TourPackagesHero() {
 
               {/* Packages count card */}
               <div
-                className="flex flex-col items-center justify-center rounded-br-2xl"
+                className="flex flex-col items-center justify-center rounded-br-xl"
                 style={{
                   height: "110px",
-                  background: "linear-gradient(135deg, #3d1505, #1a0800)",
+                  background: "linear-gradient(135deg, #1a2b49, #1a2b49)",
                 }}
               >
-                <p className="font-playfair text-[1.8rem] font-bold leading-none text-[#FF8C38]">
+                <p className="font-playfair text-[1.8rem] font-bold leading-none text-[#ff5b00]">
                   50+
                 </p>
                 <p className="mt-1.5 text-[9.5px] uppercase tracking-[0.1em] text-white/40">
@@ -265,7 +265,7 @@ export default function TourPackagesHero() {
           <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-[rgba(10,4,0,0.6)] px-4 py-2 backdrop-blur-[12px]">
             <div className="flex gap-[2px]">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={10} className="fill-[#FFA928] text-[#FFA928]" />
+                <Star key={i} size={10} className="fill-[#ff8f4d] text-[#ff8f4d]" />
               ))}
             </div>
             <span className="text-[11px] font-medium text-white/75">4.9 · 2,400+ reviews</span>
@@ -280,7 +280,7 @@ export default function TourPackagesHero() {
             preserveAspectRatio="none"
             className="block h-[58px] w-full sm:h-[72px] lg:h-[88px]"
           >
-            <path d="M0,18 C180,70 360,0 540,36 C720,72 900,8 1080,44 C1200,68 1340,24 1440,40 L1440,90 L0,90 Z" fill="rgba(234,88,12,0.12)" />
+            <path d="M0,18 C180,70 360,0 540,36 C720,72 900,8 1080,44 C1200,68 1340,24 1440,40 L1440,90 L0,90 Z" fill="rgba(255,91,0,0.12)" />
             <path d="M0,40 C120,8 300,64 480,44 C660,24 840,66 1020,48 C1160,34 1320,60 1440,50 L1440,90 L0,90 Z" fill="rgba(251,146,60,0.09)" />
             <path d="M0,58 C200,28 380,80 560,62 C740,44 920,78 1100,64 C1240,54 1360,70 1440,62 L1440,90 L0,90 Z" fill="white" />
           </svg>

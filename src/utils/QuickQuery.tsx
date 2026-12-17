@@ -55,10 +55,10 @@ export default function QuickQuery({ setOpen, form, setForm }: any) {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-4 overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-md shadow-orange-100/50">
+    <div className="w-full max-w-2xl mx-auto mt-4 overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-md ">
 
       {/* ── ORANGE HEADER BAND ─────────────────────────────────── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400 px-5 py-4">
+      <div className="relative overflow-hidden bg-[#ff5b00] px-5 py-4">
         {/* Background mandala */}
         <svg viewBox="0 0 200 200" className="absolute -right-8 -top-8 h-28 w-28 opacity-10" aria-hidden="true">
           {[30, 55, 80].map((r) => (
@@ -92,7 +92,7 @@ export default function QuickQuery({ setOpen, form, setForm }: any) {
             </p>
           </div>
           {/* Price tag pill */}
-          <div className="shrink-0 rounded-2xl bg-white/20 px-3 py-1.5 text-center backdrop-blur-sm border border-white/20">
+          <div className="shrink-0 rounded-xl bg-white/20 px-3 py-1.5 text-center backdrop-blur-sm border border-white/20">
             <p className="text-[10px] text-orange-200 font-medium">Starting</p>
             <p className="text-sm font-bold text-white leading-tight">₹4,999</p>
           </div>
@@ -119,7 +119,7 @@ export default function QuickQuery({ setOpen, form, setForm }: any) {
               value={form.name}
               onChange={handleChange}
               required
-              className="w-full rounded-xl border border-orange-100 bg-orange-50/50 py-2.5 pl-9 pr-4 text-sm text-gray-700 placeholder-gray-400 outline-none ring-0 transition-all duration-150 focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-200"
+              className="w-full rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] py-2.5 pl-9 pr-4 text-sm text-gray-700 placeholder-gray-400 outline-none ring-0 transition-all duration-150 focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-[#e6e3dc]"
             />
           </div>
 
@@ -135,7 +135,7 @@ export default function QuickQuery({ setOpen, form, setForm }: any) {
               value={form.phone}
               onChange={handleChange}
               required
-              className="w-full rounded-xl border border-orange-100 bg-orange-50/50 py-2.5 pl-9 pr-4 text-sm text-gray-700 placeholder-gray-400 outline-none ring-0 transition-all duration-150 focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-200"
+              className="w-full rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] py-2.5 pl-9 pr-4 text-sm text-gray-700 placeholder-gray-400 outline-none ring-0 transition-all duration-150 focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-[#e6e3dc]"
             />
           </div>
 
@@ -158,7 +158,7 @@ export default function QuickQuery({ setOpen, form, setForm }: any) {
             type="button"
             onClick={() => setOpen(true)}
             disabled={status === "loading"}
-            className="group mt-0.5 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 text-sm font-semibold text-white shadow-md shadow-orange-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-300/50 active:translate-y-0 disabled:opacity-60"
+            className="group mt-0.5 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg  active:translate-y-0 disabled:opacity-60"
           >
             {status === "loading" ? (
               <>

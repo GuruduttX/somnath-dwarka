@@ -25,7 +25,7 @@ export default function BlogCategoriesSidebar() {
   const active = searchParams.get("category");
 
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white shadow-lg p-8">
+    <div className="rounded-xl border border-gray-200 bg-white shadow-lg p-8">
 
       {/* Header */}
       <div className="flex items-center gap-3 mb-8">
@@ -46,7 +46,7 @@ export default function BlogCategoriesSidebar() {
               key={cat}
               href={`/blogs?category=${cat}`}
               className={`
-                px-5 py-2.5 text-sm font-medium rounded-full border transition-all duration-300
+ px-5 py-2.5 text-sm font-medium rounded-full border transition-all duration-300
                 ${
                   isActive
                     ? "bg-orange-500 text-white border-orange-500 shadow-md"

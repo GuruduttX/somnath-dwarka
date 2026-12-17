@@ -28,7 +28,7 @@ export default async function ThankYouPage() {
       </p>
       <Link
         href={c.button.href}
-        className="inline-block px-6 py-3 rounded-full bg-[#E87722] text-white font-semibold"
+        className="inline-block px-6 py-3 rounded-full bg-[#ff5b00] text-white font-semibold"
       >
         {c.button.label}
       </Link>

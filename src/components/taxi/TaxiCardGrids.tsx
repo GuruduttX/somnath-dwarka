@@ -40,7 +40,7 @@ export function RouteCardGrid({ routes }: { routes: RouteItem[] }) {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: idx * 0.06 }}
             viewport={{ once: true }}
-            className="group relative flex flex-col justify-between bg-white border border-orange-100/70 hover:border-orange-300 rounded-2xl shadow-xs hover:shadow-[0_12px_30px_rgba(234,88,12,0.08)] transition-all duration-300 overflow-hidden"
+            className="group relative flex flex-col justify-between bg-white border border-[#e6e3dc] hover:border-orange-300 rounded-xl shadow-xs transition-all duration-300 overflow-hidden"
           >
             <div>
               {/* Taxi photo header — the extra height here is paid for by the
@@ -82,11 +82,11 @@ export function RouteCardGrid({ routes }: { routes: RouteItem[] }) {
 
               {/* Stops en route */}
               {route.stops && route.stops.length > 0 && (
-                <div className="mt-2.5 border-t border-orange-50/50 pt-2.5">
+                <div className="mt-2.5 border-t border-[#e6e3dc] pt-2.5">
                   <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400">Sightseeing En-Route:</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {route.stops.map((stop) => (
-                      <span key={stop} className="text-[10px] font-medium text-gray-700 bg-amber-50/50 border border-amber-100 px-2.5 py-0.5 rounded-md">
+                      <span key={stop} className="text-[10px] font-medium text-gray-700 bg-[#f8f7f4] border border-[#e6e3dc] px-2.5 py-0.5 rounded-md">
                         {stop}
                       </span>
                     ))}
@@ -97,13 +97,13 @@ export function RouteCardGrid({ routes }: { routes: RouteItem[] }) {
             </div>
 
             {/* Actions */}
-            <div className="flex gap-2.5 border-t border-orange-50/70 px-4 pb-4 pt-3">
-              <Link href={`/somnath-dwarka-taxi-service/${route.slug}/`} className="flex-1 text-center py-2 px-3 text-xs font-bold border border-orange-200 hover:border-orange-300 text-orange-950 bg-white hover:bg-orange-50/30 rounded-xl transition">
+            <div className="flex gap-2.5 border-t border-[#e6e3dc] px-4 pb-4 pt-3">
+              <Link href={`/somnath-dwarka-taxi-service/${route.slug}/`} className="flex-1 text-center py-2 px-3 text-xs font-bold border border-[#e6e3dc] hover:border-orange-300 text-orange-950 bg-white hover:bg-[#f8f7f4] rounded-xl transition">
                 Fares & Details
               </Link>
               <button
                 onClick={() => handleQuickQuote(route.origin, route.destination)}
-                className="flex-1 py-2 px-3 text-xs font-extrabold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:opacity-95 rounded-xl flex items-center justify-center gap-1 group/btn cursor-pointer shadow-xs"
+                className="flex-1 py-2 px-3 text-xs font-extrabold text-white bg-[#ff5b00] hover:opacity-95 rounded-xl flex items-center justify-center gap-1 group/btn cursor-pointer shadow-xs"
               >
                 <span>Quick Quote</span>
                 <ArrowRight size={11} className="transition-transform group-hover/btn:translate-x-0.5" />
@@ -173,7 +173,7 @@ export function VehicleCardGrid({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               viewport={{ once: true }}
-              className="group relative flex flex-col justify-between bg-white border border-orange-100 hover:border-orange-300 rounded-2xl overflow-hidden shadow-xs hover:shadow-[0_16px_36px_rgba(234,88,12,0.09)] transition-all duration-300"
+              className="group relative flex flex-col justify-between bg-white border border-[#e6e3dc] hover:border-orange-300 rounded-xl overflow-hidden shadow-xs transition-all duration-300"
             >
               {/* Image banner */}
               <div className="relative h-48 w-full overflow-hidden">
@@ -224,7 +224,7 @@ export function VehicleCardGrid({
                 </p>
 
                 {/* Features checklist */}
-                <ul className="mt-4 space-y-2 border-t border-orange-50 pt-4 flex-1">
+                <ul className="mt-4 space-y-2 border-t border-[#e6e3dc] pt-4 flex-1">
                   {features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5 text-xs text-gray-700 font-medium">
                       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 mt-0.5">
@@ -236,16 +236,16 @@ export function VehicleCardGrid({
                 </ul>
 
                 {/* Actions */}
-                <div className="flex gap-2.5 border-t border-orange-50 pt-4 mt-5">
+                <div className="flex gap-2.5 border-t border-[#e6e3dc] pt-4 mt-5">
                   <Link
                     href={`${hubPath}${vehicle.slug}/`}
-                    className="flex-1 text-center py-2.5 px-3 text-xs font-bold border border-orange-200 hover:border-orange-300 text-orange-950 bg-white hover:bg-orange-50/30 rounded-xl transition"
+                    className="flex-1 text-center py-2.5 px-3 text-xs font-bold border border-[#e6e3dc] hover:border-orange-300 text-orange-950 bg-white hover:bg-[#f8f7f4] rounded-xl transition"
                   >
                     View Rates
                   </Link>
                   <button
                     onClick={() => handleBookVehicle(vehicle.vehicle_name)}
-                    className="flex-1 py-2.5 px-3 text-xs font-extrabold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:opacity-95 rounded-xl flex items-center justify-center gap-1 group/btn cursor-pointer shadow-xs"
+                    className="flex-1 py-2.5 px-3 text-xs font-extrabold text-white bg-[#ff5b00] hover:opacity-95 rounded-xl flex items-center justify-center gap-1 group/btn cursor-pointer shadow-xs"
                   >
                     <span>Request Booking</span>
                     <ArrowRight size={11} className="transition-transform group-hover/btn:translate-x-0.5" />
@@ -284,7 +284,7 @@ export function AirportCardGrid({ airports, basePath }: { airports: AirportItem[
         >
           <Link
             href={`${basePath}${airport.slug}/`}
-            className="relative flex h-full overflow-hidden rounded-2xl border border-orange-100 bg-white hover:border-orange-300 hover:shadow-[0_12px_30px_rgba(234,88,12,0.07)] transition-all duration-300"
+            className="relative flex h-full overflow-hidden rounded-xl border border-[#e6e3dc] bg-white hover:border-orange-300 transition-all duration-300"
           >
             {/* Fleet photo side — the car that meets the flight, alternating
                 across the grid so the two vehicles both show. */}
@@ -305,14 +305,14 @@ export function AirportCardGrid({ airports, basePath }: { airports: AirportItem[
             {/* Content side */}
             <div className="flex flex-1 items-start justify-between p-5">
               <div>
-                <span className="inline-block text-[9px] font-bold uppercase tracking-wider text-orange-850 bg-orange-50 border border-orange-100/50 px-2.5 py-0.5 rounded mb-2">
+                <span className="inline-block text-[9px] font-bold uppercase tracking-wider text-orange-850 bg-orange-50 border border-[#e6e3dc] px-2.5 py-0.5 rounded mb-2">
                   Meet & Greet Pickup
                 </span>
                 <h3 className="text-base font-bold text-gray-900 group-hover:text-orange-600 transition-colors">
                   {airport.airportName}
                 </h3>
                 <p className="text-xs text-gray-600 mt-1.5 font-medium">
-                  Direct transfer to: <strong className="font-extrabold text-[#2d1b10]">{airport.serves}</strong>
+                  Direct transfer to: <strong className="font-extrabold text-[#1a2b49]">{airport.serves}</strong>
                 </p>
                 <div className="flex items-center gap-3.5 mt-4 text-[11px] text-gray-500 font-semibold">
                   <span className="flex items-center gap-1 bg-gray-50 px-2 py-0.5 rounded">

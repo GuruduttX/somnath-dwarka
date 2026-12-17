@@ -152,7 +152,7 @@ export default function PopularTourPackages({ packages }: { packages: TourPackag
         id="packages"
         className="bg-white pt-6 pb-5 lg:pt-12 lg:pb-8 overflow-hidden "
       >
-      <div className="w-full px-4 sm:px-8 lg:px-16 xl:px-24 mb-12">
+      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 mb-12">
         <div
           ref={headRef}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-5"
@@ -160,7 +160,7 @@ export default function PopularTourPackages({ packages }: { packages: TourPackag
           <div>
             <div
               className={`flex items-center gap-2.5 mb-3 transition-all duration-700 ${
-                headVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-5"
+ headVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-5"
               }`}
             >
               <div className="h-px w-8 bg-orange-500" />
@@ -172,7 +172,7 @@ export default function PopularTourPackages({ packages }: { packages: TourPackag
 
             <h2
               className={`font-bold text-slate-900 leading-none sm:whitespace-nowrap transition-all duration-700 delay-100 ${
-                headVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+ headVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
               }`}
               style={{ fontSize: "clamp(1.6rem, 3.8vw, 2.8rem)" }}
             >
@@ -180,7 +180,7 @@ export default function PopularTourPackages({ packages }: { packages: TourPackag
               <span
                 style={{
                   background:
-                    "linear-gradient(120deg, #EA580C 0%, #F97316 45%, #FDBA74 100%)",
+                    "linear-gradient(120deg, #ff5b00 0%, #ff5b00 45%, #ffb07f 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
@@ -193,7 +193,7 @@ export default function PopularTourPackages({ packages }: { packages: TourPackag
 
           <p
             className={`text-slate-500 text-sm leading-relaxed sm:max-w-[260px] sm:text-right transition-all duration-700 delay-200 ${
-              headVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+ headVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
             }`}
           >
             From Dwarka and Somnath to Kevadia and Kutch — journeys built for
@@ -233,13 +233,13 @@ export default function PopularTourPackages({ packages }: { packages: TourPackag
         </div>
       </div>
 
-      <div className="w-full px-4 sm:px-8 lg:px-16 xl:px-24 mt-12 text-center">
+      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 mt-12 text-center">
         <Link
           href="/somnath-dwarka-tour-package/"
           className="inline-flex items-center gap-2.5 rounded-full px-8 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
           style={{
-            background: "linear-gradient(120deg, #EA580C 0%, #F97316 100%)",
-            boxShadow: "0 4px 22px rgba(249,115,22,0.35)",
+            background: "linear-gradient(120deg, #ff5b00 0%, #ff5b00 100%)",
+            boxShadow: "0 4px 22px rgba(255,91,0,0.35)",
           }}
         >
           View All Packages
@@ -263,14 +263,14 @@ function PackageCard({
   return (
     <Link href={pkg.href}>
     <article
-      className="group relative shrink-0 rounded-[24px] cursor-pointer overflow-hidden"
+      className="group relative shrink-0 rounded-xl cursor-pointer overflow-hidden"
       style={{
         width: "360px",
         height: "440px",
         boxShadow: "0 4px 14px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04)",
       }}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[24px]">
+      <div className="relative h-full w-full overflow-hidden rounded-xl">
         <Image
           src={pkg.images[0]}
           alt={pkg.title}
@@ -284,7 +284,7 @@ function PackageCard({
         <span
           className="absolute top-0 left-0 z-20 rounded-tl-[24px] rounded-br-[22px] px-6 py-2.5 text-white font-bold text-[1.15rem] leading-none"
           style={{
-            background: "linear-gradient(105deg, #F97316 0%, #FBBF24 100%)",
+            background: "linear-gradient(105deg, #ff5b00 0%, #ff8f4d 100%)",
           }}
         >
           {pkg.badge || "Featured"}
@@ -292,7 +292,7 @@ function PackageCard({
 
         {/* Glassmorphic info card */}
         <div
-          className="absolute inset-x-3 bottom-3 z-10 rounded-[22px] px-4 py-2.5"
+          className="absolute inset-x-3 bottom-3 z-10 rounded-xl px-4 py-2.5"
           style={{
             background:
               "linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%)",
@@ -338,8 +338,8 @@ function PackageCard({
               }}
               className="shrink-0 rounded-full px-5 py-2 text-[0.88rem] font-semibold text-white transition-all duration-200 hover:brightness-105 hover:shadow-lg cursor-pointer"
               style={{
-                background: "linear-gradient(105deg, #F59E0B 0%, #FBBF24 100%)",
-                boxShadow: "0 4px 16px rgba(245,158,11,0.4)",
+                background: "linear-gradient(105deg, #ff8f4d 0%, #ff8f4d 100%)",
+                boxShadow: "0 4px 16px rgba(255,143,77,0.4)",
               }}
             >
               Enquiry now

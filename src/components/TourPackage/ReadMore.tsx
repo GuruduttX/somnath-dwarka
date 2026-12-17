@@ -48,7 +48,7 @@ export default function ReadMore({
         ref={ref}
         style={{ maxHeight }}
         className={`relative overflow-hidden transition-[max-height] duration-500 ease-in-out ${
-          overflows && !open ? "[mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]" : ""
+ overflows && !open ? "[mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]" : ""
         }`}
       >
         {children}
@@ -59,7 +59,7 @@ export default function ReadMore({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="group mt-4 inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50/60 px-4 py-2 text-sm font-semibold text-orange-700 transition-colors hover:border-orange-300 hover:bg-orange-100/70"
+          className="group mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-[#f8f7f4] px-4 py-2 text-sm font-semibold text-orange-700 transition-colors hover:border-orange-300 hover:bg-orange-100/70"
         >
           {open ? lessLabel : moreLabel}
           <ChevronDown

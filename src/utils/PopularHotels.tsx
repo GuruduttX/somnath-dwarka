@@ -87,17 +87,17 @@ export default function PopularHotels() {
   return (
     <section id="popular-hotels" className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-amber-50/60 via-white to-amber-50/40">
       {/* Blobs */}
-      <div className="absolute top-0 left-0 w-80 h-80 bg-amber-300/20 blur-3xl rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-orange-300/20 blur-3xl rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-0 w-80 h-80 bg-amber-300/20 hidden rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-orange-300/20 hidden rounded-full pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div className="flex flex-col">
-            <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-700 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">
-              <span className="w-full text-center md:text-start">✦ Trusted Stays</span>
+            <div className="items-center gap-1.5 inline-flex mb-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
+              <span className="w-full md:text-start">✦ Trusted Stays</span>
             </div>
-            <h2 className="text-3xl text-center md:text-start md:text-5xl font-extrabold tracking-tight bg-gradient-to-br from-orange-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent">
+            <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] text-center md:text-start bg-[#ff5b00] bg-clip-text text-transparent">
               Popular Hotels
             </h2>
 
@@ -110,13 +110,13 @@ export default function PopularHotels() {
                     y1="6"
                     x2="30"
                     y2="6"
-                    stroke="#fdba74"
+                    stroke="#ffb07f"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                   />
-                  <circle cx="38" cy="6" r="3" fill="#f97316" />
-                  <circle cx="47" cy="6" r="2" fill="#fbbf24" />
-                  <circle cx="54" cy="6" r="1.5" fill="#fde68a" />
+                  <circle cx="38" cy="6" r="3" fill="#ff5b00" />
+                  <circle cx="47" cy="6" r="2" fill="#ff8f4d" />
+                  <circle cx="54" cy="6" r="1.5" fill="#ffb07f" />
                 </svg>
               </div>
               <p className="text-gray-400 text-sm w-full text-center">
@@ -129,13 +129,13 @@ export default function PopularHotels() {
           <div className="flex items-center justify-end gap-2">
             <button
               onClick={scrollLeft}
-              className="w-10 h-10 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center text-gray-500 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-600 transition-all duration-200"
+              className="w-10 h-10 rounded-xl bg-white border border-[#e6e3dc] shadow-sm flex items-center justify-center text-gray-500 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-600 transition-all duration-200"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={scrollRight}
-              className="w-10 h-10 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center text-gray-500 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-600 transition-all duration-200"
+              className="w-10 h-10 rounded-xl bg-white border border-[#e6e3dc] shadow-sm flex items-center justify-center text-gray-500 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-600 transition-all duration-200"
             >
               <ChevronRight size={18} />
             </button>
@@ -166,7 +166,7 @@ export default function PopularHotels() {
                 key={index}
                 className="min-w-[280px] sm:min-w-[300px] flex-shrink-0 group"
               >
-                <div className="relative bg-white rounded-2xl overflow-hidden border border-amber-100/80 shadow-md shadow-amber-100/50 hover:shadow-xl hover:shadow-amber-200/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                <div className="relative bg-white rounded-xl overflow-hidden border border-[#e6e3dc] shadow-md hover:shadow-xl  hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
                   {/* Image */}
                   <div className="relative h-48 overflow-hidden">
                     <Image
@@ -232,7 +232,7 @@ export default function PopularHotels() {
                       {hotel.amenities.map((a) => (
                         <span
                           key={a}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 border border-amber-100 text-amber-600 text-xs font-medium"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 border border-[#e6e3dc] text-amber-600 text-xs font-medium"
                         >
                           {amenityIcons[a]}
                           {a}
@@ -241,7 +241,7 @@ export default function PopularHotels() {
                     </div>
 
                     {/* Divider */}
-                    <div className="h-px w-full bg-gradient-to-r from-amber-100 via-orange-200 to-amber-100 mb-4" />
+                    <div className="h-px w-full bg-[#f8f7f4] mb-4" />
 
                     {/* Footer */}
                     <div className="flex items-center justify-between mt-auto">
@@ -255,7 +255,7 @@ export default function PopularHotels() {
                       </div>
                       <Link
                         href="/"
-                        className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 text-white font-semibold text-xs shadow-md shadow-amber-200/60 hover:shadow-lg hover:shadow-amber-300/60 hover:-translate-y-0.5 transition-all duration-200"
+                        className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ff5b00] text-white font-semibold text-xs shadow-md hover:shadow-lg  hover:-translate-y-0.5 transition-all duration-200"
                       >
                         View Hotel
                         <ArrowRight size={13} />

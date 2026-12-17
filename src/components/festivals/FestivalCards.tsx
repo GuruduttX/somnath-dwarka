@@ -39,7 +39,7 @@ export function FestivalCards({ festivals, ctaLabel }: { festivals: FestivalItem
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
           viewport={{ once: true }}
-          className="group flex flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_24px_55px_rgba(234,88,12,0.15)]"
+          className="group flex flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 "
         >
           {/* Image */}
           <div className="relative h-52 w-full overflow-hidden">
@@ -83,13 +83,13 @@ export function FestivalCards({ festivals, ctaLabel }: { festivals: FestivalItem
               {f.deity}
             </span>
 
-            <p className="mt-3 line-clamp-3 text-[12.5px] leading-relaxed text-[#6b4c38]">{f.answer_first}</p>
+            <p className="mt-3 line-clamp-3 text-[12.5px] leading-relaxed text-[#63687a]">{f.answer_first}</p>
 
             {/* highlights */}
             {f.highlights?.length > 0 && (
-              <ul className="mt-4 grid grid-cols-1 gap-1.5 border-t border-orange-50 pt-3 sm:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-1.5 border-t border-[#e6e3dc] pt-3 sm:grid-cols-2">
                 {f.highlights.slice(0, 4).map((h) => (
-                  <li key={h} className="flex items-center gap-1.5 text-[11.5px] text-[#6b4c38]">
+                  <li key={h} className="flex items-center gap-1.5 text-[11.5px] text-[#63687a]">
                     <Check size={12} className="shrink-0 text-orange-500" />
                     {h}
                   </li>
@@ -100,7 +100,7 @@ export function FestivalCards({ festivals, ctaLabel }: { festivals: FestivalItem
             {/* CTA */}
             <Link
               href={`/festivals/${f.slug}/`}
-              className="mt-5 inline-flex items-center justify-between gap-2 rounded-xl border border-orange-100 bg-orange-50/40 px-4 py-2.5 text-[13px] font-bold text-orange-700 transition hover:border-orange-300 hover:bg-orange-50"
+              className="mt-5 inline-flex items-center justify-between gap-2 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-4 py-2.5 text-[13px] font-bold text-orange-700 transition hover:border-orange-300 hover:bg-orange-50"
             >
               {ctaLabel}
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />

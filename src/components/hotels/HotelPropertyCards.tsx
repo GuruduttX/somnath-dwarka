@@ -92,9 +92,9 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
               key={t}
               onClick={() => setFilter(t)}
               className={`rounded-full px-4 py-2 text-[13px] font-bold transition-all duration-200 cursor-pointer ${
-                active
-                  ? "bg-[linear-gradient(135deg,#EA580C,#FB923C)] text-white shadow-[0_8px_20px_rgba(234,88,12,0.30)]"
-                  : "border border-orange-200 bg-white text-[#6b4c38] hover:border-orange-400 hover:text-orange-700"
+ active
+                  ? "bg-[#ff5b00] text-white "
+                  : "border border-[#e6e3dc] bg-white text-[#63687a] hover:border-orange-400 hover:text-orange-700"
               }`}
             >
               {t}
@@ -115,7 +115,7 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
               viewport={{ once: true }}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_24px_55px_rgba(234,88,12,0.15)]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 "
             >
               {/* Image */}
               <div className="relative h-52 w-full overflow-hidden">
@@ -138,10 +138,10 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
                     third-party hotels, so an unrated property showed "0.0",
                     which reads as a review rather than as missing data. */}
                 {p.rating > 0 ? (
-                  <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/40 bg-white/90 px-2 py-1 text-[11px] font-bold text-[#3a2416] shadow-sm backdrop-blur-sm">
-                    <Star size={11} className="fill-[#F59E0B] text-[#F59E0B]" />
+                  <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/40 bg-white/90 px-2 py-1 text-[11px] font-bold text-[#1a2b49] shadow-sm backdrop-blur-sm">
+                    <Star size={11} className="fill-[#ff8f4d] text-[#ff8f4d]" />
                     {p.rating.toFixed(1)}
-                    {p.reviews ? <span className="font-medium text-[#9a7358]">({p.reviews})</span> : null}
+                    {p.reviews ? <span className="font-medium text-[#63687a]">({p.reviews})</span> : null}
                   </span>
                 ) : null}
 
@@ -153,17 +153,17 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
                   </span>
                   <span className="rounded-lg bg-white/95 px-2.5 py-1 text-right text-[12px] font-black text-orange-700 shadow-sm">
                     {p.price_range}
-                    <span className="block text-[8.5px] font-semibold uppercase tracking-wide text-[#9a7358]">per night</span>
+                    <span className="block text-[8.5px] font-semibold uppercase tracking-wide text-[#63687a]">per night</span>
                   </span>
                 </div>
               </div>
 
               {/* Body */}
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg font-black leading-tight text-[#3a2416]">{p.name}</h3>
-                <p className="mt-0.5 text-[12px] font-medium text-[#9a7358]">{p.area}</p>
+                <h3 className="text-lg font-black leading-tight text-[#1a2b49]">{p.name}</h3>
+                <p className="mt-0.5 text-[12px] font-medium text-[#63687a]">{p.area}</p>
 
-                <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#6b4c38]">{p.description}</p>
+                <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#63687a]">{p.description}</p>
 
                 {/* Tags */}
                 {p.tags && p.tags.length > 0 && (
@@ -178,11 +178,11 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
                 )}
 
                 {/* Amenities */}
-                <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 border-t border-orange-50 pt-3">
+                <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 border-t border-[#e6e3dc] pt-3">
                   {p.amenities.slice(0, 5).map((a) => {
                     const AIcon = amenityIcon(a);
                     return (
-                      <span key={a} className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6b4c38]">
+                      <span key={a} className="inline-flex items-center gap-1 text-[11px] font-medium text-[#63687a]">
                         <AIcon size={13} className="text-orange-500" />
                         {a}
                       </span>
@@ -194,7 +194,7 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
                 <div className="mt-5 flex gap-2 pt-1">
                   <button
                     onClick={() => setOpen(true)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[linear-gradient(135deg,#EA580C,#FB923C)] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:opacity-95 active:translate-y-px cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#ff5b00] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:opacity-95 active:translate-y-px cursor-pointer"
                   >
                     <BedDouble size={14} />
                     Enquire &amp; Book
@@ -204,7 +204,7 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp about ${p.name}`}
-                    className="inline-flex items-center justify-center rounded-xl border border-orange-200 bg-white px-3 py-2.5 text-orange-700 transition hover:border-orange-400 hover:bg-orange-50 active:translate-y-px"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#e6e3dc] bg-white px-3 py-2.5 text-orange-700 transition hover:border-orange-400 hover:bg-orange-50 active:translate-y-px"
                   >
                     <MessageSquare size={15} />
                   </a>
@@ -216,7 +216,7 @@ export function HotelPropertyCards({ properties, city, note }: { properties: Pro
       </div>
 
       {/* honesty note */}
-      <p className="mt-8 flex items-center justify-center gap-2 text-center text-[12.5px] text-[#9a7358]">
+      <p className="mt-8 flex items-center justify-center gap-2 text-center text-[12.5px] text-[#63687a]">
         <Sparkles size={14} className="text-orange-400" />
         {note}
       </p>

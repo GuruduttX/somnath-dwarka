@@ -59,7 +59,7 @@ const MIX: {
     slug: "for-family",
     title: "Family Package",
     tag: "Family",
-    tagColor: "rgba(249,115,22,0.88)",
+    tagColor: "rgba(255,91,0,0.88)",
     image: "/images/CTA.webp",
     layout: "square",
   },
@@ -142,7 +142,7 @@ export default async function BeyondTemples() {
           Gujarat&apos;s{" "}
           <span
             style={{
-              background: "linear-gradient(120deg, #EA580C 0%, #F97316 50%, #FB923C 100%)",
+              background: "linear-gradient(120deg, #ff5b00 0%, #ff5b00 50%, #ff5b00 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -162,8 +162,8 @@ export default async function BeyondTemples() {
           href="/somnath-dwarka-tour-package/"
           className="inline-flex items-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
           style={{
-            background: "linear-gradient(120deg, #EA580C 0%, #F97316 100%)",
-            boxShadow: "0 4px 20px rgba(249,115,22,0.32)",
+            background: "linear-gradient(120deg, #ff5b00 0%, #ff5b00 100%)",
+            boxShadow: "0 4px 20px rgba(255,91,0,0.32)",
           }}
         >
           View All Packages

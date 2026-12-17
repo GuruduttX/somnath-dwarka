@@ -32,8 +32,8 @@ export default async function ToolsHubPage() {
   ];
   return (
     <PageShell crumbs={crumbs}>
-      <div className="max-w-5xl mx-auto px-4 pt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{c.h1}</h1>
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-3 md:px-6">
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{c.h1}</h1>
         <AnswerFirst>{taxiRich(c.answerFirst)}</AnswerFirst>
 
         {/* Tool Cards */}
@@ -41,7 +41,7 @@ export default async function ToolsHubPage() {
           {tools.map((t) => (
             <div
               key={t.slug}
-              className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm hover:border-[#E87722] hover:shadow-md transition flex flex-col justify-between"
+              className="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-sm hover:border-[#ff5b00] hover:shadow-md transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -52,7 +52,7 @@ export default async function ToolsHubPage() {
                       <Calendar size={24} />
                     )}
                   </span>
-                  <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700 border border-orange-100">
+                  <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700 border border-[#e6e3dc]">
                     {t.tool_type}
                   </span>
                 </div>
@@ -61,7 +61,7 @@ export default async function ToolsHubPage() {
               </div>
               <Link
                 href={`/tools/${t.slug}/`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3 text-sm font-bold text-white hover:from-orange-600 hover:to-amber-600 shadow-sm transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ff5b00] px-5 py-3 text-sm font-bold text-white hover:from-orange-600 hover:to-amber-600 shadow-sm transition"
               >
                 <span>{c.launchLabel}</span>
                 <Navigation size={16} />
@@ -74,19 +74,19 @@ export default async function ToolsHubPage() {
       {/* Distance & Travel Time Cheat Sheet */}
       <Section id="distances" title={c.distances.heading}>
         <p className="text-gray-600 mb-4 leading-relaxed text-sm">{taxiRich(c.distances.intro)}</p>
-        <div className="overflow-x-auto rounded-xl border border-orange-200 shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-[#e6e3dc] shadow-sm">
           <table className="w-full text-left text-sm text-gray-700 border-collapse">
             <thead className="bg-orange-100 text-gray-900 font-semibold">
               <tr>
-                <th className="p-3.5 border-b border-orange-200">{c.distances.columns.segment}</th>
-                <th className="p-3.5 border-b border-orange-200">{c.distances.columns.distance}</th>
-                <th className="p-3.5 border-b border-orange-200">{c.distances.columns.time}</th>
-                <th className="p-3.5 border-b border-orange-200">{c.distances.columns.notes}</th>
+                <th className="p-3.5 border-b border-[#e6e3dc]">{c.distances.columns.segment}</th>
+                <th className="p-3.5 border-b border-[#e6e3dc]">{c.distances.columns.distance}</th>
+                <th className="p-3.5 border-b border-[#e6e3dc]">{c.distances.columns.time}</th>
+                <th className="p-3.5 border-b border-[#e6e3dc]">{c.distances.columns.notes}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-orange-100 bg-white">
+            <tbody className="divide-y divide-[#eeece8] bg-white">
               {c.distances.rows.map((row) => (
-                <tr key={row.segment} className="hover:bg-orange-50/30">
+                <tr key={row.segment} className="hover:bg-[#f8f7f4]">
                   <td className="p-3.5 font-medium text-gray-900">{row.segment}</td>
                   <td className="p-3.5">{row.distance}</td>
                   <td className="p-3.5">{row.time}</td>
@@ -102,7 +102,7 @@ export default async function ToolsHubPage() {
       <Section id="budgeting-tips" title={c.budgeting.heading}>
         <div className="grid gap-4 sm:grid-cols-3">
           {c.budgeting.tips.map((tip) => (
-            <div key={tip.title} className="rounded-xl border border-orange-100 bg-white p-5">
+            <div key={tip.title} className="rounded-xl border border-[#e6e3dc] bg-white p-5">
               <h4 className="font-bold text-gray-900 text-base mb-2">{tip.title}</h4>
               <p className="text-xs text-gray-600 leading-relaxed">{taxiRich(tip.text)}</p>
             </div>

@@ -63,33 +63,33 @@ export default function TourArchiveFAQ() {
         onClose={() => setIsFormOpen(false)}
         defaultService="Tour Package"
       />
-    <section id="faq" className="relative overflow-hidden  py-20 md:py-28">
+    <section id="faq" className="relative overflow-hidden py-20 md:py-28">
       
       {/* TOP GLOW */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute left-1/2 top-0 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-orange-100/40 blur-3xl" />
+        <div className="absolute left-1/2 top-0 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-orange-100/40 hidden" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         
         {/* HEADER */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="max-w-3xl">
           
           {/* BADGE */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-orange-700 shadow-sm">
+          <div className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             <Sparkles size={13} />
             Frequently Asked Questions
           </div>
 
           {/* TITLE */}
-          <h2 className="mt-6 text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900  leading-[1.05]">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mt-6">
             Everything About Your
             <br />
             Divine Gujarat Journey
           </h2>
 
           {/* DESCRIPTION */}
-          <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-8 text-slate-600 md:text-[17px]">
+          <p className="mt-6 max-w-2xl text-[15px] leading-8 text-slate-600 md:text-[17px]">
             Find answers to the most common questions about
             Dwarka Somnath tours, spiritual journeys, temple
             darshan and Gujarat pilgrimage experiences.
@@ -105,15 +105,15 @@ export default function TourArchiveFAQ() {
               <div
                 key={index}
                 className="
-                  group
+ group
                   overflow-hidden
-                  rounded-[28px]
-                  border border-orange-100
+                  rounded-xl
+                  border border-[#e6e3dc]
                   bg-white/90
                   backdrop-blur-sm
-                  shadow-[0_10px_40px_rgba(0,0,0,0.04)]
+                 
                   transition-all duration-300
-                  hover:border-orange-200
+                  hover:border-[#e6e3dc]
                 "
               >
                 
@@ -121,7 +121,7 @@ export default function TourArchiveFAQ() {
                 <button
                   onClick={() => toggleFAQ(index)}
                   className="
-                    flex w-full items-start justify-between gap-5 cursor-pointer
+ flex w-full items-start justify-between gap-5 cursor-pointer
                     px-6 py-6 text-left md:px-7
                   "
                 >
@@ -129,7 +129,7 @@ export default function TourArchiveFAQ() {
                   {/* QUESTION */}
                   <h3
                     className={`
-                      text-[17px] md:text-[18px]
+ text-[17px] md:text-[18px]
                       font-semibold
                       leading-8
                       transition-colors duration-300
@@ -146,7 +146,7 @@ export default function TourArchiveFAQ() {
                   {/* ICON */}
                   <div
                     className={`
-                      mt-1
+ mt-1
                       flex h-10 w-10 shrink-0 items-center justify-center
                       rounded-full
                       transition-all duration-300
@@ -164,7 +164,7 @@ export default function TourArchiveFAQ() {
                 {/* ANSWER */}
                 <div
                   className={`
-                    grid transition-all duration-500 ease-in-out
+ grid transition-all duration-500 ease-in-out
                     ${
                       isOpen
                         ? "grid-rows-[1fr] opacity-100"
@@ -175,7 +175,7 @@ export default function TourArchiveFAQ() {
                   <div className="overflow-hidden">
                     <div className="px-6 pb-6 md:px-7">
                       
-                      <div className="h-px w-full bg-gradient-to-r from-orange-100 via-orange-200 to-transparent" />
+                      <div className="h-px w-full bg-[#f8f7f4]" />
 
                       <p className="pt-5 text-[15px] leading-8 text-slate-600">
                         {faq.answer}
@@ -193,12 +193,12 @@ export default function TourArchiveFAQ() {
           
           <div
             className="
-              flex flex-col items-center justify-center
-              rounded-[30px]
-              border border-orange-100
+ flex flex-col items-center justify-center
+              rounded-xl
+              border border-[#e6e3dc]
               bg-white/90
               px-8 py-8 text-center
-              shadow-[0_10px_40px_rgba(0,0,0,0.05)]
+             
               backdrop-blur-sm
               md:px-12
             "
@@ -222,14 +222,12 @@ export default function TourArchiveFAQ() {
               <button
                 onClick={() => setIsFormOpen(true)}
                 className="
-                  inline-flex items-center justify-center
+ inline-flex items-center justify-center
                   rounded-full
-                  bg-gradient-to-r
-                  from-orange-500
-                  to-orange-600
+                  bg-[#ff5b00]
                   px-7 py-3.5
                   text-sm font-semibold text-white
-                  shadow-[0_10px_30px_rgba(249,115,22,0.25)]
+                  
                   transition-all duration-300
                   hover:from-orange-600
                   hover:to-orange-700
@@ -243,9 +241,9 @@ export default function TourArchiveFAQ() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
-                  inline-flex items-center justify-center gap-2
+ inline-flex items-center justify-center gap-2
                   rounded-full
-                  border border-orange-200
+                  border border-[#e6e3dc]
                   bg-white
                   px-7 py-3.5
                   text-sm font-semibold text-orange-600

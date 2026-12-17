@@ -134,14 +134,14 @@ export function CountryCodeSelector({
             left: 0,
             zIndex: 9999,
             background: "#fff",
-            border: "1.5px solid #E8D5B7",
+            border: "1.5px solid #ffd0b0",
             borderRadius: 12,
             boxShadow: "0 8px 32px rgba(0,0,0,0.14)",
             minWidth: 230,
             overflow: "hidden",
           }}
         >
-          <div style={{ padding: "8px 10px", borderBottom: "1px solid #EEE4D4" }}>
+          <div style={{ padding: "8px 10px", borderBottom: "1px solid #e6e3dc" }}>
             <input
               autoFocus
               value={search}
@@ -149,13 +149,13 @@ export function CountryCodeSelector({
               placeholder="Search country…"
               style={{
                 width: "100%",
-                border: "1px solid #E8D5B7",
+                border: "1px solid #ffd0b0",
                 borderRadius: 8,
                 padding: "6px 10px",
                 fontSize: 12,
                 outline: "none",
-                background: "#FEFCF9",
-                color: "#2D1A0E",
+                background: "#ffffff",
+                color: "#1a2b49",
                 boxSizing: "border-box",
               }}
             />
@@ -163,7 +163,7 @@ export function CountryCodeSelector({
 
           <div style={{ maxHeight: 200, overflowY: "auto" }}>
             {filtered.length === 0 ? (
-              <div style={{ padding: "12px 14px", fontSize: 13, color: "#A0836A", textAlign: "center" }}>
+              <div style={{ padding: "12px 14px", fontSize: 13, color: "#63687a", textAlign: "center" }}>
                 No countries found
               </div>
             ) : (
@@ -179,16 +179,16 @@ export function CountryCodeSelector({
                     display: "flex",
                     alignItems: "center",
                     gap: 10,
-                    background: c.dial === value ? "#FFF4E6" : "transparent",
+                    background: c.dial === value ? "#fff6f0" : "transparent",
                     fontSize: 13,
-                    color: "#2D1A0E",
+                    color: "#1a2b49",
                   }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#FAF0E0" }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = c.dial === value ? "#FFF4E6" : "transparent" }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#ffeadb" }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = c.dial === value ? "#fff6f0" : "transparent" }}
                 >
                   <span style={{ fontSize: 18, lineHeight: "1" }}>{c.flag}</span>
                   <span style={{ flex: 1 }}>{c.name}</span>
-                  <span style={{ color: "#A0836A", fontWeight: 600, fontSize: 12 }}>{c.dial}</span>
+                  <span style={{ color: "#63687a", fontWeight: 600, fontSize: 12 }}>{c.dial}</span>
                 </div>
               ))
             )}

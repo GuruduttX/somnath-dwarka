@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import Reveal from "./Reveal";
 
 /**
@@ -22,19 +21,15 @@ export default function DPSection({
   return (
     <section
       id={id}
-      className={`${wide ? "max-w-[88rem]" : "max-w-7xl"} mx-auto scroll-mt-24 px-4 py-8 sm:px-6 lg:px-10 xl:px-12`}
+      className="mx-auto w-full max-w-[1280px] scroll-mt-24 px-4 py-8 md:px-6 md:py-10"
       aria-labelledby={`${id}-h`}
     >
-      <Reveal className="mb-6">
-        <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-orange-800">
-          <Sparkles size={11} className="text-orange-500" />
-          {eyebrow}
-        </span>
+      <Reveal className="mb-5">
+        <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#c24400]">{eyebrow}</span>
         <h2
           id={`${id}-h`}
-          className="mt-3.5 flex items-center gap-3 text-2.5xl font-black tracking-tight text-[#2D1B10] sm:text-3xl"
+          className="mt-1 text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[28px] md:leading-[34px]"
         >
-          <span className="h-6 w-1 rounded-full bg-gradient-to-b from-orange-600 to-amber-500 animate-pulse" />
           {title}
         </h2>
       </Reveal>

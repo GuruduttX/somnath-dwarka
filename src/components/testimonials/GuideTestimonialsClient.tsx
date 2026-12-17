@@ -133,11 +133,11 @@ export default function GuideTestimonialsClient({
       aria-labelledby="guide-testimonials-heading"
       className="mx-auto mt-14 w-full max-w-7xl px-4 sm:px-6 lg:px-10 xl:px-16"
     >
-      <div className="overflow-hidden rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50/70 via-white to-amber-50/40 p-6 sm:p-8 lg:p-10">
+      <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-gradient-to-br from-orange-50/70 via-white to-amber-50/40 p-6 sm:p-8 lg:p-10">
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-600">
+            <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
               <Quote size={12} /> {badge}
             </span>
             <h2
@@ -157,7 +157,7 @@ export default function GuideTestimonialsClient({
                 type="button"
                 onClick={() => go(active - 1, true)}
                 aria-label="Previous testimonial"
-                className="grid h-10 w-10 place-items-center rounded-full border border-orange-200 bg-white text-orange-600 transition hover:bg-orange-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#e6e3dc] bg-white text-orange-600 transition hover:bg-orange-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -165,7 +165,7 @@ export default function GuideTestimonialsClient({
                 type="button"
                 onClick={() => go(active + 1, true)}
                 aria-label="Next testimonial"
-                className="grid h-10 w-10 place-items-center rounded-full border border-orange-200 bg-white text-orange-600 transition hover:bg-orange-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#e6e3dc] bg-white text-orange-600 transition hover:bg-orange-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
               >
                 <ChevronRight size={18} />
               </button>
@@ -176,14 +176,14 @@ export default function GuideTestimonialsClient({
         {/* ── Featured quote (all viewports) ── */}
         <figure
           key={featured.id}
-          className="mt-7 animate-[gtFade_.45s_cubic-bezier(.22,.7,0,1)] rounded-2xl bg-white p-6 shadow-[0_18px_50px_rgba(234,88,12,0.10)] ring-1 ring-orange-100/80 sm:p-7"
+          className="mt-7 animate-[gtFade_.45s_cubic-bezier(.22,.7,0,1)] rounded-xl bg-white p-6 ring-1 ring-[#e6e3dc] sm:p-7"
         >
           <style>{`@keyframes gtFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}`}</style>
           <Quote size={26} className="text-orange-200" aria-hidden />
           <blockquote className="mt-3 text-[16px] leading-8 text-gray-700 sm:text-[17px]">
             {featured.review}
           </blockquote>
-          <figcaption className="mt-5 flex flex-wrap items-center gap-3 border-t border-orange-50 pt-5">
+          <figcaption className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#e6e3dc] pt-5">
             <Avatar t={featured} />
             <div className="min-w-0">
               <div className="truncate text-[15px] font-bold text-gray-900">{featured.name}</div>
@@ -215,9 +215,9 @@ export default function GuideTestimonialsClient({
               aria-label={`Show testimonial from ${t.name}`}
               aria-current={i === active}
               className={`w-[240px] shrink-0 snap-start rounded-xl border p-4 text-left transition sm:w-[280px] ${
-                i === active
+ i === active
                   ? "border-orange-300 bg-white shadow-sm"
-                  : "border-orange-100/70 bg-white/60 hover:border-orange-200 hover:bg-white"
+                  : "border-[#e6e3dc] bg-white/60 hover:border-[#e6e3dc] hover:bg-white"
               }`}
             >
               <div className="flex items-center gap-2.5">

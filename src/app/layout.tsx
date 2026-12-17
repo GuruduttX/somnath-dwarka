@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Urbanist } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SITE_URL, BRAND, IS_STAGING } from "@/src/config/site";
@@ -15,14 +15,16 @@ import { SITE_CHROME, ENQUIRY_POPUP, CTA_BAND } from "@/src/lib/cms-groups/site"
 import { getContact } from "@/src/lib/pages/siteSettings";
 import SiteContentProvider from "@/src/components/shared/SiteContentProvider";
 
-const poppins = Poppins({
+/**
+ * Urbanist, the Experience My India house face (same family the parent site
+ * uses), so both sites read as one brand. A variable font: one file covers the
+ * 400 body copy and the 800-900 headings. Preloaded so the swap does not
+ * re-flow the hero text (CLS).
+ */
+const urbanist = Urbanist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-urbanist",
   display: "swap",
-  // Keep preloading: without it Poppins lands after first paint and the swap
-  // re-flows hero text (CLS 0.23 on /guides/), which costs far more than the
-  // small LCP gain from not competing with the hero image.
   preload: true,
 });
 
@@ -76,14 +78,14 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* No Google Fonts preconnect: Poppins is self-hosted by next/font, so
+        {/* No Google Fonts preconnect: Urbanist is self-hosted by next/font, so
             those early connections were opened and never used. */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         {/* Site photos load straight from the R2 bucket. (Cloudinary images
             went through /_next/image, so the browser never connected there.) */}
         {R2_ORIGIN && <link rel="dns-prefetch" href={R2_ORIGIN} />}
       </head>
-      <body className={`${poppins.className} antialiased`} suppressHydrationWarning>
+      <body className={`${urbanist.variable} ${urbanist.className} antialiased`} suppressHydrationWarning>
         <JsonLd
           data={[organizationSchema(contact), websiteSchema(), localBusinessSchema(contact)]}
         />

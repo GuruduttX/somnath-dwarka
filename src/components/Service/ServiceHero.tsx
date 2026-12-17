@@ -63,7 +63,7 @@ export default function ServiceHero({
       <div className="max-w-4xl mx-auto text-center">
 
         {/* Eyebrow pill */}
-        <div className="inline-flex items-center gap-2 border border-orange-200 rounded-full px-4 py-2 text-[13px] text-orange-700 mb-6">
+        <div className="inline-flex items-center gap-2 border border-[#e6e3dc] rounded-full px-4 py-2 text-[13px] text-orange-700 mb-6">
           <Sparkles className="w-3.5 h-3.5" />
           {eyebrow}
         </div>
@@ -71,7 +71,7 @@ export default function ServiceHero({
         {/* Title */}
         <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-semibold text-gray-900 leading-[1.1] tracking-tight mb-5">
           {titleStart}{" "}
-          <span className="text-orange-500">{titleHighlight}</span>
+          <span className="text-[#63687a]">{titleHighlight}</span>
         </h1>
 
         {/* Description */}
@@ -100,7 +100,7 @@ export default function ServiceHero({
           {pills.map((pill) => (
             <div
               key={pill.label}
-              className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-[13px] text-gray-600 bg-white hover:border-orange-200 hover:text-orange-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-[13px] text-gray-600 bg-white hover:border-[#e6e3dc] hover:text-orange-700 transition-colors cursor-pointer"
             >
               {pill.icon}
               {pill.label}

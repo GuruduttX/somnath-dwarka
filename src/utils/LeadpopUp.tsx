@@ -119,22 +119,22 @@ export default function LeadPopup() {
 
           {/* ── Close button — sticky, never clipped ── */}
           <button className="lp-close-btn" onClick={close} aria-label="Close">
-            <X size={15} color="#7A5C3A" />
+            <X size={15} color="#63687a" />
           </button>
 
           {/* ── Header ── */}
           <div className="lp-header">
             <div style={{ paddingRight: 8 }}>
               {success ? (
-                <div style={{ fontSize: 12, color: "#A0836A", fontWeight: 600, letterSpacing: ".5px", textTransform: "uppercase", marginBottom: 4 }}>
+                <div style={{ fontSize: 12, color: "#63687a", fontWeight: 600, letterSpacing: ".5px", textTransform: "uppercase", marginBottom: 4 }}>
                   All Done
                 </div>
               ) : (
-                <div style={{ fontSize: 12, color: "#A0836A", fontWeight: 600, letterSpacing: ".6px", textTransform: "uppercase", marginBottom: 4 }}>
+                <div style={{ fontSize: 12, color: "#63687a", fontWeight: 600, letterSpacing: ".6px", textTransform: "uppercase", marginBottom: 4 }}>
                   Step {step} of {TOTAL_STEPS}
                 </div>
               )}
-              <div style={{ fontSize: 18, fontWeight: 700, color: "#2D1A0E", marginBottom: 14 }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#1a2b49", marginBottom: 14 }}>
                 {stepTitle}
               </div>
             </div>
@@ -252,10 +252,10 @@ function Step2({ form, setForm, onNext, onBack }: any) {
           <Check size={14} />
         </div>
         <div>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#2D1A0E" }}>
-            Awesome, <span style={{ color: "#E87722" }}>{form.name || "Traveler"}</span>!
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#1a2b49" }}>
+            Awesome, <span style={{ color: "#ff5b00" }}>{form.name || "Traveler"}</span>!
           </div>
-          <div style={{ fontSize: 13, color: "#A0836A" }}>
+          <div style={{ fontSize: 13, color: "#63687a" }}>
             Who are you planning this trip with?
           </div>
         </div>
@@ -297,10 +297,10 @@ function Step3({ form, setForm, handleSubmit, loading, onBack }: any) {
           <Check size={14} />
         </div>
         <div>
-          <div style={{ fontSize: 15, fontWeight: 700, color: "#2D1A0E" }}>
-            Almost there, <span style={{ color: "#E87722" }}>{form.name || "Traveler"}</span>!
+          <div style={{ fontSize: 15, fontWeight: 700, color: "#1a2b49" }}>
+            Almost there, <span style={{ color: "#ff5b00" }}>{form.name || "Traveler"}</span>!
           </div>
-          <div style={{ fontSize: 13, color: "#A0836A" }}>
+          <div style={{ fontSize: 13, color: "#63687a" }}>
             How soon would you like to book?
           </div>
         </div>
@@ -323,7 +323,7 @@ function Step3({ form, setForm, handleSubmit, loading, onBack }: any) {
             </div>
             <span className="lp-option-label">{opt}</span>
             {loading && selected && (
-              <span style={{ marginLeft: "auto", fontSize: 12, color: "#A0836A" }}>Sending…</span>
+              <span style={{ marginLeft: "auto", fontSize: 12, color: "#63687a" }}>Sending…</span>
             )}
           </div>
         )
@@ -359,22 +359,22 @@ function Success({ onClose }: { onClose: () => void }) {
           <CheckCircle2 size={32} />
         </div>
 
-        <h2 style={{ fontSize: 30, fontWeight: 800, color: "#3A1F0D", margin: "0 0 6px", lineHeight: 1.1 }}>
+        <h2 style={{ fontSize: 30, fontWeight: 800, color: "#1a2b49", margin: "0 0 6px", lineHeight: 1.1 }}>
           Jai Shri Krishna!
         </h2>
-        <p style={{ fontSize: 17, fontWeight: 600, color: "#7A4820", margin: "0 0 16px" }}>
+        <p style={{ fontSize: 17, fontWeight: 600, color: "#63687a", margin: "0 0 16px" }}>
           We&apos;ll Call You Shortly
         </p>
 
         {/* Divider */}
         <div style={{
           width: 32, height: 2, borderRadius: 99, margin: "0 auto 16px",
-          background: "linear-gradient(90deg,transparent,#C8700A,transparent)",
+          background: "linear-gradient(90deg,transparent,#c24400,transparent)",
         }} />
 
-        <p style={{ fontSize: 14, lineHeight: 1.8, color: "#8A6040", marginBottom: 28, maxWidth: 260 }}>
+        <p style={{ fontSize: 14, lineHeight: 1.8, color: "#63687a", marginBottom: 28, maxWidth: 260 }}>
           Our pilgrimage expert will WhatsApp you within{" "}
-          <strong style={{ color: "#4A2710", fontWeight: 600 }}>30 minutes</strong>{" "}
+          <strong style={{ color: "#1a2b49", fontWeight: 600 }}>30 minutes</strong>{" "}
           with your personalised itinerary and package details.
         </p>
 
@@ -409,11 +409,11 @@ function Success({ onClose }: { onClose: () => void }) {
           onClick={onClose}
           style={{
             marginTop: 18, background: "none", border: "none", cursor: "pointer",
-            fontSize: 13, color: "#9A7055", letterSpacing: ".3px",
+            fontSize: 13, color: "#63687a", letterSpacing: ".3px",
             transition: "color .15s",
           }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#3A1F0D" }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#9A7055" }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#1a2b49" }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#63687a" }}
         >
           Continue browsing →
         </button>
@@ -431,12 +431,12 @@ function BackButton({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       style={{
         background: "none", border: "none", cursor: "pointer",
-        fontSize: 13, color: "#A0836A", padding: "4px 0",
+        fontSize: 13, color: "#63687a", padding: "4px 0",
         display: "inline-flex", alignItems: "center", gap: 4,
         transition: "color .15s",
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#3A1F0D" }}
-      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#A0836A" }}
+      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#1a2b49" }}
+      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#63687a" }}
     >
       ← Back
     </button>

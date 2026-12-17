@@ -33,7 +33,7 @@ export default function HotelCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-600 via-amber-500 to-yellow-400 shadow-xl shadow-amber-300/30"
+            className="relative overflow-hidden rounded-xl bg-[#ff5b00] shadow-xl "
           >
             {/* Dot pattern */}
             <div
@@ -51,12 +51,12 @@ export default function HotelCTA() {
 
             <div className="relative px-8 md:px-16 py-12 md:py-14 text-center text-white">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3 py-1 text-xs font-semibold tracking-widest uppercase mb-5">
+              <div className="items-center gap-1.5 inline-flex mb-5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffb07f]">
                 <Sparkles size={10} className="opacity-80" />
                 Vrindavan Hotel Booking
               </div>
 
-              <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+              <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-4">
                 Plan Your Peaceful Stay
                 <br className="hidden md:block" /> in Vrindavan
               </h2>

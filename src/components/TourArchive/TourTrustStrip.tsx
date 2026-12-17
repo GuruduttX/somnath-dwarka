@@ -33,7 +33,7 @@ export default function TourTrustStrip() {
   const [form, setForm] = useState({name:"", phone:""});
   
   return (
-    <section id="trust" className="bg-[linear-gradient(180deg,#FFF7ED_0%,#ffffff_100%)] border-t border-amber-100">
+    <section id="trust" className="bg-[linear-gradient(180deg,#FFF7ED_0%,#ffffff_100%)] border-t border-[#e6e3dc]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-20 py-6 sm:py-10">
         <motion.div
           className="md:hidden mb-6"
@@ -55,11 +55,11 @@ export default function TourTrustStrip() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
                 viewport={{ once: true }}
-                className="flex-shrink-0 w-[130px] bg-white rounded-2xl p-3 shadow-md border border-amber-100/80 text-center"
+                className="flex-shrink-0 w-[130px] bg-white rounded-xl p-3 shadow-md border border-[#e6e3dc] text-center"
               >
                 <div
                   className="h-9 w-9 mx-auto flex items-center justify-center rounded-xl 
-                bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 text-white shadow-lg mb-2"
+ bg-[#ff5b00] text-white shadow-lg mb-2"
                 >
                   <Icon size={16} />
                 </div>
@@ -90,8 +90,8 @@ export default function TourTrustStrip() {
                 className="flex items-center gap-4 group"
               >
                 <div
-                  className="h-12 w-12 flex-shrink-0 flex items-center justify-center rounded-2xl 
-                bg-amber-50 text-amber-600 shadow-sm group-hover:bg-gradient-to-r group-hover:from-orange-500 group-hover:via-amber-500 group-hover:to-yellow-400 group-hover:text-white transition-all duration-300"
+                  className="h-12 w-12 flex-shrink-0 flex items-center justify-center rounded-xl 
+ bg-amber-50 text-amber-600 shadow-sm group-hover:bg-gradient-to-r group-hover:from-orange-500 group-hover:via-amber-500 group-hover:to-yellow-400 group-hover:text-white transition-all duration-300"
                 >
                   <Icon size={22} />
                 </div>

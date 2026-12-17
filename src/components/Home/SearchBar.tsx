@@ -11,8 +11,8 @@ const SearchBar = () => {
         <div className="grid grid-cols-2 sm:flex gap-3 mt-8 w-full">
           <button
             onClick={() => setService("tour")}
-            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-3xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
-              service === "tour"
+            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
+ service === "tour"
                 ? "bg-amber-600 text-white shadow-lg"
                 : "bg-white hover:bg-pink-50"
             }`}
@@ -23,8 +23,8 @@ const SearchBar = () => {
 
           <button
             onClick={() => setService("taxi")}
-            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-3xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
-              service === "taxi"
+            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
+ service === "taxi"
                 ? "bg-amber-600 text-white shadow-lg"
                 : "bg-white hover:bg-pink-50"
             }`}
@@ -35,8 +35,8 @@ const SearchBar = () => {
 
           <button
             onClick={() => setService("hotel")}
-            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-3xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
-              service === "hotel"
+            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
+ service === "hotel"
                 ? "bg-amber-600 text-white shadow-lg"
                 : "bg-white hover:bg-pink-50"
             }`}
@@ -47,8 +47,8 @@ const SearchBar = () => {
 
           <button
             onClick={() => setService("puja")}
-            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-3xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
-              service === "puja"
+            className={`px-3 py-2.5 md:px-5 md:py-3 text-xs md:text-base rounded-xl flex items-center gap-1.5 md:gap-2 font-medium transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
+ service === "puja"
                 ? "bg-amber-600 text-white shadow-lg"
                 : "bg-white hover:bg-pink-50"
             }`}
@@ -76,7 +76,7 @@ const SearchBar = () => {
               className="flex-1 px-4 py-2 md:py-3 outline-none bg-transparent text-sm md:text-base text-gray-700 placeholder-gray-400"
             />
 
-            <button className="bg-gradient-to-r from-orange-500 to-amber-600 text-white px-4 md:px-7 py-2 md:py-3 rounded-full flex items-center gap-2 hover:scale-105 hover:shadow-lg transition cursor-pointer font-medium">
+            <button className="bg-[#ff5b00] text-white px-4 md:px-7 py-2 md:py-3 rounded-full flex items-center gap-2 hover:scale-105 hover:shadow-lg transition cursor-pointer font-medium">
               <Search size={18} />
               <span className="hidden sm:inline">Search</span>
             </button>

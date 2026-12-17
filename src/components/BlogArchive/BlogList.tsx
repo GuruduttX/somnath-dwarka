@@ -86,7 +86,7 @@ const BlogList: React.FC = () => {
                         <p className="text-[11px] font-semibold uppercase tracking-widest text-orange-400">
                             Spiritual Knowledge Hub
                         </p>
-                        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+                        <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49]">
                             Latest Blogs
                         </h2>
                     </div>
@@ -95,7 +95,7 @@ const BlogList: React.FC = () => {
                     <div className="relative">
                         <button
                             onClick={() => setShowAuthorDropdown(!showAuthorDropdown)}
-                            className="flex items-center gap-2 rounded-xl border border-orange-100 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-orange-300 hover:bg-orange-50"
+                            className="flex items-center gap-2 rounded-xl border border-[#e6e3dc] bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-orange-300 hover:bg-orange-50"
                         >
                             <User size={14} className="text-orange-400" />
                             {selectedAuthor ? selectedAuthor : "All Authors"}
@@ -106,7 +106,7 @@ const BlogList: React.FC = () => {
                         </button>
 
                         {showAuthorDropdown && (
-                            <div className="absolute right-0 z-20 mt-2 w-48 overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-xl">
+                            <div className="absolute right-0 z-20 mt-2 w-48 overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-xl">
                                 <button
                                     onClick={() => { setSelectedAuthor(""); setShowAuthorDropdown(false); }}
                                     className="w-full px-4 py-2.5 text-left text-sm font-medium text-orange-500 hover:bg-orange-50"
@@ -135,9 +135,9 @@ const BlogList: React.FC = () => {
                             key={cat}
                             onClick={() => { setActiveCategory(cat); setSelectedAuthor(""); setPage(1); }}
                             className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 ${
-                                activeCategory === cat && !selectedAuthor
-                                    ? "bg-orange-500 text-white shadow-md shadow-orange-200"
-                                    : "border border-orange-100 bg-white text-gray-600 hover:border-orange-300 hover:text-orange-600"
+ activeCategory === cat && !selectedAuthor
+                                    ? "bg-orange-500 text-white shadow-md "
+                                    : "border border-[#e6e3dc] bg-white text-gray-600 hover:border-orange-300 hover:text-orange-600"
                             }`}
                         >
                             {cat}
@@ -151,7 +151,7 @@ const BlogList: React.FC = () => {
                         <Link
                             key={card.id}
                             href={`/blog/${card.slug}`}
-                            className="group flex flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-100/60"
+                            className="group flex flex-col overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#e6e3dc] hover:shadow-lg "
                         >
                             {/* Image */}
                             <div className="relative h-44 w-full overflow-hidden cursor-pointer">
@@ -180,7 +180,7 @@ const BlogList: React.FC = () => {
                                 </p>
 
                                 {/* Footer */}
-                                <div className="flex items-center justify-between border-t border-orange-50 pt-3">
+                                <div className="flex items-center justify-between border-t border-[#e6e3dc] pt-3">
                                     <div className="flex items-center gap-1.5">
                                         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100">
                                             <User size={11} className="text-orange-500" />
@@ -202,7 +202,7 @@ const BlogList: React.FC = () => {
                 {/* ── EMPTY STATE ──────────────────────────────────── */}
                 {currBlogs.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-20 text-center">
-                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100">
+                        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-orange-100">
                             <BookOpen size={28} className="text-orange-400" />
                         </div>
                         <p className="text-base font-semibold text-gray-700">No blogs found</p>

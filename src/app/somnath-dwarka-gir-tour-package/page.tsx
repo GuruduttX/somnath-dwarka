@@ -9,6 +9,8 @@ import {
 import PageShell from "@/src/components/shared/PageShell";
 import Faq from "@/src/components/shared/Faq";
 import RelatedLinks from "@/src/components/shared/RelatedLinks";
+import HubGuides from "@/src/components/templates/HubGuides";
+import { CORE_HUB_DESTINATIONS } from "@/src/config/structure";
 import JsonLd from "@/src/components/seo/JsonLd";
 import { GIR_HUB_SLUG, getHubBySlug, getPublishedHubSpokes, girPackagePath } from "@/src/lib/content";
 import type { GirSeedPackage } from "@/src/lib/seed/girPackages";
@@ -22,7 +24,6 @@ import type { TourPackage } from "@/src/utils/TourData";
 import PackageExplorer from "@/src/components/TourArchive/PackageExplorer";
 import TourArchiveCTA from "@/src/components/TourArchive/TourArchiveCTA";
 import CustomPackageCTA from "@/src/components/shared/CustomPackageCTA";
-import HangingDiyas from "@/src/components/TourArchive/HangingDiyas";
 import PackageHubHero from "@/src/components/TourArchive/PackageHubHero";
 import HubContent from "@/src/components/hub/HubContent";
 import { faqOf, s, bool, verifiedValue, relatedOf, h1Of, titleOf } from "@/src/lib/cms";
@@ -71,10 +72,10 @@ const FALLBACK_CARD_IMAGES = [
 // Wraps the "Tour Package" phrase in the CMS-authored H1 with the warm orange
 // gradient, case-insensitively, leaving the rest of the headline as-is.
 function highlightHeadline(text: string) {
-  const parts = text.split(/(tour package)/i);
+  const parts = text.split(/(tour packages?)/i);
   return parts.map((part, i) =>
-    /^tour package$/i.test(part) ? (
-      <span key={i} className="pkg-headline-grad inline-block pr-[0.12em] pb-[0.05em] italic">
+    /^tour packages?$/i.test(part) ? (
+      <span key={i} className="pkg-headline-grad">
         {part}
       </span>
     ) : (
@@ -256,7 +257,7 @@ export default async function GirPackagePillarPage() {
           ) : (
             <>
               {c.headline.lead}{" "}
-              <span className="pkg-headline-grad inline-block pr-[0.12em] pb-[0.1em] italic">{c.headline.highlight}</span>
+              <span className="pkg-headline-grad">{c.headline.highlight}</span>
             </>
           )
         }
@@ -281,15 +282,13 @@ export default async function GirPackagePillarPage() {
 
       {/* ── PACKAGE GRIDS ── */}
       <div className="relative bg-white">
-        <HangingDiyas />
-
         {/* Section intro */}
-        <div className="relative z-20 mx-auto max-w-3xl px-4 pt-14 text-center sm:pt-16">
-          <h2 className="font-playfair mt-20 text-4xl font-black leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            <span className="text-orange-500">{c.intro.headingHighlight}</span>
-            <span className="mt-1 block text-[#111827]">{c.intro.headingRest}</span>
+        <div className="mx-auto w-full max-w-[1280px] px-4 pt-12 md:px-6">
+          <h2 className="text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px]">
+            {c.intro.headingHighlight}{" "}
+            <span className="text-[#63687a]">{c.intro.headingRest}</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-500 sm:text-lg">
+          <p className="mt-3 max-w-[880px] text-[16px] leading-[26px] text-[#3f4451]">
             {c.intro.text}
           </p>
         </div>
@@ -309,6 +308,8 @@ export default async function GirPackagePillarPage() {
       {hub ? <HubContent hub={hub} /> : null}
 
       <CustomPackageCTA />
+
+      <HubGuides destinations={CORE_HUB_DESTINATIONS["/somnath-dwarka-gir-tour-package/"]} combined />
 
       <Faq items={pillarFaq} heading={c.faqHeading} subheading={c.faqSubheading} />
 

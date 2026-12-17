@@ -5,7 +5,12 @@ import Faq from "@/src/components/shared/Faq";
 import CtaBand from "@/src/components/shared/CtaBand";
 import RelatedLinks from "@/src/components/shared/RelatedLinks";
 import JsonLd from "@/src/components/seo/JsonLd";
-import { buildRelatedLinks } from "@/src/lib/links";
+import { permanentRedirect } from "next/navigation";
+import { buildRelatedLinks, moneyRelated } from "@/src/lib/links";
+import { PATH_REDIRECTS } from "@/src/config/structure";
+import { getMergedSpokeGuide } from "@/src/lib/placeHubs";
+import { MergedSpokePage, mergedGuideMetadata } from "./MergedGuidePage";
+import { linkImage } from "@/src/components/shared/RelatedLinks";
 import { destinationPath, destinationTopicPath } from "@/src/lib/destinationRoutes";
 import { getDatasetItem } from "@/src/lib/datasets/store";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
@@ -25,9 +30,12 @@ const findTopic = (destination: string, topic: string) =>
   getDatasetItem(TEMPLE_TOPICS_DATASET, `${destination}/${topic}`);
 
 export async function templeMetadata(destination: string, topic: string) {
-  const t = await findTopic(destination, topic);
+  const path = destinationTopicPath(destination, topic);
+  if (PATH_REDIRECTS[path]) return {};
+  const [t, guide] = await Promise.all([findTopic(destination, topic), getMergedSpokeGuide(path)]);
   if (!t) return {};
-  return buildMetadata({ title: t.title, description: t.answer_first, path: destinationTopicPath(destination, topic) });
+  if (guide) return mergedGuideMetadata(guide, path, t.title, t.h1 || t.title);
+  return buildMetadata({ title: t.title, description: t.answer_first, path });
 }
 
 export async function templeExists(destination: string, topic: string) {
@@ -44,12 +52,32 @@ function sessionIcon(label: string, open: string) {
 }
 
 export default async function TempleInfo({ destination, topic }: { destination: string; topic: string }) {
-  const [t, parent, c] = await Promise.all([
+  // A second spoke on the same topic answers with its twin (src/config/structure.ts).
+  const moved = PATH_REDIRECTS[destinationTopicPath(destination, topic)];
+  if (moved) permanentRedirect(moved);
+  const [t, parent, c, guide] = await Promise.all([
     findTopic(destination, topic),
     getDatasetItem(PILLARS_DATASET, destination),
     getPageContent(TEMPLE_TOPIC_TEMPLATE_PAGE),
+    getMergedSpokeGuide(destinationTopicPath(destination, topic)),
   ]);
   if (!t) return null;
+
+  // The guide written for this topic now lives here (its /guides/ URL 301s).
+  if (guide) {
+    const area = parent?.destination ?? destination;
+    return (
+      <MergedSpokePage
+        guide={guide}
+        path={destinationTopicPath(destination, topic)}
+        parent={{ name: area, path: destinationPath(destination) }}
+        topicName={t.h1 || t.title}
+        areaName={area}
+        destination={destination}
+        image={{ src: linkImage(destinationPath(destination)), alt: area }}
+      />
+    );
+  }
 
   // The route param is the page slug, so this compares the slug (kept as it was).
   const kicker = topic === "darshan" ? c.kickers.darshan : c.kickers.other;
@@ -62,6 +90,7 @@ export default async function TempleInfo({ destination, topic }: { destination: 
     pillar: { target: parentPath, anchor: fillVars(c.pillarAnchor, v) },
     money: "packages",
     siblings: toLinks(c.related),
+    extra: moneyRelated(selfPath, destination),
   });
 
   return (
@@ -93,14 +122,13 @@ export default async function TempleInfo({ destination, topic }: { destination: 
       </div>
 
       {/* ── Timings timeline ── */}
-      <section id="timings" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-10 sm:px-6 lg:px-8">
+      <section id="timings" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto scroll-mt-24 py-10">
         <Reveal className="mb-7">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700">
+          <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             <Sparkles size={12} />
             {c.timings.eyebrow}
           </span>
-          <h2 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-[#2a1a10] sm:text-[1.9rem]">
-            <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-orange-500 to-amber-400" />
+          <h2 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-[#1a2b49] sm:text-[1.9rem]">
             {c.timings.title}
           </h2>
         </Reveal>
@@ -114,12 +142,12 @@ export default async function TempleInfo({ destination, topic }: { destination: 
               return (
                 <Reveal key={r.label} delay={i * 0.07}>
                   <li className="relative flex items-center gap-4 pl-0">
-                    <span className="z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_8px_20px_rgba(234,88,12,0.28)] ring-4 ring-[#FFF8F1]">
+                    <span className="z-10 grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#ff5b00] text-white ring-4 ring-[#fff6f0]">
                       <Icon size={22} />
                     </span>
-                    <div className="flex flex-1 flex-wrap items-center justify-between gap-2 rounded-2xl border border-orange-100 bg-white px-5 py-4 shadow-[0_8px_26px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-[0_14px_36px_rgba(234,88,12,0.12)]">
-                      <span className="text-[15px] font-bold text-[#2a1a10]">{r.label}</span>
-                      <span className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(120deg,#FFF3E4,#FFE7CE)] px-3.5 py-1.5 text-[13.5px] font-black tabular-nums text-orange-700">
+                    <div className="flex flex-1 flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6e3dc] bg-white px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 ">
+                      <span className="text-[15px] font-bold text-[#1a2b49]">{r.label}</span>
+                      <span className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(120deg,#fff6f0,#ffeadb)] px-3.5 py-1.5 text-[13.5px] font-black tabular-nums text-orange-700">
                         {r.open}
                         {r.close && r.close !== "—" ? <span className="text-orange-400">→</span> : null}
                         {r.close && r.close !== "—" ? r.close : null}
@@ -135,8 +163,8 @@ export default async function TempleInfo({ destination, topic }: { destination: 
         {/* verify + official source */}
         <Reveal delay={0.1}>
           <div
-            className={`mt-7 flex flex-col gap-3 rounded-2xl border px-5 py-4 sm:flex-row sm:items-center sm:justify-between ${
-              t.verified ? "border-emerald-200 bg-emerald-50/60" : "border-amber-200 bg-amber-50/60"
+            className={`mt-7 flex flex-col gap-3 rounded-xl border px-5 py-4 sm:flex-row sm:items-center sm:justify-between ${
+ t.verified ? "border-emerald-200 bg-emerald-50/60" : "border-[#e6e3dc] bg-[#f8f7f4]"
             }`}
           >
             <span className={`inline-flex items-center gap-2 text-[13.5px] font-semibold ${t.verified ? "text-emerald-700" : "text-amber-700"}`}>
@@ -147,7 +175,7 @@ export default async function TempleInfo({ destination, topic }: { destination: 
               href={t.official_source_url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-orange-700 shadow-sm ring-1 ring-orange-100 transition hover:ring-orange-300"
+              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-orange-700 shadow-sm ring-1 ring-[#e6e3dc] transition hover:ring-orange-300"
             >
               {c.timings.sourceLabel}
               <ExternalLink size={14} />
@@ -157,14 +185,13 @@ export default async function TempleInfo({ destination, topic }: { destination: 
       </section>
 
       {/* ── Know before you go ── */}
-      <section id="rules" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8">
+      <section id="rules" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto scroll-mt-24 py-8">
         <Reveal className="mb-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700">
+          <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             <Sparkles size={12} />
             {c.rules.eyebrow}
           </span>
-          <h2 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-[#2a1a10] sm:text-[1.9rem]">
-            <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-orange-500 to-amber-400" />
+          <h2 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-[#1a2b49] sm:text-[1.9rem]">
             {c.rules.title}
           </h2>
         </Reveal>
@@ -175,12 +202,12 @@ export default async function TempleInfo({ destination, topic }: { destination: 
             { icon: Camera, title: c.rules.photographyTitle, text: t.photography_rule },
           ].map((c, i) => (
             <Reveal key={c.title} delay={i * 0.08}>
-              <div className="group h-full rounded-3xl border border-orange-100 bg-white p-6 shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(234,88,12,0.12)]">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md transition-transform duration-300 group-hover:scale-110">
+              <div className="group h-full rounded-xl border border-[#e6e3dc] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 ">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md transition-transform duration-300 group-hover:scale-110">
                   <c.icon size={22} />
                 </span>
-                <p className="mt-4 text-[15.5px] font-black text-[#2a1a10]">{c.title}</p>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#6b4c38]">{c.text}</p>
+                <p className="mt-4 text-[15.5px] font-black text-[#1a2b49]">{c.title}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#63687a]">{c.text}</p>
               </div>
             </Reveal>
           ))}

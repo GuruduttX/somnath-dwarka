@@ -13,7 +13,7 @@ export default function CredentialsBar() {
   if (!shown.length) return null;
 
   return (
-    <section aria-label="Our credentials" className="border-y border-orange-100 bg-orange-50/40">
+    <section aria-label="Our credentials" className="border-y border-[#e6e3dc] bg-[#f8f7f4]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-3">
         {shown.map((c) => (
           <span key={c.key} className="text-xs font-medium text-gray-700">

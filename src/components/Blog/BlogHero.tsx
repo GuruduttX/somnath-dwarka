@@ -29,7 +29,7 @@ export default function BlogHero({
       className="relative overflow-hidden pt-16"
       style={{
         background:
-          "radial-gradient(ellipse at 30% 40%, #8b3a0a 0%, #5c1f05 40%, #2e0e02 100%)",
+          "radial-gradient(ellipse at 30% 40%, #1a2b49 0%, #1a2b49 40%, #1a2b49 100%)",
       }}
     >
       {/* Mandala watermark */}
@@ -48,7 +48,7 @@ export default function BlogHero({
               cx="100"
               cy="100"
               r={r}
-              stroke="#f5b942"
+              stroke="#ff8f4d"
               strokeWidth="1.2"
             />
           ))}
@@ -58,7 +58,7 @@ export default function BlogHero({
             y1="5"
             x2="100"
             y2="195"
-            stroke="#f5b942"
+            stroke="#ff8f4d"
             strokeWidth="0.8"
           />
 
@@ -67,7 +67,7 @@ export default function BlogHero({
             y1="100"
             x2="195"
             y2="100"
-            stroke="#f5b942"
+            stroke="#ff8f4d"
             strokeWidth="0.8"
           />
 
@@ -76,7 +76,7 @@ export default function BlogHero({
             y1="33"
             x2="167"
             y2="167"
-            stroke="#f5b942"
+            stroke="#ff8f4d"
             strokeWidth="0.8"
           />
 
@@ -85,7 +85,7 @@ export default function BlogHero({
             y1="33"
             x2="33"
             y2="167"
-            stroke="#f5b942"
+            stroke="#ff8f4d"
             strokeWidth="0.8"
           />
         </svg>
@@ -97,8 +97,8 @@ export default function BlogHero({
 
         <nav
           className="
-            flex w-fit items-center gap-2
-            rounded-2xl
+ flex w-fit items-center gap-2
+            rounded-xl
             border border-white/[0.08]
             bg-white/[0.04]
             px-1 py-0.5
@@ -108,14 +108,14 @@ export default function BlogHero({
           <Link
             href="/"
             className="
-              flex items-center gap-2
+ flex items-center gap-2
               rounded-xl
               px-3 py-2
               text-sm font-medium
               text-white/60
               transition-all duration-200
               hover:bg-white/[0.06]
-              hover:text-[#FFD2A4]
+              hover:text-[#ffd0b0]
             "
           >
             <Home size={14} />
@@ -126,11 +126,11 @@ export default function BlogHero({
 
           <div
             className="
-              rounded-xl
+ rounded-xl
               bg-[rgba(255,140,40,0.12)]
               px-4 py-2
               text-sm font-semibold
-              text-[#FFD2A4]
+              text-[#ffd0b0]
             "
           >
             Blog
@@ -146,19 +146,7 @@ export default function BlogHero({
           
           {/* CATEGORY BADGE */}
           <span
-            className="
-              mb-4 inline-flex w-fit items-center gap-2
-              rounded-full
-              border border-amber-500/30
-              bg-amber-500/10
-              px-3.5 py-1.5
-              text-[11px]
-              font-semibold
-              uppercase
-              tracking-widest
-              text-amber-300
-              backdrop-blur-sm
-            "
+            className="items-center gap-1.5 mb-4 inline-flex w-fit text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
             {category}
@@ -167,7 +155,7 @@ export default function BlogHero({
           {/* TITLE */}
           <h1
             className="
-              font-serif
+ font-serif
               text-3xl
               font-bold
               leading-[1.15]
@@ -207,7 +195,7 @@ export default function BlogHero({
             
             <div
               className="
-                flex h-9 w-9 shrink-0 items-center justify-center
+ flex h-9 w-9 shrink-0 items-center justify-center
                 rounded-full
                 bg-amber-400
                 text-[13px]
@@ -235,7 +223,7 @@ export default function BlogHero({
             <Link href="/somnath-dwarka-tour-package/">
               <button
                 className="
-                  rounded-full
+ rounded-full
                   bg-orange-400
                   px-6 py-2.5
                   text-[13px]
@@ -254,7 +242,7 @@ export default function BlogHero({
 
             <button
               className="
-                flex items-center gap-1
+ flex items-center gap-1
                 text-[13px]
                 text-white/55
                 transition-all duration-300
@@ -272,7 +260,7 @@ export default function BlogHero({
           <img
             src={image}
             alt={title}
-            className="h-full w-full object-cover object-center rounded-2xl"
+            className="h-full w-full object-cover object-center rounded-xl"
           />
 
           {/* Overlay content */}
@@ -280,7 +268,7 @@ export default function BlogHero({
             {/* Darshan Open Badge */}
             <div
               className="
-                absolute right-3 top-3 flex items-center gap-2
+ absolute right-3 top-3 flex items-center gap-2
                 rounded-full
                 border border-white/10
                 bg-black/45
@@ -291,7 +279,7 @@ export default function BlogHero({
               <span className="relative flex h-2 w-2">
                 <span
                   className="
-                    absolute inline-flex h-full w-full
+ absolute inline-flex h-full w-full
                     animate-ping
                     rounded-full
                     bg-green-400
@@ -301,7 +289,7 @@ export default function BlogHero({
 
                 <span
                   className="
-                    relative inline-flex h-2 w-2
+ relative inline-flex h-2 w-2
                     rounded-full
                     bg-green-500
                   "
@@ -316,7 +304,7 @@ export default function BlogHero({
             {/* LOCATION */}
             <div
               className="
-                absolute bottom-3 left-3
+ absolute bottom-3 left-3
                 rounded-xl
                 border border-white/10
                 bg-black/45
@@ -337,7 +325,7 @@ export default function BlogHero({
       </div>
 
       {/* STATS BAR */}
-      <div className="border-t border-amber-500/10 bg-black/20">
+      <div className="border-t border-orange-500/10 bg-black/20">
         
         <div className="grid grid-cols-3 divide-x divide-white/[0.06]">
           {[
@@ -351,7 +339,7 @@ export default function BlogHero({
             >
               <p
                 className="
-                  font-serif
+ font-serif
                   text-xl
                   font-bold
                   text-amber-400
@@ -362,7 +350,7 @@ export default function BlogHero({
 
               <p
                 className="
-                  mt-0.5
+ mt-0.5
                   text-[10px]
                   uppercase
                   tracking-widest

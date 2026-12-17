@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Flame, CalendarDays, Users, MapPin, Sparkles, Check, CalendarClock, BedDouble, Clock, ShieldCheck, ArrowUpRight, Compass, Map, Building2, Calendar } from "lucide-react";
 import { buildMetadata, eventSchema, webPageSchema } from "@/src/lib/seo";
@@ -13,7 +13,11 @@ import { getFestival } from "@/src/lib/festivals";
 import { getPageContent } from "@/src/lib/pages/getPageContent";
 import { fillVars } from "@/src/lib/sectionCopy";
 import { rich, type RichBold } from "@/src/lib/pages/rich";
-import { buildRelatedLinks } from "@/src/lib/links";
+import { buildRelatedLinks, moneyRelated } from "@/src/lib/links";
+import { PATH_REDIRECTS, guideDestination } from "@/src/config/structure";
+import { getMergedSpokeGuide } from "@/src/lib/placeHubs";
+import { MergedSpokePage, mergedGuideMetadata } from "@/src/components/templates/MergedGuidePage";
+import { linkImage } from "@/src/components/shared/RelatedLinks";
 import { FESTIVAL_DETAIL_PAGE } from "../content";
 import FestivalDetailHero from "@/src/components/festivals/FestivalDetailHero";
 import Reveal from "@/src/components/templates/destination/Reveal";
@@ -24,13 +28,17 @@ type Params = { params: Promise<{ festival: string }> };
 /* Prerenders the code festivals; ones added through the CMS (a site_festivals item or a published
    Festival item, which wins for its slug) render on first visit. Shared copy: ../content.ts. */
 export function generateStaticParams() {
-  return SEED_FESTIVALS.map((f) => ({ festival: f.slug }));
+  // Twin festival pages 301 on request (src/config/structure.ts PATH_REDIRECTS); they are not prerendered.
+  return SEED_FESTIVALS.filter((f) => !PATH_REDIRECTS[`/festivals/${f.slug}/`]).map((f) => ({ festival: f.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { festival } = await params;
-  const f = await getFestival(festival);
+  const path = `/festivals/${festival}/`;
+  if (PATH_REDIRECTS[path]) return {};
+  const [f, guide] = await Promise.all([getFestival(festival), getMergedSpokeGuide(path)]);
   if (!f) return {};
+  if (guide) return mergedGuideMetadata(guide, path, f.metaTitle, "Festivals");
   return buildMetadata({ title: f.metaTitle, description: f.metaDescription, path: `/festivals/${festival}/` });
 }
 
@@ -40,23 +48,41 @@ const DateBold: RichBold = ({ children }) => <strong className="font-semibold">{
 function Head({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
     <Reveal className="mb-6">
-      <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700">
+      <span className="items-center gap-1.5 inline-flex text-[12px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
         <Sparkles size={12} />
         {eyebrow}
       </span>
-      <h2 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-[#2a1a10] sm:text-[1.9rem]">
-        <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-orange-500 to-amber-400" />
+      <h2 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-[#1a2b49] sm:text-[1.9rem]">
         {title}
       </h2>
-      {sub ? <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-[#6b4c38]">{sub}</p> : null}
+      {sub ? <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-[#63687a]">{sub}</p> : null}
     </Reveal>
   );
 }
 
 export default async function FestivalPage({ params }: Params) {
   const { festival } = await params;
-  const f = await getFestival(festival);
+  const path = `/festivals/${festival}/`;
+  const moved = PATH_REDIRECTS[path];
+  if (moved) permanentRedirect(moved);
+  const [f, guide] = await Promise.all([getFestival(festival), getMergedSpokeGuide(path)]);
   if (!f) notFound();
+
+  // The guide written for this festival now lives here (its /guides/ URL 301s).
+  if (guide) {
+    return (
+      <MergedSpokePage
+        guide={guide}
+        path={path}
+        parent={{ name: "Festivals", path: "/festivals/" }}
+        topicName={f.festival}
+        areaName={f.city}
+        destination={guideDestination(festival)}
+        image={{ src: f.image || linkImage("/festivals/"), alt: f.festival }}
+        extraSchema={null}
+      />
+    );
+  }
   const vars = { festival: f.festival, city: f.city, venue: f.event_venue };
   const c = await getPageContent(FESTIVAL_DETAIL_PAGE);
   const v = (text: string) => fillVars(text, vars);
@@ -69,6 +95,7 @@ export default async function FestivalPage({ params }: Params) {
       { target: "/somnath-dwarka-taxi-service/", anchor: "book a cab for the festival", type: "money" },
       { target: "/hotels/", anchor: "find a place to stay", type: "money" },
     ],
+    extra: moneyRelated(`/festivals/${festival}/`, guideDestination(festival)),
   });
 
   const glance = [
@@ -110,16 +137,16 @@ export default async function FestivalPage({ params }: Params) {
       />
 
       {/* ── At a glance ── */}
-      <section id="at-a-glance" className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <section id="at-a-glance" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-10">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {glance.map((g, i) => (
             <Reveal key={g.label} delay={i * 0.06}>
-              <div className="group h-full rounded-3xl border border-orange-100 bg-white p-5 text-center shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(234,88,12,0.12)]">
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md transition-transform duration-300 group-hover:scale-110">
+              <div className="group h-full rounded-xl border border-[#e6e3dc] bg-white p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 ">
+                <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md transition-transform duration-300 group-hover:scale-110">
                   <g.icon size={22} />
                 </span>
                 <p className="mt-3 text-[11px] font-bold uppercase tracking-wide text-orange-400">{g.label}</p>
-                <p className="mt-1 text-[14.5px] font-bold leading-snug text-[#2a1a10]">{g.value}</p>
+                <p className="mt-1 text-[14.5px] font-bold leading-snug text-[#1a2b49]">{g.value}</p>
               </div>
             </Reveal>
           ))}
@@ -127,29 +154,29 @@ export default async function FestivalPage({ params }: Params) {
       </section>
 
       {/* ── Rituals ── */}
-      <section id="rituals" className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <section id="rituals" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-8">
         <Head eyebrow={v(c.rituals.eyebrow)} title={v(c.rituals.title)} />
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-orange-100 bg-[linear-gradient(135deg,#FFF8F1_0%,#FFEEDD_100%)] p-6 shadow-[0_16px_44px_rgba(234,88,12,0.08)] sm:p-8">
+          <div className="relative overflow-hidden rounded-xl border border-[#e6e3dc] bg-[linear-gradient(135deg,#FFF8F1_0%,#FFEEDD_100%)] p-6 sm:p-8">
             <span className="pointer-events-none absolute -right-4 -top-6 select-none font-serif text-[120px] leading-none text-orange-500/[0.06]">ॐ</span>
             <div className="mb-3"><FactTag type="faith" /></div>
-            <p className="relative max-w-3xl text-[15.5px] leading-[1.9] text-[#4a3527]">{f.rituals}</p>
+            <p className="relative max-w-3xl text-[15.5px] leading-[1.9] text-[#1a2b49]">{f.rituals}</p>
           </div>
         </Reveal>
       </section>
 
       {/* ── Highlights ── */}
       {f.highlights?.length ? (
-        <section id="highlights" className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <section id="highlights" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-8">
           <Head eyebrow={v(c.highlights.eyebrow)} title={v(c.highlights.title)} />
           <div className="grid gap-4 sm:grid-cols-2">
             {f.highlights.map((h, i) => (
               <Reveal key={h} delay={(i % 2) * 0.08}>
-                <div className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-white px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-[0_14px_34px_rgba(234,88,12,0.10)]">
+                <div className="flex items-center gap-3 rounded-xl border border-[#e6e3dc] bg-white px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 ">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600">
                     <Check size={18} strokeWidth={2.6} />
                   </span>
-                  <span className="text-[14.5px] font-semibold text-[#3a2416]">{h}</span>
+                  <span className="text-[14.5px] font-semibold text-[#1a2b49]">{h}</span>
                 </div>
               </Reveal>
             ))}
@@ -158,18 +185,18 @@ export default async function FestivalPage({ params }: Params) {
       ) : null}
 
       {/* ── Travel & booking advice ── */}
-      <section id="travel-advice" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <section id="travel-advice" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-12">
         <Head eyebrow={v(c.travel.eyebrow)} title={v(c.travel.title)} sub={f.travel_advice} />
         <div className="grid gap-4 sm:grid-cols-3">
           {tips.map((t, i) => (
             <Reveal key={t.title} delay={i * 0.08}>
-              <div className="group relative h-full overflow-hidden rounded-3xl border border-orange-100 bg-white p-6 shadow-[0_10px_30px_rgba(234,88,12,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_22px_50px_rgba(234,88,12,0.14)]">
+              <div className="group relative h-full overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 ">
                 <span className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-orange-50 transition-transform duration-300 group-hover:scale-125" />
-                <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md">
+                <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-[#ff5b00] text-white shadow-md">
                   <t.icon size={22} />
                 </span>
-                <p className="relative mt-4 text-[15.5px] font-black text-[#2a1a10]">{t.title}</p>
-                <p className="relative mt-1.5 text-[13.5px] leading-relaxed text-[#6b4c38]">{t.text}</p>
+                <p className="relative mt-4 text-[15.5px] font-black text-[#1a2b49]">{t.title}</p>
+                <p className="relative mt-1.5 text-[13.5px] leading-relaxed text-[#63687a]">{t.text}</p>
               </div>
             </Reveal>
           ))}
@@ -177,9 +204,9 @@ export default async function FestivalPage({ params }: Params) {
 
         {/* honesty note about dates */}
         <Reveal delay={0.1}>
-          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/60 px-5 py-4">
+          <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-5 py-4">
             <ShieldCheck size={20} className="mt-0.5 shrink-0 text-amber-600" />
-            <p className="text-[13.5px] leading-relaxed text-[#7a5a2f]">
+            <p className="text-[13.5px] leading-relaxed text-[#63687a]">
               {rich(v(c.dateNote), undefined, DateBold)}
             </p>
           </div>
@@ -191,8 +218,8 @@ export default async function FestivalPage({ params }: Params) {
       <CtaBand context={v(c.ctaContext)} />
 
       {/* ── Related guides & packages (Below CTA) ── */}
-      <section id="related-pages" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="border-t border-orange-100/60 pt-8">
+      <section id="related-pages" className="w-full max-w-[1280px] px-4 md:px-6 [&>*]:max-w-[880px] mx-auto py-12">
+        <div className="border-t border-[#e6e3dc] pt-8">
           <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-4 flex items-center gap-1.5">
             <Sparkles size={11} className="text-orange-500" />
             <span>{v(c.relatedLabel)}</span>
@@ -216,7 +243,7 @@ export default async function FestivalPage({ params }: Params) {
                 <li key={l.target + l.anchor}>
                   <Link
                     href={l.target}
-                    className="group flex h-full items-center gap-3.5 rounded-2xl border border-orange-100 bg-white p-4 shadow-[0_4px_20px_rgba(234,88,12,0.03)] transition-all duration-250 hover:-translate-y-0.5 hover:border-orange-250 hover:shadow-[0_12px_36px_rgba(234,88,12,0.08)]"
+                    className="group flex h-full items-center gap-3.5 rounded-xl border border-[#e6e3dc] bg-white p-4 transition-all duration-250 hover:-translate-y-0.5 hover:border-orange-250 "
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">
                       <Icon size={18} />
@@ -225,7 +252,7 @@ export default async function FestivalPage({ params }: Params) {
                       <span className="block text-[9.5px] font-bold uppercase tracking-wider text-orange-400">
                         {label}
                       </span>
-                      <span className="mt-1 block text-sm font-extrabold text-[#2a1a10] capitalize line-clamp-1">
+                      <span className="mt-1 block text-sm font-extrabold text-[#1a2b49] capitalize line-clamp-1">
                         {l.anchor}
                       </span>
                     </span>

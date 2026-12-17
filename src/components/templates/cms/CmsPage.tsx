@@ -54,7 +54,7 @@ export default function CmsPage({
   return (
     <PageShell crumbs={crumbs}>
       <Section>
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">{h1}</h1>
+        <h1 className="text-[28px] font-[860] leading-[34px] tracking-[-0.01em] text-[#1a2b49] md:text-[36px] md:leading-[44px]">{h1}</h1>
         {answerFirst ? (
           <div className="mt-4">
             <AnswerFirst speakable>{answerFirst}</AnswerFirst>

@@ -46,37 +46,37 @@ export function TempleYatraIcon({ className = "" }: IconProps) {
       <path
         d="M22 40L32 18L42 40H22Z"
         fill="url(#templeShikharaGrad)"
-        stroke="#E87722"
+        stroke="#ff5b00"
         strokeWidth="1"
       />
 
       {/* Golden Kalash Dome */}
-      <circle cx="32" cy="17" r="2.5" fill="#FFB800" />
+      <circle cx="32" cy="17" r="2.5" fill="#ff8f4d" />
 
       {/* Waving Flag */}
       <g className="animate-wave">
-        <line x1="32" y1="17" x2="32" y2="8" stroke="#E87722" strokeWidth="1.5" />
+        <line x1="32" y1="17" x2="32" y2="8" stroke="#ff5b00" strokeWidth="1.5" />
         <path
           d="M32 8C35 9 39 8 43 9.5V13C39 11.5 35 12 32 11V8Z"
-          fill="#FF6B00"
-          stroke="#E87722"
+          fill="#ff5b00"
+          stroke="#ff5b00"
           strokeWidth="0.5"
         />
       </g>
 
       <defs>
         <linearGradient id="yatraPathGrad" x1="8" y1="51" x2="56" y2="51" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F97316" stopOpacity="0.2" />
-          <stop offset="0.5" stopColor="#F97316" />
-          <stop offset="1" stopColor="#F97316" stopOpacity="0.2" />
+          <stop stopColor="#ff5b00" stopOpacity="0.2" />
+          <stop offset="0.5" stopColor="#ff5b00" />
+          <stop offset="1" stopColor="#ff5b00" stopOpacity="0.2" />
         </linearGradient>
         <linearGradient id="templeBaseGrad" x1="18" y1="43" x2="46" y2="43" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#C85A0A" />
-          <stop offset="1" stopColor="#E87722" />
+          <stop stopColor="#c24400" />
+          <stop offset="1" stopColor="#ff5b00" />
         </linearGradient>
         <linearGradient id="templeShikharaGrad" x1="22" y1="29" x2="42" y2="29" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#E87722" />
-          <stop offset="1" stopColor="#FFB800" />
+          <stop stopColor="#ff5b00" />
+          <stop offset="1" stopColor="#ff8f4d" />
         </linearGradient>
       </defs>
     </svg>
@@ -108,10 +108,10 @@ export function LionForestIcon({ className = "" }: IconProps) {
       </g>
 
       {/* Sun / Rays */}
-      <circle cx="46" cy="18" r="5" fill="#FBBF24" fillOpacity="0.2" />
-      <line x1="46" y1="10" x2="46" y2="12" stroke="#FBBF24" strokeWidth="1" strokeOpacity="0.4" />
-      <line x1="52" y1="14" x2="54" y2="13" stroke="#FBBF24" strokeWidth="1" strokeOpacity="0.4" />
-      <line x1="54" y1="20" x2="52" y2="20" stroke="#FBBF24" strokeWidth="1" strokeOpacity="0.4" />
+      <circle cx="46" cy="18" r="5" fill="#ff8f4d" fillOpacity="0.2" />
+      <line x1="46" y1="10" x2="46" y2="12" stroke="#ff8f4d" strokeWidth="1" strokeOpacity="0.4" />
+      <line x1="52" y1="14" x2="54" y2="13" stroke="#ff8f4d" strokeWidth="1" strokeOpacity="0.4" />
+      <line x1="54" y1="20" x2="52" y2="20" stroke="#ff8f4d" strokeWidth="1" strokeOpacity="0.4" />
 
       {/* Lion Profile/Mane Outline */}
       <path
@@ -141,7 +141,7 @@ export function LionForestIcon({ className = "" }: IconProps) {
       <defs>
         <linearGradient id="lionManeGrad" x1="16" y1="34" x2="43" y2="34" gradientUnits="userSpaceOnUse">
           <stop stopColor="#059669" />
-          <stop offset="1" stopColor="#F59E0B" />
+          <stop offset="1" stopColor="#ff8f4d" />
         </linearGradient>
       </defs>
     </svg>
@@ -205,26 +205,26 @@ export function MountainTempleIcon({ className = "" }: IconProps) {
       <path
         d="M6 54L28 22L44 42L58 54H6Z"
         fill="url(#mountainGrad)"
-        stroke="#B45309"
+        stroke="#c24400"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
 
       {/* Small Temple on Mountaintop */}
-      <rect x="25" y="16" width="6" height="6" fill="#F59E0B" stroke="#B45309" strokeWidth="1" />
-      <path d="M24 16L28 9L32 16H24Z" fill="#EF4444" stroke="#B45309" strokeWidth="1" />
+      <rect x="25" y="16" width="6" height="6" fill="#ff8f4d" stroke="#c24400" strokeWidth="1" />
+      <path d="M24 16L28 9L32 16H24Z" fill="#EF4444" stroke="#c24400" strokeWidth="1" />
       
       {/* Animated Flag */}
       <g className="animate-wave">
-        <line x1="28" y1="9" x2="28" y2="4" stroke="#B45309" strokeWidth="1" />
-        <path d="M28 4L33 6L28 8V4Z" fill="#F59E0B" />
+        <line x1="28" y1="9" x2="28" y2="4" stroke="#c24400" strokeWidth="1" />
+        <path d="M28 4L33 6L28 8V4Z" fill="#ff8f4d" />
       </g>
 
       <defs>
         <linearGradient id="mountainGrad" x1="6" y1="54" x2="58" y2="54" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#78350F" />
-          <stop offset="0.7" stopColor="#D97706" />
-          <stop offset="1" stopColor="#F59E0B" stopOpacity="0.4" />
+          <stop stopColor="#1a2b49" />
+          <stop offset="0.7" stopColor="#ff5b00" />
+          <stop offset="1" stopColor="#ff8f4d" stopOpacity="0.4" />
         </linearGradient>
       </defs>
     </svg>
@@ -242,17 +242,17 @@ export function DesertMoonIcon({ className = "" }: IconProps) {
     >
       {/* Twinkling Stars */}
       <g className="animate-flicker">
-        <circle cx="16" cy="14" r="1" fill="#FBBF24" />
-        <circle cx="48" cy="12" r="1.5" fill="#FBBF24" style={{ animationDelay: "0.5s" }} />
-        <circle cx="56" cy="20" r="1" fill="#FBBF24" style={{ animationDelay: "1s" }} />
+        <circle cx="16" cy="14" r="1" fill="#ff8f4d" />
+        <circle cx="48" cy="12" r="1.5" fill="#ff8f4d" style={{ animationDelay: "0.5s" }} />
+        <circle cx="56" cy="20" r="1" fill="#ff8f4d" style={{ animationDelay: "1s" }} />
       </g>
 
       {/* Crescent Moon */}
       <path
         d="M38 8C33 8 28.5 11 26 15.5C28.5 15.5 32 17.5 33.5 21C35 24.5 34.5 28.5 32.5 31C35.5 29 38.5 25.5 39.5 21.5C40.5 17.5 40 12 38 8Z"
-        fill="#FBBF24"
+        fill="#ff8f4d"
         fillOpacity="0.8"
-        stroke="#D97706"
+        stroke="#ff5b00"
         strokeWidth="0.5"
       />
 
@@ -311,22 +311,22 @@ export function StatueUnityIcon({ className = "" }: IconProps) {
       <path
         d="M26 44L28 14H36L38 44H26Z"
         fill="url(#statueGrad)"
-        stroke="#B45309"
+        stroke="#c24400"
         strokeWidth="1"
       />
 
       {/* Head/Shoulders */}
-      <circle cx="32" cy="11" r="3.5" fill="#D97706" stroke="#B45309" strokeWidth="1" />
-      <path d="M28 14C28 14 30 12.5 32 12.5C34 12.5 36 14 36 14" stroke="#B45309" strokeWidth="1.5" />
+      <circle cx="32" cy="11" r="3.5" fill="#ff5b00" stroke="#c24400" strokeWidth="1" />
+      <path d="M28 14C28 14 30 12.5 32 12.5C34 12.5 36 14 36 14" stroke="#c24400" strokeWidth="1.5" />
 
       {/* Drapes / Robe lines */}
-      <path d="M30 16V40M34 16V40" stroke="#78350F" strokeWidth="1" />
+      <path d="M30 16V40M34 16V40" stroke="#1a2b49" strokeWidth="1" />
 
       <defs>
         <linearGradient id="statueGrad" x1="26" y1="29" x2="38" y2="29" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#D97706" />
-          <stop offset="0.5" stopColor="#F59E0B" />
-          <stop offset="1" stopColor="#B45309" />
+          <stop stopColor="#ff5b00" />
+          <stop offset="0.5" stopColor="#ff8f4d" />
+          <stop offset="1" stopColor="#c24400" />
         </linearGradient>
       </defs>
     </svg>
@@ -345,23 +345,23 @@ export function TempleBellIcon({ className = "" }: IconProps) {
       {/* Hanging Chain & Bell Group */}
       <g className="animate-swing">
         {/* Support chain */}
-        <line x1="32" y1="2" x2="32" y2="16" stroke="#D97706" strokeWidth="2" strokeDasharray="3 2" />
+        <line x1="32" y1="2" x2="32" y2="16" stroke="#ff5b00" strokeWidth="2" strokeDasharray="3 2" />
         
         {/* Hook */}
-        <circle cx="32" cy="18" r="2.5" fill="none" stroke="#D97706" strokeWidth="1.5" />
+        <circle cx="32" cy="18" r="2.5" fill="none" stroke="#ff5b00" strokeWidth="1.5" />
         
         {/* Bell Shape */}
         <path
           d="M24 38C24 28 26 24 32 24C38 24 40 28 40 38H24Z"
           fill="url(#bellGrad)"
-          stroke="#B45309"
+          stroke="#c24400"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
         {/* Bell Rim */}
-        <rect x="21" y="38" width="22" height="3" rx="1.5" fill="#D97706" stroke="#B45309" strokeWidth="1" />
+        <rect x="21" y="38" width="22" height="3" rx="1.5" fill="#ff5b00" stroke="#c24400" strokeWidth="1" />
         {/* Clapper */}
-        <circle cx="32" cy="43" r="2" fill="#B45309" />
+        <circle cx="32" cy="43" r="2" fill="#c24400" />
       </g>
 
       {/* Diya at the bottom */}
@@ -369,12 +369,12 @@ export function TempleBellIcon({ className = "" }: IconProps) {
         {/* Diya base */}
         <path
           d="M20 42C20 42 22 47 32 47C42 47 44 42 44 42C44 42 40 42 32 42C24 42 20 42 20 42Z"
-          fill="#92400E"
-          stroke="#78350F"
+          fill="#c24400"
+          stroke="#1a2b49"
           strokeWidth="1"
         />
         {/* Cotton Wick */}
-        <line x1="32" y1="42" x2="32" y2="38" stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="32" y1="42" x2="32" y2="38" stroke="#ff8f4d" strokeWidth="1.5" strokeLinecap="round" />
         {/* Flickering Flame */}
         <path
           d="M32 38C30.5 35 32 30 32 30C32 30 33.5 35 32 38Z"
@@ -385,14 +385,14 @@ export function TempleBellIcon({ className = "" }: IconProps) {
 
       <defs>
         <linearGradient id="bellGrad" x1="24" y1="31" x2="40" y2="31" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F59E0B" />
-          <stop offset="0.5" stopColor="#FBBF24" />
-          <stop offset="1" stopColor="#D97706" />
+          <stop stopColor="#ff8f4d" />
+          <stop offset="0.5" stopColor="#ff8f4d" />
+          <stop offset="1" stopColor="#ff5b00" />
         </linearGradient>
         <linearGradient id="flameGrad" x1="30" y1="30" x2="34" y2="38" gradientUnits="userSpaceOnUse">
           <stop stopColor="#EF4444" />
-          <stop offset="0.6" stopColor="#F97316" />
-          <stop offset="1" stopColor="#FBBF24" />
+          <stop offset="0.6" stopColor="#ff5b00" />
+          <stop offset="1" stopColor="#ff8f4d" />
         </linearGradient>
       </defs>
     </svg>
@@ -443,8 +443,8 @@ export function TaxiIcon({ className = "" }: IconProps) {
         strokeLinejoin="round"
       />
       {/* Headlights */}
-      <circle cx="18" cy="39" r="2" fill="#FBBF24" />
-      <circle cx="46" cy="39" r="2" fill="#FBBF24" />
+      <circle cx="18" cy="39" r="2" fill="#ff8f4d" />
+      <circle cx="46" cy="39" r="2" fill="#ff8f4d" />
 
       {/* Wheels */}
       <circle cx="20" cy="46" r="4.5" fill="#1E293B" stroke="#0284C7" strokeWidth="1" />
@@ -454,7 +454,7 @@ export function TaxiIcon({ className = "" }: IconProps) {
       <circle cx="44" cy="46" r="2" fill="#94A3B8" />
 
       {/* TAXI Roof Sign */}
-      <rect x="27" y="24" width="10" height="4" rx="1" fill="#FBBF24" stroke="#D97706" strokeWidth="1" />
+      <rect x="27" y="24" width="10" height="4" rx="1" fill="#ff8f4d" stroke="#ff5b00" strokeWidth="1" />
 
       <defs>
         <linearGradient id="cabBodyGrad" x1="14" y1="35" x2="50" y2="35" gradientUnits="userSpaceOnUse">
@@ -512,8 +512,8 @@ export function StepwellHeritageIcon({ className = "" }: IconProps) {
 
       {/* Floating lanterns/light dust */}
       <g className="animate-float-slow">
-        <circle cx="28" cy="20" r="1.5" fill="#F59E0B" />
-        <circle cx="36" cy="18" r="1.2" fill="#F59E0B" style={{ animationDelay: "1.5s" }} />
+        <circle cx="28" cy="20" r="1.5" fill="#ff8f4d" />
+        <circle cx="36" cy="18" r="1.2" fill="#ff8f4d" style={{ animationDelay: "1.5s" }} />
       </g>
 
       <defs>
@@ -618,13 +618,13 @@ export function SeniorsIcon({ className = "" }: IconProps) {
         {/* Lantern Body */}
         <rect x="28" y="22" width="8" height="10" rx="2" fill="#FFF" stroke="#0D9488" strokeWidth="1.5" />
         {/* Glowing bulb inside */}
-        <circle cx="32" cy="27" r="2.5" fill="#FBBF24" className="animate-flicker" />
+        <circle cx="32" cy="27" r="2.5" fill="#ff8f4d" className="animate-flicker" />
       </g>
 
       {/* Light Rays */}
-      <line x1="24" y1="27" x2="21" y2="27" stroke="#FBBF24" strokeWidth="1" strokeDasharray="2 1" />
-      <line x1="40" y1="27" x2="43" y2="27" stroke="#FBBF24" strokeWidth="1" strokeDasharray="2 1" />
-      <line x1="32" y1="36" x2="32" y2="39" stroke="#FBBF24" strokeWidth="1" strokeDasharray="2 1" />
+      <line x1="24" y1="27" x2="21" y2="27" stroke="#ff8f4d" strokeWidth="1" strokeDasharray="2 1" />
+      <line x1="40" y1="27" x2="43" y2="27" stroke="#ff8f4d" strokeWidth="1" strokeDasharray="2 1" />
+      <line x1="32" y1="36" x2="32" y2="39" stroke="#ff8f4d" strokeWidth="1" strokeDasharray="2 1" />
 
       <defs>
         <linearGradient id="pathGrad" x1="8" y1="48" x2="56" y2="48" gradientUnits="userSpaceOnUse">
@@ -647,26 +647,26 @@ export function GroupsIcon({ className = "" }: IconProps) {
       className={`w-16 h-16 text-amber-600 transition-transform duration-300 ${className}`}
     >
       {/* Circle of Unity / Satsang Group */}
-      <circle cx="32" cy="32" r="22" stroke="#D97706" strokeWidth="1.5" strokeDasharray="5 3" className="animate-spin-slow" />
+      <circle cx="32" cy="32" r="22" stroke="#ff5b00" strokeWidth="1.5" strokeDasharray="5 3" className="animate-spin-slow" />
 
       {/* People heads around the circle */}
-      <circle cx="32" cy="10" r="3.5" fill="#D97706" />
-      <circle cx="54" cy="32" r="3.5" fill="#D97706" />
-      <circle cx="32" cy="54" r="3.5" fill="#D97706" />
-      <circle cx="10" cy="32" r="3.5" fill="#D97706" />
+      <circle cx="32" cy="10" r="3.5" fill="#ff5b00" />
+      <circle cx="54" cy="32" r="3.5" fill="#ff5b00" />
+      <circle cx="32" cy="54" r="3.5" fill="#ff5b00" />
+      <circle cx="10" cy="32" r="3.5" fill="#ff5b00" />
 
       {/* Diagonal heads */}
-      <circle cx="48" cy="16" r="3" fill="#F59E0B" />
-      <circle cx="48" cy="48" r="3" fill="#F59E0B" />
-      <circle cx="16" cy="48" r="3" fill="#F59E0B" />
-      <circle cx="16" cy="16" r="3" fill="#F59E0B" />
+      <circle cx="48" cy="16" r="3" fill="#ff8f4d" />
+      <circle cx="48" cy="48" r="3" fill="#ff8f4d" />
+      <circle cx="16" cy="48" r="3" fill="#ff8f4d" />
+      <circle cx="16" cy="16" r="3" fill="#ff8f4d" />
 
       {/* Satsang / Central Sacred Flame (Yajna / Diya) */}
       <g transform="translate(0, -3)">
         <path
           d="M26 38C26 38 28 41 32 41C36 41 38 38 38 38H26Z"
-          fill="#B45309"
-          stroke="#78350F"
+          fill="#c24400"
+          stroke="#1a2b49"
           strokeWidth="1.5"
         />
         {/* Expanding Sacred Flame */}
@@ -679,8 +679,8 @@ export function GroupsIcon({ className = "" }: IconProps) {
 
       <defs>
         <linearGradient id="fireGrad" x1="30" y1="29" x2="34" y2="38" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F59E0B" />
-          <stop offset="0.6" stopColor="#EA580C" />
+          <stop stopColor="#ff8f4d" />
+          <stop offset="0.6" stopColor="#ff5b00" />
           <stop offset="1" stopColor="#DC2626" />
         </linearGradient>
       </defs>
@@ -746,26 +746,26 @@ export function DefaultCircuitIcon({ className = "" }: IconProps) {
       <path d="M32 20V10" stroke="#047857" strokeWidth="1.5" />
 
       {/* Coconut Top */}
-      <path d="M27 20C27 16 37 16 37 20H27Z" fill="#78350F" />
+      <path d="M27 20C27 16 37 16 37 20H27Z" fill="#1a2b49" />
 
       {/* Kalash (Holy Pot) */}
       <path
         d="M20 34C20 28 24 24 32 24C40 24 44 28 44 34C44 44 38 48 32 48C26 48 20 44 20 34Z"
         fill="url(#kalashGrad)"
-        stroke="#B45309"
+        stroke="#c24400"
         strokeWidth="1.5"
       />
       {/* Kalash Neck Ring */}
-      <rect x="23" y="24" width="18" height="2" fill="#D97706" stroke="#B45309" strokeWidth="1" />
+      <rect x="23" y="24" width="18" height="2" fill="#ff5b00" stroke="#c24400" strokeWidth="1" />
       
       {/* Swastika/Decorative line on pot */}
-      <path d="M28 34H36M32 30V38" stroke="#B45309" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M28 34H36M32 30V38" stroke="#c24400" strokeWidth="1.5" strokeLinecap="round" />
 
       <defs>
         <linearGradient id="kalashGrad" x1="20" y1="36" x2="44" y2="36" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F59E0B" />
-          <stop offset="0.5" stopColor="#FBBF24" />
-          <stop offset="1" stopColor="#D97706" />
+          <stop stopColor="#ff8f4d" />
+          <stop offset="0.5" stopColor="#ff8f4d" />
+          <stop offset="1" stopColor="#ff5b00" />
         </linearGradient>
       </defs>
     </svg>

@@ -22,6 +22,7 @@ export function revalidateGuide(slug?: string) {
     revalidatePath("/");
     revalidatePath("/sitemap");
     revalidatePath("/sitemap.xml");
+    revalidatePath("/sitemaps/[file]", "page");
   } catch (error) {
     // Never fail the write because cache invalidation hiccuped.
     console.error("revalidateGuide failed", error);

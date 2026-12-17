@@ -50,7 +50,7 @@ export default async function AirportTaxiHubPage() {
       />
 
       {/* Airports Section - Full Width Gradient */}
-      <div className="w-full bg-gradient-to-br from-sky-50/40 via-white to-orange-50/40 border-b border-orange-100/30 relative overflow-hidden py-10">
+      <div className="w-full bg-gradient-to-br from-sky-50/40 via-white to-orange-50/40 border-b border-[#e6e3dc] relative overflow-hidden py-10">
         {/* Plane SVG decoration */}
         <svg className="absolute right-10 bottom-6 w-32 h-32 opacity-[0.06] text-blue-500 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
           <path d="M2 22 L22 2 M18 6 L20 4 M14 10 L16 8" />

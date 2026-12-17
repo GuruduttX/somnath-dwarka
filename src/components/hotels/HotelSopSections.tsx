@@ -13,9 +13,9 @@ import { getContact } from "@/src/lib/pages/siteSettings";
  * renders them in its own layout above this block.
  */
 const card =
-  "overflow-hidden rounded-2xl border border-orange-100 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]";
-const h2 = "text-2xl font-bold text-slate-950 mb-4 flex items-center gap-2";
-const bar = <span className="h-6 w-1 rounded-full bg-orange-500 inline-block" />;
+  "overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 sm:p-8";
+const h2 = "text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[26px] md:leading-[32px] mb-4";
+const bar = null;
 // Matches the hotel pages' own container so every band lines up on one edge.
 const wrap = "mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10";
 // Cards in a row size to their own content instead of stretching to the tallest,
@@ -69,7 +69,7 @@ export default async function HotelSopSections({ copy }: { copy: HotelPageCopy }
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
                 >
                   {l.label}
                   <ArrowRight size={14} />
@@ -125,7 +125,7 @@ export default async function HotelSopSections({ copy }: { copy: HotelPageCopy }
             {copy.whyBook.points.map((pt) => (
               <li
                 key={pt}
-                className="flex gap-3 rounded-xl border border-orange-100/40 bg-orange-50/20 p-3.5 text-sm text-slate-700"
+                className="flex gap-3 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] p-3.5 text-sm text-slate-700"
               >
                 <Star size={14} className="mt-0.5 shrink-0 fill-orange-300 text-orange-500" />
                 {pt}
@@ -190,7 +190,7 @@ export default async function HotelSopSections({ copy }: { copy: HotelPageCopy }
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 text-sm font-semibold text-orange-800 transition hover:border-orange-300 hover:bg-orange-50"
               >
                 {l.label}
                 <ArrowRight size={14} />

@@ -38,14 +38,14 @@ export default function DesktopPagination({
 
     return (
         <div className="flex items-center justify-center mt-10">
-            <div className="flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 shadow-lg ">
+            <div className="flex items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-4 py-2 shadow-lg ">
 
                 {/* Prev */}
                 <button
                     onClick={() => onPageChange(currentPage - 1)}
                     disabled={currentPage === 1}
                     className={`px-3 py-1 rounded-full text-sm transition cursor-pointer
-            ${currentPage === 1
+ ${currentPage === 1
                             ? "text-gray-300 cursor-not-allowed"
                             : "text-gray-600 hover:bg-gray-100"
                         }`}
@@ -64,7 +64,7 @@ export default function DesktopPagination({
                             key={index}
                             onClick={() => onPageChange(page as number)}
                             className={`w-9 h-9 flex items-center justify-center rounded-full text-sm font-medium transition cursor-pointer
-                ${currentPage === page
+ ${currentPage === page
                                     ? "border-2 border-orange-600 text-orange-600"
                                     : "text-gray-600 hover:bg-gray-100"
                                 }`}
@@ -79,7 +79,7 @@ export default function DesktopPagination({
                     onClick={() => onPageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
                     className={`px-3 py-1 rounded-full text-sm transition cursor-pointer
-            ${currentPage === totalPages
+ ${currentPage === totalPages
                             ? "text-gray-300 cursor-not-allowed"
                             : "text-gray-600 hover:bg-gray-100"
                         }`}

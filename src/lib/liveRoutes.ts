@@ -33,7 +33,11 @@ export async function getLiveSeedRoutePaths(): Promise<string[]> {
   paths.push("/somnath-dwarka-taxi-service/airport-taxi/");
   airports.forEach((a) => paths.push(`/somnath-dwarka-taxi-service/airport-taxi/${a.slug}/`));
   topics.forEach((t) => paths.push(destinationTopicPath(t.destination, t.slug)));
-  pillars.forEach((d) => d.top_places.forEach((pl) => paths.push(destinationPlacePath(d.slug, pl.slug))));
+  pillars.forEach((d) => {
+    // The places hub sits above the place spokes (Home › Dwarka › Places › …).
+    if (d.top_places.length) paths.push(destinationTopicPath(d.slug, "places"));
+    d.top_places.forEach((pl) => paths.push(destinationPlacePath(d.slug, pl.slug)));
+  });
   journeys.forEach((j) => paths.push(`/plan/${j.slug}/`));
   hotels.forEach((h) => paths.push(`/hotels/${h.slug}/`));
   festivals.forEach((f) => paths.push(`/festivals/${f.slug}/`));

@@ -20,12 +20,12 @@ export default function FinalCTA() {
         <div className="max-w-7xl mx-auto px-6">
           <div
             className="
-          relative
+ relative
           grid
           lg:grid-cols-2
           gap-14
           items-center
-          rounded-3xl
+          rounded-xl
           p-10
           bg-white
           shadow-2xl
@@ -35,8 +35,8 @@ export default function FinalCTA() {
           >
             {/* glow accents */}
 
-            <div className="absolute -top-20 left-[-100px] w-[300px] h-[300px] bg-amber-400/20 blur-[120px] rounded-full"></div>
-            <div className="absolute bottom-[-100px] right-[-100px] w-[300px] h-[300px] bg-orange-400/20 blur-[120px] rounded-full"></div>
+            <div className="absolute -top-20 left-[-100px] w-[300px] h-[300px] bg-amber-400/20 hidden rounded-full"></div>
+            <div className="absolute bottom-[-100px] right-[-100px] w-[300px] h-[300px] bg-orange-400/20 hidden rounded-full"></div>
 
             {/* LEFT IMAGE */}
 
@@ -47,7 +47,7 @@ export default function FinalCTA() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="relative h-[260px] rounded-2xl overflow-hidden shadow-lg">
+              <div className="relative h-[260px] rounded-xl overflow-hidden shadow-lg">
                 <Image
                   src="/images/Home/prem-mandir.webp"
                   alt="Vrindavan Tour"
@@ -80,15 +80,12 @@ export default function FinalCTA() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold leading-tight text-center">
+              <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] text-center">
                 Begin Your
                 <span
                   className="
-              block
-              bg-gradient-to-r
-              from-amber-600
-              via-amber-600
-              to-orange-600
+ block
+              bg-[#ff5b00]
               bg-clip-text
               text-transparent
               "
@@ -109,7 +106,7 @@ export default function FinalCTA() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     className="
-                px-7
+ px-7
                 py-3
                 w-full
                 rounded-full
@@ -117,10 +114,7 @@ export default function FinalCTA() {
                 font-medium
                 flex items-center gap-2
                 justify-center
-                bg-gradient-to-r
-                from-amber-500
-                via-amber-500
-                to-orange-600
+                bg-[#ff5b00]
                 shadow-lg
                 cursor-pointer
                 "
@@ -133,12 +127,12 @@ export default function FinalCTA() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   className="
-                  px-7
+ px-7
                   py-3
                   rounded-full
                   w-full
                   border
-                  border-amber-500
+                  border-orange-500
                   text-amber-600
                   flex items-center gap-2
                   justify-center

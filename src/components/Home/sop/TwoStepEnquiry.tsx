@@ -120,11 +120,11 @@ export default function TwoStepEnquiry({
   }
 
   const input =
-    "w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-orange-200 focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-100";
+    "w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-[#e6e3dc] focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-[#e6e3dc]";
   const select = `${input} appearance-none pr-10`;
-  const label = "mb-1.5 block text-[12.5px] font-semibold text-[#2D1B10]";
+  const label = "mb-1.5 block text-[12.5px] font-semibold text-[#1a2b49]";
   const btn =
-    "inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-orange-600 to-orange-500 px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(234,88,12,0.28)] transition hover:brightness-110 disabled:opacity-60 sm:w-auto";
+    "inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#ff5b00] px-7 py-3.5 text-[15px] font-semibold text-white  transition hover:brightness-110 disabled:opacity-60 sm:w-auto";
 
   return (
     <div>
@@ -185,7 +185,7 @@ export default function TwoStepEnquiry({
 
       {step === 2 ? (
         <form onSubmit={submitStep2} aria-label="Enquiry step 2 of 2">
-          <p className="mb-5 flex items-start gap-2 rounded-2xl bg-green-50 p-4 text-[14px] text-green-900">
+          <p className="mb-5 flex items-start gap-2 rounded-xl bg-green-50 p-4 text-[14px] text-green-900">
             <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-green-600" aria-hidden="true" />
             Got it, your enquiry is with us. Four quick answers let us send an exact price rather than a range.
           </p>
@@ -241,7 +241,7 @@ export default function TwoStepEnquiry({
       ) : null}
 
       {step === 3 ? (
-        <div className="flex items-start gap-3 rounded-2xl bg-green-50 p-5 text-green-900" role="status">
+        <div className="flex items-start gap-3 rounded-xl bg-green-50 p-5 text-green-900" role="status">
           <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-green-600" aria-hidden="true" />
           <div>
             <p className="text-[16px] font-bold">Thank you, we have your enquiry.</p>

@@ -84,14 +84,9 @@ export default async function HubContent({ hub }: { hub: Doc }) {
   if (!anything) return null;
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-white via-orange-50/25 to-white">
-      {/* decorative background glow */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-32 h-[28rem] w-[28rem] rounded-full bg-orange-200/25 blur-[110px]" />
-        <div className="absolute -right-40 top-[55%] h-[28rem] w-[28rem] rounded-full bg-amber-200/25 blur-[110px]" />
-      </div>
+    <div className="relative bg-white">
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div className="relative mx-auto w-full max-w-[1280px] px-4 md:px-6">
         {/* ── By duration / start city chooser ── */}
         {hasChooser ? (
           <Section eyebrow={L.chooser.eyebrow} icon={<Route size={13} />} title={L.chooser.title} intro={chooserIntro}>
@@ -109,7 +104,7 @@ export default async function HubContent({ hub }: { hub: Doc }) {
                   <tbody>
                     {durationMatrix.map((r, i) => (
                       <BodyRow key={i} i={i}>
-                        <Td className="font-bold text-[#2a1a0d]">
+                        <Td className="font-bold text-[#1a2b49]">
                           {r.slug ? (
                             <Link href={packagePath(r.slug)} className="group inline-flex items-center gap-1 text-orange-700 hover:text-orange-800">
                               {r.plan}
@@ -120,7 +115,7 @@ export default async function HubContent({ hub }: { hub: Doc }) {
                           )}
                         </Td>
                         <Td>{r.nights}</Td>
-                        <Td className="font-semibold text-[#2a1a0d]">{r.price_3star}</Td>
+                        <Td className="font-semibold text-[#1a2b49]">{r.price_3star}</Td>
                         <Td>{r.price_4star}</Td>
                         <Td>{r.price_5star}</Td>
                         <Td className="text-gray-600">{r.best_for}</Td>
@@ -145,7 +140,7 @@ export default async function HubContent({ hub }: { hub: Doc }) {
                   <tbody>
                     {startCities.map((r, i) => (
                       <BodyRow key={i} i={i}>
-                        <Td className="font-bold text-[#2a1a0d]">
+                        <Td className="font-bold text-[#1a2b49]">
                           {r.slug ? (
                             <Link href={packagePath(r.slug)} className="group inline-flex items-center gap-1 text-orange-700 hover:text-orange-800">
                               {r.city}
@@ -170,11 +165,11 @@ export default async function HubContent({ hub }: { hub: Doc }) {
         {/* ── The clock / constraint table (compact) ── */}
         {constraints.length > 0 ? (
           <Section eyebrow={L.constraints.eyebrow} icon={<Clock size={13} />} title={L.constraints.title} intro={constraintIntro}>
-            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_16px_50px_-32px_rgba(234,88,12,0.35)]">
+            <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white ">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[13px]" style={{ minWidth: "640px" }}>
                   <thead>
-                    <tr className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white">
+                    <tr className="bg-[#f5f3ef] text-[#1a2b49]">
                       {L.constraints.columns.map((h, i) => (
                         <th key={i} className="px-4 py-2.5 text-[10.5px] font-bold uppercase tracking-wider">{h}</th>
                       ))}
@@ -184,9 +179,9 @@ export default async function HubContent({ hub }: { hub: Doc }) {
                     {constraints.map((r, i) => (
                       <tr
                         key={i}
-                        className={`border-t border-orange-50 align-top transition-colors hover:bg-orange-50/60 ${i % 2 ? "bg-orange-50/20" : "bg-white"}`}
+                        className={`border-t border-[#e6e3dc] align-top transition-colors hover:bg-[#f8f7f4] ${i % 2 ? "bg-[#f8f7f4]" : "bg-white"}`}
                       >
-                        <td className="px-4 py-2.5 font-bold text-[#2a1a0d]">{r.constraint}</td>
+                        <td className="px-4 py-2.5 font-bold text-[#1a2b49]">{r.constraint}</td>
                         <td className="px-4 py-2.5 font-medium text-orange-700">{r.time}</td>
                         <td className="px-4 py-2.5 text-gray-500">{r.forces}</td>
                       </tr>
@@ -206,16 +201,16 @@ export default async function HubContent({ hub }: { hub: Doc }) {
               {itinerary.map((day, i) => {
                 const steps = Array.isArray(day.steps) ? day.steps : [];
                 return (
-                  <div key={i} className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-[0_20px_60px_-30px_rgba(234,88,12,0.35)]">
-                    <div className="flex items-center gap-3 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 px-6 py-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-black text-white ring-1 ring-white/40">
+                  <div key={i} className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white">
+                    <div className="flex items-center gap-3 border-b border-[#eeece8] px-5 py-4">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ff5b00] text-sm font-black text-white">
                         {i + 1}
                       </span>
-                      <span className="font-playfair text-lg font-bold text-white">{day.day}</span>
+                      <span className="text-[17px] font-extrabold text-[#1a1a1a]">{day.day}</span>
                     </div>
                     <ul className="p-2">
                       {steps.map((step, j) => (
-                        <li key={j} className="flex gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-orange-50/50">
+                        <li key={j} className="flex gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#f8f7f4]">
                           <span className="inline-flex h-fit shrink-0 items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 font-mono text-xs font-bold text-orange-700">
                             <Clock size={11} className="text-orange-500" />
                             {step.time}
@@ -240,19 +235,18 @@ export default async function HubContent({ hub }: { hub: Doc }) {
                 {priceTiers.map((t, i) => (
                   <div
                     key={i}
-                    className="group relative overflow-hidden rounded-3xl border border-orange-100 bg-white p-6 shadow-[0_20px_60px_-35px_rgba(234,88,12,0.4)] transition-transform duration-200 hover:-translate-y-1"
+                    className="group relative overflow-hidden rounded-xl border border-[#e6e3dc] bg-white p-6 transition-transform duration-200 hover:-translate-y-1"
                   >
-                    <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-orange-500 to-amber-400" />
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8c5e40]">{t.tier}</p>
+                                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#63687a]">{t.tier}</p>
                     {t.price ? (
-                      <p className="mt-2 bg-gradient-to-br from-orange-600 to-amber-500 bg-clip-text font-playfair text-3xl font-black text-transparent">
+                      <p className="mt-2 text-[28px] font-[860] leading-none text-[#1a1a1a]">
                         {t.price}
                       </p>
                     ) : null}
                     <p className="mb-4 text-[11px] font-medium text-gray-400">{L.price.perUnit}</p>
                     {t.hotels ? (
                       <div className="mb-2">
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-[#b07a4e]">{L.price.hotelsLabel}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wide text-[#63687a]">{L.price.hotelsLabel}</p>
                         <p className="text-sm font-medium text-gray-700">{t.hotels}</p>
                       </div>
                     ) : null}
@@ -289,7 +283,7 @@ export default async function HubContent({ hub }: { hub: Doc }) {
                   <tbody>
                     {vehicles.map((v, i) => (
                       <BodyRow key={i} i={i}>
-                        <Td className="font-bold text-[#2a1a0d]">{v.travellers}</Td>
+                        <Td className="font-bold text-[#1a2b49]">{v.travellers}</Td>
                         <Td className="text-gray-700">{v.vehicle}</Td>
                       </BodyRow>
                     ))}
@@ -335,14 +329,14 @@ export default async function HubContent({ hub }: { hub: Doc }) {
               {whyChoose.map((p, i) => (
                 <div
                   key={i}
-                  className="group rounded-3xl border border-orange-100 bg-white p-6 shadow-[0_20px_60px_-38px_rgba(234,88,12,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-200"
+                  className="group rounded-xl border border-[#e6e3dc] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#e6e3dc]"
                 >
                   <div className="flex items-start gap-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md shadow-orange-500/30">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fff1e8] text-[#c24400]">
                       <Check size={16} strokeWidth={3} />
                     </span>
                     <div>
-                      {p.heading ? <p className="font-playfair text-[17px] font-bold text-[#2a1a0d]">{p.heading}</p> : null}
+                      {p.heading ? <p className="font-playfair text-[17px] font-bold text-[#1a2b49]">{p.heading}</p> : null}
                       <p className="mt-1 text-[14px] leading-relaxed text-gray-600">{p.text}</p>
                     </div>
                   </div>
@@ -357,10 +351,10 @@ export default async function HubContent({ hub }: { hub: Doc }) {
           <Section eyebrow={L.notForYou.eyebrow} icon={<ShieldAlert size={13} />} title={L.notForYou.title}>
             <div className="grid gap-4 md:grid-cols-2">
               {notForYou.map((p, i) => (
-                <div key={i} className="flex gap-3.5 rounded-3xl border border-rose-100 bg-gradient-to-br from-rose-50/60 to-white p-5 shadow-sm">
+                <div key={i} className="flex gap-3.5 rounded-xl border border-rose-100 bg-[#f8f7f4] p-5 shadow-sm">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600">✕</span>
                   <div>
-                    {p.heading ? <p className="font-semibold text-[#2a1a0d]">{p.heading}</p> : null}
+                    {p.heading ? <p className="font-semibold text-[#1a2b49]">{p.heading}</p> : null}
                     <p className="mt-0.5 text-[14px] leading-relaxed text-gray-600">{p.text}</p>
                   </div>
                 </div>
@@ -377,12 +371,12 @@ export default async function HubContent({ hub }: { hub: Doc }) {
               {practical.map((n, i) => (
                 <div
                   key={i}
-                  className="rounded-3xl border border-orange-100 bg-white p-5 shadow-[0_20px_60px_-40px_rgba(234,88,12,0.4)] transition-transform duration-200 hover:-translate-y-0.5"
+                  className="rounded-xl border border-[#e6e3dc] bg-white p-5 transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
+                  <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
                     {noteIcon(n.label)}
                   </span>
-                  <p className="font-playfair text-[16px] font-bold text-[#2a1a0d]">{n.label}</p>
+                  <p className="font-playfair text-[16px] font-bold text-[#1a2b49]">{n.label}</p>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-gray-600">{n.text}</p>
                 </div>
               ))}
@@ -410,20 +404,20 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-orange-100/70 py-14 first:border-t-0 sm:py-20">
-      <div className="max-w-3xl">
+    <section className="border-t border-[#eeece8] py-10 first:border-t-0 md:py-14">
+      <div className="max-w-[880px]">
         {eyebrow ? (
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/70 bg-white/80 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-600 shadow-sm backdrop-blur">
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.08em] text-[#c24400]">
             {icon}
             {eyebrow}
           </span>
         ) : null}
-        <h2 className="mt-4 font-playfair text-3xl font-black leading-[1.1] tracking-[-0.02em] text-[#1a1207] sm:text-[2.5rem]">
+        <h2 className="mt-1 text-[22px] font-[860] leading-[28px] text-[#1a2b49] md:text-[28px] md:leading-[34px]">
           {title}
         </h2>
-        {intro ? <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">{intro}</p> : null}
+        {intro ? <p className="mt-3 text-[16px] leading-[26px] text-[#3f4451]">{intro}</p> : null}
       </div>
-      <div className="mt-8 sm:mt-10">{children}</div>
+      <div className="mt-6 md:mt-8">{children}</div>
     </section>
   );
 }
@@ -438,7 +432,7 @@ function SubHeading({
   className?: string;
 }) {
   return (
-    <h3 className={`mb-4 flex items-center gap-2 font-playfair text-xl font-bold text-[#2a1a0d] ${className}`}>
+    <h3 className={`mb-3 flex items-center gap-2 text-[18px] font-extrabold text-[#1a1a1a] ${className}`}>
       {icon}
       {children}
     </h3>
@@ -463,11 +457,11 @@ function Callout({
   className?: string;
 }) {
   const tones = {
-    amber: "border-amber-200 bg-gradient-to-br from-amber-50 to-white text-amber-700",
-    red: "border-rose-200 bg-gradient-to-br from-rose-50 to-white text-rose-700",
+    amber: "border-[#e6e3dc] bg-[#f8f7f4] text-amber-700",
+    red: "border-rose-200 bg-[#f8f7f4] text-rose-700",
   };
   return (
-    <div className={`rounded-3xl border p-5 sm:p-6 ${tones[tone]} ${className}`}>
+    <div className={`rounded-xl border p-5 sm:p-6 ${tones[tone]} ${className}`}>
       <p className="mb-1.5 flex items-center gap-2 text-sm font-bold">
         {icon}
         {title}
@@ -479,7 +473,7 @@ function Callout({
 
 function TableShell({ children, minW }: { children: React.ReactNode; minW: string }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-[0_20px_60px_-32px_rgba(234,88,12,0.35)]">
+    <div className="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm" style={{ minWidth: minW }}>
           {children}
@@ -490,12 +484,12 @@ function TableShell({ children, minW }: { children: React.ReactNode; minW: strin
 }
 
 function HeadRow({ children }: { children: React.ReactNode }) {
-  return <tr className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white">{children}</tr>;
+  return <tr className="bg-[#f5f3ef] text-[#1a2b49]">{children}</tr>;
 }
 
 function BodyRow({ children, i }: { children: React.ReactNode; i: number }) {
   return (
-    <tr className={`border-t border-orange-50 align-top transition-colors hover:bg-orange-50/60 ${i % 2 ? "bg-orange-50/20" : "bg-white"}`}>
+    <tr className={`border-t border-[#e6e3dc] align-top transition-colors hover:bg-[#f8f7f4] ${i % 2 ? "bg-[#f8f7f4]" : "bg-white"}`}>
       {children}
     </tr>
   );

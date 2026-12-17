@@ -33,11 +33,11 @@ export default function PackageHighlights({
         {highlights.map((item, index) => (
           <div
             key={index}
-            className="group flex items-start gap-3.5 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3.5 transition-all duration-200 hover:border-orange-200 hover:bg-orange-50"
+            className="group flex items-start gap-3.5 rounded-xl border border-[#e6e3dc] bg-[#f8f7f4] px-4 py-3.5 transition-all duration-200 hover:border-[#e6e3dc] hover:bg-orange-50"
           >
             {/* Number + icon */}
             <div className="flex shrink-0 flex-col items-center gap-1 pt-0.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500 shadow-sm shadow-orange-200">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500 shadow-sm ">
                 <Sparkles size={13} className="text-white" strokeWidth={2} />
               </div>
               <span className="text-[10px] font-semibold tabular-nums text-orange-300">
@@ -54,7 +54,7 @@ export default function PackageHighlights({
       </div>
 
       {/* ── BOTTOM COUNT STRIP ─────────────────────────────────── */}
-      <div className="mt-4 flex items-center gap-2 rounded-xl border border-orange-100 bg-white px-4 py-2.5">
+      <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#e6e3dc] bg-white px-4 py-2.5">
         <div className="h-[3px] w-8 rounded-full bg-orange-500" />
         <p className="text-[11.5px] font-medium text-orange-500">
           {highlights.length} highlight{highlights.length !== 1 ? "s" : ""} included in this package

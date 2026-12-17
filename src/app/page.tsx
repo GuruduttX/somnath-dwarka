@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import HomeHero from "@/src/components/Home/HomeHero";
-import ProductsShowcase from "@/src/components/Home/ProductsShowcase";
 import Navbar from "@/src/utils/Navbar";
-import DwarkaTourPackage from "@/src/components/Home/DwarkaTourPackage";
-import SomnathTourPackage from "@/src/components/Home/SomnathTourPackage";
-import BeyondTemples from "@/src/components/Home/BeyondTemples";
 import HomeFaqSection from "@/src/components/Home/HomeFaqSection";
 import {
   breadcrumbSchema,
@@ -20,26 +15,20 @@ import JsonLd from "@/src/components/seo/JsonLd";
 import { getTestimonialReviews } from "@/src/lib/testimonials";
 import { getHomeCopy } from "@/src/app/content";
 import { getPublishedPackages } from "@/src/lib/content";
-import {
-  mapAdminPackagesToTourCards,
-  toCarouselCards,
-  type CarouselCard,
-  type TourCardData,
-} from "@/src/utils/TourData";
+import { mapAdminPackagesToTourCards, type TourCardData } from "@/src/utils/TourData";
 
-import CredentialsBar from "@/src/components/Home/v6/CredentialsBar";
-import ChooseYourJourney, {
-  DestinationPackages,
-} from "@/src/components/Home/v6/ChooseYourJourney";
+import { PlanEssentials } from "@/src/components/Home/v6/sections";
+import { DataAndResearch, FestivalsTeaser } from "@/src/components/Home/v6/cmsSections";
+import HeroCarousel, { type HeroSlide } from "@/src/components/emi/HeroCarousel";
+import Container from "@/src/components/emi/Container";
+import WhyBook from "@/src/components/emi/WhyBook";
 import {
-  ExploreByInterest,
-  PlanEssentials,
-} from "@/src/components/Home/v6/sections";
-import {
-  DataAndResearch,
-  FestivalsTeaser,
-  PersonaRouting,
-} from "@/src/components/Home/v6/cmsSections";
+  HomeQuickTiles,
+  HubTiles,
+  InterestTiles,
+  PackageRail,
+  PlacesTiles,
+} from "@/src/components/Home/emi/HomeDiscovery";
 import {
   AtAGlance,
   BestTime,
@@ -49,15 +38,13 @@ import {
   HomeReviews,
   HowToReach,
   Inclusions,
-  InlineWhatsAppCta,
   NamedHotels,
   PriceJustification,
   PricingTiers,
-  TrustStrip,
   WhyDifferent,
 } from "@/src/components/Home/sop/SopSections";
 import ExperienceVideo from "@/src/components/Home/sop/ExperienceVideo";
-import PackageSlider from "@/src/components/Home/sop/PackageSlider";
+import { DestinationDirectory, SiteDirectory } from "@/src/components/Home/emi/HomeSiteDirectory";
 
 /**
  * Home page, built to the "Somnath Dwarka Tour Package, Planned by a Local
@@ -95,33 +82,44 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export const revalidate = 3600;
 
-/**
- * Cards per destination rail. Both rails used to render every published
- * package (~33 each, near-identical lists): ~3,800 hydrated DOM nodes and
- * ~430 KB of HTML, over half the page — the main cause of the slow lab LCP.
- */
-const RAIL_SIZE = 8;
+/** Hero slides (EMI home carousel). The first slide's headline is the page H1. */
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    image: "/images/home/HomeHero.webp",
+    eyebrow: "Jyotirlinga pilgrimage · Gujarat",
+    title: "Somnath Dwarka Tour Package",
+    sub: "Private car, named hotels and real help with darshan and aarti timings, planned by a local team.",
+    href: "/somnath-dwarka-tour-package/",
+    cta: "See packages",
+  },
+  {
+    image: "/images/reach/road.webp",
+    eyebrow: "Coast road · about 233 km",
+    title: "Dwarka to Somnath by Private Car",
+    sub: "Fixed fares, verified drivers and a stop at Porbandar on the way.",
+    href: "/somnath-dwarka-taxi-service/",
+    cta: "Book a taxi",
+  },
+  {
+    image: "/images/gir/gir-hero.webp",
+    eyebrow: "Temples and lions",
+    title: "Somnath, Dwarka and Gir Safari",
+    sub: "Add a morning jeep safari in Asiatic lion country to the Jyotirlinga route.",
+    href: "/somnath-dwarka-gir-tour-package/",
+    cta: "Explore Gir tours",
+  },
+  {
+    image: "/images/home/StatueOfUnity.webp",
+    eyebrow: "Beyond Saurashtra",
+    title: "Gujarat, Designed Around You",
+    sub: "Kutch, Statue of Unity, Palitana and heritage circuits, private and tailor-made.",
+    href: "/gujarat-tour-packages/",
+    cta: "All Gujarat tours",
+  },
+];
 
-/**
- * Picks a rail's cards: packages that name only this destination lead, then
- * the rest in stored order, skipping any card another rail already shows so
- * the Somnath and Dwarka rails never repeat each other.
- */
-function pickRail(
-  cards: CarouselCard[],
-  focus: string,
-  other: string,
-  exclude: ReadonlySet<string> = new Set()
-): CarouselCard[] {
-  const solo = (c: CarouselCard) => {
-    const t = c.title.toLowerCase();
-    return t.includes(focus) && !t.includes(other) ? 0 : 1;
-  };
-  return cards
-    .filter((c) => !exclude.has(c.id))
-    .sort((a, b) => solo(a) - solo(b))
-    .slice(0, RAIL_SIZE);
-}
+/** Which package hub a card belongs to, from its URL. */
+const hubOf = (href: string) => href.split("/").filter(Boolean)[0] ?? "";
 
 /** The next 12 travel months, e.g. "October 2026", for the enquiry form. */
 function upcomingMonths(count = 12): string[] {
@@ -142,13 +140,6 @@ export default async function Home() {
   // an empty collection renders empty package sections rather than demo data.
   const adminPackages = await getPublishedPackages();
   const packages = mapAdminPackagesToTourCards(adminPackages);
-  const somnathCards = pickRail(toCarouselCards(adminPackages, "Somnath"), "somnath", "dwarka");
-  const dwarkaCards = pickRail(
-    toCarouselCards(adminPackages, "Dwarka"),
-    "dwarka",
-    "somnath",
-    new Set(somnathCards.map((c) => c.id))
-  );
   // Only the fields TourCard and the showcase filters read; the full records
   // (overview, slug, duration…) were serialised into the page for nothing.
   const showcasePackages: TourCardData[] = packages.map((p) => ({
@@ -166,6 +157,12 @@ export default async function Home() {
     reviews: p.reviews,
   }));
   const months = upcomingMonths();
+  // Core route first (by days), then the Gir and Gujarat circuits.
+  const byDays = (a: TourCardData, b: TourCardData) => a.days - b.days;
+  const coreCards = showcasePackages.filter((p) => hubOf(p.href) === "somnath-dwarka-tour-package").sort(byDays).slice(0, 12);
+  const wideCards = showcasePackages.filter((p) => hubOf(p.href) !== "somnath-dwarka-tour-package").slice(0, 12);
+  const packageCounts: Record<string, number> = {};
+  for (const p of showcasePackages) packageCounts[hubOf(p.href)] = (packageCounts[hubOf(p.href)] ?? 0) + 1;
 
   return (
     <>
@@ -175,80 +172,65 @@ export default async function Home() {
           model the LCP request as late (load delay 50 ms → 690 ms). */}
       <Navbar />
       <main id="main-content" className="home-sections">
-        {/* §1 Hero · §2 Trust strip */}
-        <HomeHero />
-        <TrustStrip />
-        <CredentialsBar />
+        {/* EMI home pattern: hero carousel, hub tiles, answer-first intro, then
+            rails of packages and photo tiles, every hub one click from home. */}
+        <Container className="pt-4 md:pt-6">
+          <HeroCarousel slides={HERO_SLIDES} h1={copy.hero.h1} />
+        </Container>
+        <HomeQuickTiles />
 
-        {/* Discovery, right under the trust strip: ways to travel, interests,
-            destinations and traveller types — every hub one click from home. */}
-        <div className="relative overflow-hidden bg-gradient-to-b from-white via-orange-50/45 to-white">
-          {/* Soft glows drawn as radial gradients, not blur-[140px] filters: a
-              140px blur on a 500px box is the costliest thing on the first
-              frame for Lighthouse's software rasteriser and held the first
-              paint back ~200 ms. */}
-          <div className="pointer-events-none absolute -top-[100px] left-1/4 h-[780px] w-[780px] -translate-x-1/2 bg-[radial-gradient(circle,rgba(254,215,170,0.2)_0%,rgba(254,215,170,0.08)_38%,transparent_64%)]" />
-          <div className="pointer-events-none absolute -bottom-[100px] right-1/4 h-[780px] w-[780px] translate-x-1/2 bg-[radial-gradient(circle,rgba(253,230,138,0.25)_0%,rgba(253,230,138,0.1)_38%,transparent_64%)]" />
-          <ChooseYourJourney />
-          <div className="cv-section"><ExploreByInterest /></div>
-          <div className="cv-section"><DestinationPackages /></div>
-          <div className="cv-section"><PersonaRouting /></div>
+        <PackageRail
+          title="Somnath Dwarka tour packages"
+          subtitle="Private trips by duration, starting city and traveller type, priced per person."
+          href="/somnath-dwarka-tour-package/"
+          linkLabel="All packages"
+          packages={coreCards}
+        />
+        <HubTiles packageCounts={packageCounts} />
+        <PackageRail
+          title="Somnath Dwarka Gir and Gujarat tours"
+          subtitle="Add a lion safari, Diu's beaches or the whole state to the Jyotirlinga route."
+          href="/somnath-dwarka-gir-tour-package/"
+          linkLabel="All Gir tours"
+          packages={wideCards}
+        />
+        <PlacesTiles />
+        <InterestTiles />
+        {/* Every destination pillar, so each one is reachable from home. */}
+        <DestinationDirectory />
+
+        {/* The head-term offer in full: price, itinerary, hotels, inclusions. */}
+        <div className="mt-6">
+          <div className="cv-section"><AtAGlance /></div>
+          <div className="cv-section"><WhyDifferent /></div>
+          <div className="cv-section"><PriceJustification /></div>
+          <div className="cv-section"><PricingTiers /></div>
+          <div className="cv-section"><DayWiseItinerary /></div>
+          <div className="cv-section"><NamedHotels /></div>
+          <div className="cv-section"><Inclusions /></div>
+          <div className="cv-section"><HowToReach /></div>
+          <div className="cv-section"><BestTime /></div>
+          <div className="cv-section"><CommonConcerns /></div>
         </div>
 
-        {/* Below-the-fold sections opt into content-visibility so the browser
-            skips their style/layout/paint until they scroll near — see
-            .cv-section in globals.css. */}
-        <div className="cv-section"><AtAGlance /></div>
-
-        {/* Other durations, starting cities and themes of the same route. */}
-        <div className="cv-section"><ProductsShowcase packages={showcasePackages} /></div>
-
-        <div className="cv-section"><WhyDifferent /></div>
-        <div className="cv-section"><PriceJustification /></div>
-        <div className="cv-section"><SomnathTourPackage packages={somnathCards} /></div>
-        <div className="cv-section"><PricingTiers /></div>
-        <div className="cv-section"><InlineWhatsAppCta label="home_after_price" /></div>
-        <div className="cv-section"><DwarkaTourPackage packages={dwarkaCards} /></div>
-        <div className="cv-section"><DayWiseItinerary /></div>
-        <div className="cv-section"><NamedHotels /></div>
-        <div className="cv-section"><Inclusions /></div>
-        <div className="cv-section"><InlineWhatsAppCta label="home_after_inclusions" /></div>
-        <div className="cv-section"><BeyondTemples /></div>
-
-        <div className="cv-section"><HowToReach /></div>
-        <div className="cv-section"><BestTime /></div>
-        <div className="cv-section"><CommonConcerns /></div>
-
-        {/* Random mix of published packages, shuffled client-side after mount. */}
-        <div className="cv-section">
-          <PackageSlider
-            packages={packages.slice(0, 24).map((p) => ({
-              id: p.id,
-              title: p.title,
-              location: p.location,
-              duration: p.duration,
-              price: p.price,
-              image: p.images[0] ?? "",
-              href: p.href,
-              badge: p.badge,
-            }))}
-          />
-        </div>
+        <div className="cv-section"><FestivalsTeaser /></div>
+        <div className="cv-section"><PlanEssentials /></div>
 
         {/* §14 Enquiry form — anchored in the page, never a popup. */}
         <EnquireSection months={months} />
 
         {/* Guest reviews — the same list feeds the Review schema below. */}
         <div className="cv-section"><HomeReviews /></div>
-
-        {/* Experience video (gated) */}
         <ExperienceVideo />
 
-        <div className="cv-section"><PlanEssentials /></div>
-        <div className="cv-section"><FestivalsTeaser /></div>
+        <Container className="mt-12">
+          <WhyBook />
+        </Container>
         <div className="cv-section"><DataAndResearch /></div>
 
         {/* §16 FAQ — last section on the page. */}
+        {/* Every other top-level page: home links the whole site within a few clicks. */}
+        <div className="cv-section"><SiteDirectory /></div>
         <div className="cv-section"><HomeFaqSection faqs={copy.faqs} /></div>
       </main>
 

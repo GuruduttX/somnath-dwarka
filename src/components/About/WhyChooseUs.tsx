@@ -36,13 +36,13 @@ export default function WhyChooseUs() {
       <div className="mx-auto max-w-7xl px-6 lg:px-16">
 
         {/* Section Heading */}
-        <div className="text-center mb-10 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-700">
-            Why Choose <span className="text-orange-500">MathuraVrindavanService</span>?
+        <div className="mb-10 sm:mb-16">
+          <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-amber-700">
+            Why Choose <span className="text-[#63687a]">MathuraVrindavanService</span>?
           </h2>
 
           {/* Elegant underline */}
-          <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-amber-600 to-orange-400" />
+          <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-[#ff5b00]" />
         </div>
 
         {/* Feature Grid */}
@@ -59,7 +59,7 @@ export default function WhyChooseUs() {
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.03 }}
-                className="min-w-[280px] snap-start group rounded-2xl bg-white p-8 shadow-md transition-all duration-300 hover:shadow-amber-200 sm:min-w-0"
+                className="min-w-[280px] snap-start group rounded-xl bg-white p-8 shadow-md transition-all duration-300 sm:min-w-0"
               >
                 {/* Icon */}
                 <div className="mb-6 inline-flex rounded-xl bg-amber-100 p-4 text-amber-600 transition group-hover:bg-amber-600 group-hover:text-white">

@@ -11,8 +11,8 @@ export default function AboutMissionSection() {
 
                     {/* LEFT CONTENT */}
                     <div>
-                        <h2 className="text-4xl font-bold mb-6">
-                            Our <span className="text-orange-500">Mission</span>
+                        <h2 className="text-[22px] font-[860] leading-[28px] md:text-[28px] md:leading-[34px] text-[#1a2b49] mb-6">
+                            Our <span className="text-[#63687a]">Mission</span>
                         </h2>
 
                         <p className="text-gray-700 mb-4">
